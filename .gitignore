@@ -36,8 +36,9 @@ models/*
 # local upload copy
 github_release/
 
-# downloaded demo inputs and their agent runs
-demo/
+# downloaded demo inputs and their agent runs; the Hangzhou photo is a test photo of the tool-choice test
+demo/*
+!demo/Asian_young_woman.jpg
 
 # local Claude Code permissions
 .claude/settings.local.json

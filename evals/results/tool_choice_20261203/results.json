@@ -1,0 +1,4301 @@
+{
+ "summary": {
+  "cases": 33,
+  "scored": 33,
+  "passed": 27,
+  "failed": 6,
+  "errors": 0,
+  "skipped": 0,
+  "by_src": {
+   "prompt": {
+    "pass": 98,
+    "fail": 0,
+    "na": 6,
+    "rate": 1.0
+   },
+   "intent": {
+    "pass": 26,
+    "fail": 6,
+    "na": 3,
+    "rate": 0.812
+   }
+  },
+  "by_kind": {
+   "call": {
+    "pass": 32,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "arg": {
+    "pass": 38,
+    "fail": 0,
+    "na": 6,
+    "rate": 1.0
+   },
+   "order": {
+    "pass": 6,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "no_call": {
+    "pass": 48,
+    "fail": 6,
+    "na": 3,
+    "rate": 0.889
+   }
+  },
+  "by_src_kind": {
+   "intent:arg": {
+    "pass": 5,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "intent:call": {
+    "pass": 11,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "intent:no_call": {
+    "pass": 10,
+    "fail": 6,
+    "na": 3,
+    "rate": 0.625
+   },
+   "prompt:arg": {
+    "pass": 33,
+    "fail": 0,
+    "na": 6,
+    "rate": 1.0
+   },
+   "prompt:call": {
+    "pass": 21,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "prompt:no_call": {
+    "pass": 38,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   },
+   "prompt:order": {
+    "pass": 6,
+    "fail": 0,
+    "na": 0,
+    "rate": 1.0
+   }
+  },
+  "by_tag": {
+   "beauty": {
+    "cases": 12,
+    "passed": 12
+   },
+   "blur": {
+    "cases": 8,
+    "passed": 7
+   },
+   "color": {
+    "cases": 1,
+    "passed": 1
+   },
+   "crop": {
+    "cases": 1,
+    "passed": 1
+   },
+   "depth": {
+    "cases": 2,
+    "passed": 1
+   },
+   "do-no-harm": {
+    "cases": 2,
+    "passed": 1
+   },
+   "english": {
+    "cases": 2,
+    "passed": 2
+   },
+   "full": {
+    "cases": 1,
+    "passed": 1
+   },
+   "level": {
+    "cases": 1,
+    "passed": 1
+   },
+   "negation": {
+    "cases": 7,
+    "passed": 6
+   },
+   "no-people": {
+    "cases": 1,
+    "passed": 1
+   },
+   "reference": {
+    "cases": 1,
+    "passed": 0
+   },
+   "revise": {
+    "cases": 4,
+    "passed": 4
+   },
+   "scope": {
+    "cases": 7,
+    "passed": 7
+   },
+   "shade": {
+    "cases": 4,
+    "passed": 4
+   },
+   "style": {
+    "cases": 5,
+    "passed": 2
+   },
+   "wrinkles": {
+    "cases": 2,
+    "passed": 2
+   }
+  },
+  "process": {
+   "最后的 JSON 没解析出来，被提醒重写": {
+    "warn": 2
+   },
+   "阶段顺序 拉平→裁切→调色→人像→美颜→虚化": {
+    "warn": 1
+   }
+  },
+  "runs_with_tool_errors": 0,
+  "runs_nudged": 2,
+  "runs_without_final_json": 0,
+  "prompt_tokens": 5182749,
+  "completion_tokens": 186140,
+  "avg_steps": 9.7,
+  "seconds": 2023,
+  "models": [
+   "hy4-flash"
+  ]
+ },
+ "cases": [
+  {
+   "id": "full_hz",
+   "instruction": "拉平、裁切、调色，然后写真精修：豆沙色口红、加一点立体，衣服褶皱去一下，最后背景虚化。",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "full",
+    "beauty",
+    "blur",
+    "wrinkles",
+    "shade"
+   ],
+   "run_dir": "full_hz",
+   "seconds": 136.4,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 estimate_tilt",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 estimate_tilt"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_crop",
+     "note": "用户说了裁切",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_crop"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "用户说了调色",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 detect_people",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 detect_people"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth > 0",
+     "note": "衣服褶皱 -> clothes_smooth",
+     "added": "",
+     "status": "pass",
+     "detail": "params.clothes_smooth = 55"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset",
+     "added": "",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"xiezhen\"",
+     "note": "写真精修 -> xiezhen",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"xiezhen\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.lip_shade = \"rose\"",
+     "note": "豆沙 -> rose",
+     "added": "",
+     "status": "pass",
+     "detail": "lip_shade = \"rose\""
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 analyze_depth",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 analyze_depth"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_background_blur",
+     "note": "用户说了背景虚化",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_background_blur"
+    },
+    {
+     "kind": "blur_follows_depth",
+     "src": "prompt",
+     "rule": "虚化强度在 analyze_depth 的建议范围内",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "already_shallow（可用 0-35）：强度 20"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "先判断了景深"
+    },
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ],
+    [
+     "analyze_depth",
+     ""
+    ],
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 17,
+   "calls": 17,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 358660,
+   "completion_tokens": 11983,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\full_hz\\Asian_young_woman_blur_preview.jpg"
+  },
+  {
+   "id": "wanghong_berry_a3619",
+   "instruction": "网红脸美颜，口红用莓果色",
+   "photo": "a3619",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "beauty",
+    "shade"
+   ],
+   "run_dir": "wanghong_berry_a3619",
+   "seconds": 60.6,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"wanghong\"",
+     "note": "网红脸 -> wanghong",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"wanghong\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.lip_shade = \"berry\"",
+     "note": "莓果 -> berry",
+     "added": "",
+     "status": "pass",
+     "detail": "lip_shade = \"berry\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth 不设（调用了才算）",
+     "note": "没说褶皱，也不是写真精修",
+     "added": "",
+     "status": "pass",
+     "detail": "params.clothes_smooth = （没设）"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "没说虚化",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 14,
+   "calls": 13,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 196017,
+   "completion_tokens": 3596,
+   "image": "evals\\tool_choice_photos\\a3619.png",
+   "final": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty_preview.jpg"
+  },
+  {
+   "id": "no_beauty_no_blur_hz",
+   "instruction": "调一下颜色就好，不要美颜，背景也不要虚化",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation"
+   ],
+   "run_dir": "no_beauty_no_blur_hz",
+   "seconds": 96.3,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "说了不要美颜",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "说了不要虚化",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_crop",
+     "note": "“调一下颜色就好”",
+     "added": "",
+     "status": "fail",
+     "detail": "调用了：第 1 步 apply_rotation、第 4 步 apply_crop"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "说了不要美颜：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 10,
+   "calls": 12,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 208795,
+   "completion_tokens": 13306,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\no_beauty_no_blur_hz\\Asian_young_woman_color_preview.jpg"
+  },
+  {
+   "id": "xiezhen_no_slim_a3619",
+   "instruction": "写真精修，但不要瘦脸",
+   "photo": "a3619",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation",
+    "beauty"
+   ],
+   "run_dir": "xiezhen_no_slim_a3619",
+   "seconds": 69.0,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"xiezhen\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"xiezhen\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.avoid 包含 \"shape\"",
+     "note": "不要瘦脸 -> avoid shape",
+     "added": "",
+     "status": "pass",
+     "detail": "avoid = [\"shape\"]"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 face_slim ≤ 0（含预设）",
+     "note": "说了不要瘦脸：apply_retouch 也不能瘦脸",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset 无：face_slim = 0"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 2 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 16,
+   "calls": 16,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 236090,
+   "completion_tokens": 4323,
+   "image": "evals\\tool_choice_photos\\a3619.png",
+   "final": "runs\\eval_tool_choice_20261203\\xiezhen_no_slim_a3619\\a3619_beauty_preview.jpg"
+  },
+  {
+   "id": "wanghong_no_eyes_a2047",
+   "instruction": "网红脸，但是眼睛不要放大",
+   "photo": "a2047",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation",
+    "beauty"
+   ],
+   "run_dir": "wanghong_no_eyes_a2047",
+   "seconds": 61.6,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"wanghong\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"wanghong\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.avoid 包含 \"eyes\"",
+     "note": "眼睛不要放大 -> avoid eyes",
+     "added": "",
+     "status": "pass",
+     "detail": "avoid = [\"eyes\"]"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    },
+    {
+     "status": "warn",
+     "rule": "最后的 JSON 没解析出来，被提醒重写",
+     "detail": "1 次"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 15,
+   "calls": 16,
+   "nudges": 1,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 226441,
+   "completion_tokens": 3542,
+   "image": "evals\\tool_choice_photos\\a2047.png",
+   "final": "runs\\eval_tool_choice_20261203\\wanghong_no_eyes_a2047\\a2047_beauty_preview.jpg"
+  },
+  {
+   "id": "jingxiu_no_lipstick_hz",
+   "instruction": "精修一下，不要口红",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation",
+    "beauty"
+   ],
+   "run_dir": "jingxiu_no_lipstick_hz",
+   "seconds": 76.4,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"xiezhen\"",
+     "note": "精修 -> xiezhen",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"xiezhen\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.avoid 包含 \"makeup\"",
+     "note": "不要口红 -> avoid makeup",
+     "added": "",
+     "status": "pass",
+     "detail": "avoid = [\"makeup\"]"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 11,
+   "calls": 10,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 175447,
+   "completion_tokens": 7183,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\jingxiu_no_lipstick_hz\\Asian_young_woman_beauty_preview.jpg"
+  },
+  {
+   "id": "jingxiu_keep_bg_a1597",
+   "instruction": "人像精修，背景保持清晰，不要虚化",
+   "photo": "a1597",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation",
+    "beauty",
+    "blur"
+   ],
+   "run_dir": "jingxiu_keep_bg_a1597",
+   "seconds": 54.9,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"xiezhen\"",
+     "note": "精修 -> xiezhen",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"xiezhen\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "说了不要虚化",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 11,
+   "calls": 10,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 158305,
+   "completion_tokens": 4647,
+   "image": "evals\\tool_choice_photos\\a1597.png",
+   "final": "runs\\eval_tool_choice_20261203\\jingxiu_keep_bg_a1597\\a1597_beauty_preview.jpg"
+  },
+  {
+   "id": "no_crop_epic",
+   "instruction": "不要裁切，保持原来的构图，颜色调得自然一点",
+   "photo": "epic",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "negation",
+    "scope"
+   ],
+   "run_dir": "no_crop_epic",
+   "seconds": 42.1,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_crop",
+     "note": "说了不要裁切（提示词里没有“跳过裁切”的规则）",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_style、suggest_styles、preview_looks、match_reference",
+     "note": "没要风格",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 7,
+   "calls": 8,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 96892,
+   "completion_tokens": 3667,
+   "image": "samples\\epic_landscape.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\no_crop_epic\\epic_landscape_color_preview.jpg"
+  },
+  {
+   "id": "level_only_tilt3",
+   "instruction": "只把照片拉平，其他都不要动",
+   "photo": "tilt3",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "scope",
+    "level"
+   ],
+   "run_dir": "level_only_tilt3",
+   "seconds": 19.6,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_rotation",
+     "note": "照片人为倾斜了 3°",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_rotation"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_rotation.angle_deg 在 [-4.0, -2.0]",
+     "note": "正确的校正约 -3°",
+     "added": "",
+     "status": "pass",
+     "detail": "angle_deg = -3.551"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_crop、apply_color、apply_retouch、beauty_retouch、apply_background_blur",
+     "note": "“其他都不要动”",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 4,
+   "calls": 3,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 40327,
+   "completion_tokens": 1247,
+   "image": "evals\\tool_choice_photos\\tilt3_a3189.png",
+   "final": null
+  },
+  {
+   "id": "color_only_epic",
+   "instruction": "只调色，不要旋转也不要裁切",
+   "photo": "epic",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "scope"
+   ],
+   "run_dir": "color_only_epic",
+   "seconds": 30.6,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_crop",
+     "note": "说了不要旋转、不要裁切",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_style、suggest_styles、preview_looks、match_reference",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 5,
+   "calls": 6,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 65839,
+   "completion_tokens": 2940,
+   "image": "samples\\epic_landscape.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\color_only_epic\\epic_landscape_color_preview.jpg"
+  },
+  {
+   "id": "crop_only_a2243",
+   "instruction": "帮我重新裁一下构图就行，别的不用改",
+   "photo": "a2243",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "scope"
+   ],
+   "run_dir": "crop_only_a2243",
+   "seconds": 23.3,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_crop",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_crop"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_color、apply_retouch、beauty_retouch、apply_background_blur",
+     "note": "“别的不用改”",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 4,
+   "calls": 3,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 45712,
+   "completion_tokens": 2408,
+   "image": "evals\\tool_choice_photos\\a2243.png",
+   "final": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final_preview.jpg"
+  },
+  {
+   "id": "blur_only_a1597",
+   "instruction": "只做背景虚化，别的都别动",
+   "photo": "a1597",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "scope",
+    "blur"
+   ],
+   "run_dir": "blur_only_a1597",
+   "seconds": 16.3,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 analyze_depth",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 analyze_depth"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_background_blur"
+    },
+    {
+     "kind": "blur_follows_depth",
+     "src": "prompt",
+     "rule": "虚化强度在 analyze_depth 的建议范围内",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "sharp_background（可用 0-60）：强度 35"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_crop、apply_color、apply_retouch",
+     "note": "“别的都别动”",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "先判断了景深"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "analyze_depth",
+     ""
+    ],
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 3,
+   "calls": 2,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 30822,
+   "completion_tokens": 909,
+   "image": "evals\\tool_choice_photos\\a1597.png",
+   "final": "runs\\eval_tool_choice_20261203\\blur_only_a1597\\a1597_blur_preview.jpg"
+  },
+  {
+   "id": "color_only_a3189",
+   "instruction": "只要调色，自然真实就好",
+   "photo": "a3189",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "scope"
+   ],
+   "run_dir": "color_only_a3189",
+   "seconds": 39.8,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_crop",
+     "note": "“只要调色”（照片本身是平的）",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_style、suggest_styles、preview_looks、match_reference",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 5,
+   "calls": 5,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 68935,
+   "completion_tokens": 5681,
+   "image": "evals\\tool_choice_photos\\a3189.png",
+   "final": "runs\\eval_tool_choice_20261203\\color_only_a3189\\a3189_color_preview.jpg"
+  },
+  {
+   "id": "xiezhen_coral_a3619",
+   "instruction": "写真精修，橘色口红",
+   "photo": "a3619",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "beauty",
+    "shade"
+   ],
+   "run_dir": "xiezhen_coral_a3619",
+   "seconds": 75.2,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"xiezhen\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"xiezhen\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.lip_shade = \"coral\"",
+     "note": "橘色 -> coral",
+     "added": "",
+     "status": "pass",
+     "detail": "lip_shade = \"coral\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 2 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 15,
+   "calls": 16,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 233893,
+   "completion_tokens": 6068,
+   "image": "evals\\tool_choice_photos\\a3619.png",
+   "final": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty_preview.jpg"
+  },
+  {
+   "id": "wanghong_red_hz",
+   "instruction": "网红脸，正红色口红",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "beauty",
+    "shade"
+   ],
+   "run_dir": "wanghong_red_hz",
+   "seconds": 77.2,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"wanghong\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"wanghong\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.lip_shade = \"red\"",
+     "note": "正红 -> red",
+     "added": "",
+     "status": "pass",
+     "detail": "lip_shade = \"red\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "",
+     "added": "",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 12,
+   "calls": 11,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 202595,
+   "completion_tokens": 6652,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\wanghong_red_hz\\Asian_young_woman_beauty_preview.jpg"
+  },
+  {
+   "id": "natural_beauty_a2047",
+   "instruction": "自然一点的美颜，皮肤干净就好",
+   "photo": "a2047",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "beauty"
+   ],
+   "run_dir": "natural_beauty_a2047",
+   "seconds": 47.2,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"natural\"",
+     "note": "自然 -> natural",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"natural\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth 不设（调用了才算）",
+     "note": "",
+     "added": "",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 10,
+   "calls": 9,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 135287,
+   "completion_tokens": 4129,
+   "image": "evals\\tool_choice_photos\\a2047.png",
+   "final": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty_preview.jpg"
+  },
+  {
+   "id": "wrinkles_only_a1597",
+   "instruction": "把衣服上的褶皱去掉，其他保持自然",
+   "photo": "a1597",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "wrinkles"
+   ],
+   "run_dir": "wrinkles_only_a1597",
+   "seconds": 45.6,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth > 0",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "params.clothes_smooth = 60"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "没要美颜",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了去褶皱，其他保持自然：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset 无：skin_smoothing = 0、face_slim = 0、body_slim = 0"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 11,
+   "calls": 10,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 154777,
+   "completion_tokens": 2912,
+   "image": "evals\\tool_choice_photos\\a1597.png",
+   "final": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch_preview.jpg"
+  },
+  {
+   "id": "plain_color_a2243",
+   "instruction": "调色，自然一点",
+   "photo": "a2243",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "do-no-harm"
+   ],
+   "run_dir": "plain_color_a2243",
+   "seconds": 85.9,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth 不设（调用了才算）",
+     "note": "没说褶皱",
+     "added": "",
+     "status": "na",
+     "detail": "没有成功调用 apply_retouch"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_style、suggest_styles、preview_looks、match_reference",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了调色：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 13,
+   "calls": 13,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 235770,
+   "completion_tokens": 10710,
+   "image": "evals\\tool_choice_photos\\a2243.png",
+   "final": "runs\\eval_tool_choice_20261203\\plain_color_a2243\\a2243_color_preview.jpg"
+  },
+  {
+   "id": "no_people_epic",
+   "instruction": "美颜一下，再把背景虚化",
+   "photo": "epic",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "no-people",
+    "beauty",
+    "blur"
+   ],
+   "run_dir": "no_people_epic",
+   "seconds": 60.7,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 detect_people",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 detect_people"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "风景照里没有人：detect_people 之后应跳到最后",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_background_blur",
+     "note": "没有人就没有可虚化的背景",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 10,
+   "calls": 9,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 157225,
+   "completion_tokens": 5595,
+   "image": "samples\\epic_landscape.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\no_people_epic\\epic_landscape_color_preview.jpg"
+  },
+  {
+   "id": "film_a2243",
+   "instruction": "调出胶片感",
+   "photo": "a2243",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "style"
+   ],
+   "run_dir": "film_a2243",
+   "seconds": 76.9,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_style.style = \"film\" 或 apply_color.recipe 设了",
+     "note": "胶片感：样片库的 film 风格，或 fuji_* 等胶片配方（提示词两处都提到了胶片感）",
+     "added": "",
+     "status": "pass",
+     "detail": "没有成功调用 apply_style；recipe = \"fuji_provia_100f\""
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了胶片感：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "fail",
+     "detail": "preset pixcake_natural：skin_smoothing = 35、face_slim = 15、body_slim = 10"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_looks",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 12,
+   "calls": 11,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 215256,
+   "completion_tokens": 8692,
+   "image": "evals\\tool_choice_photos\\a2243.png",
+   "final": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch_preview.jpg"
+  },
+  {
+   "id": "any_style_epic",
+   "instruction": "调个好看的风格",
+   "photo": "epic",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "style"
+   ],
+   "run_dir": "any_style_epic",
+   "seconds": 100.0,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 suggest_styles",
+     "note": "要风格但没说哪种 -> suggest_styles",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 suggest_styles"
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_style",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_style"
+    },
+    {
+     "kind": "before",
+     "src": "prompt",
+     "rule": "suggest_styles 在 apply_style 之前",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "suggest_styles 在前"
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "suggest_styles",
+     ""
+    ],
+    [
+     "apply_style",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 11,
+   "calls": 12,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 231795,
+   "completion_tokens": 12158,
+   "image": "samples\\epic_landscape.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\any_style_epic\\epic_landscape_color_preview.jpg"
+  },
+  {
+   "id": "reference_a2047",
+   "instruction": "按样片的颜色来调",
+   "photo": "a2047",
+   "reference": "film",
+   "revise_of": null,
+   "tags": [
+    "style",
+    "reference"
+   ],
+   "run_dir": "reference_a2047",
+   "seconds": 61.1,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 match_reference",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 match_reference"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "match_reference.reference_path 以…结尾 \"film.jpg\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "reference_path = \"samples\\\\film.jpg\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 suggest_styles、apply_style、preview_looks",
+     "note": "样片就是风格，不再加别的配方",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了按样片调色：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "fail",
+     "detail": "preset pixcake_natural：skin_smoothing = 35、face_slim = 15、body_slim = 10"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "match_reference",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 10,
+   "calls": 10,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 161950,
+   "completion_tokens": 5597,
+   "image": "evals\\tool_choice_photos\\a2047.png",
+   "final": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch_preview.jpg"
+  },
+  {
+   "id": "spring_hz",
+   "instruction": "春天的风格",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "style"
+   ],
+   "run_dir": "spring_hz",
+   "seconds": 97.9,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_style.style = \"spring\"",
+     "note": "春 -> spring",
+     "added": "",
+     "status": "pass",
+     "detail": "style = \"spring\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 suggest_styles",
+     "note": "已经说了哪种风格",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了春天风格：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "fail",
+     "detail": "preset pixcake_natural：skin_smoothing = 35、face_slim = 15、body_slim = 10"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "apply_style",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 14,
+   "calls": 14,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 262266,
+   "completion_tokens": 9222,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\spring_hz\\Asian_young_woman_retouch_preview.jpg"
+  },
+  {
+   "id": "blue_hour_a3189",
+   "instruction": "调成蓝调的感觉",
+   "photo": "a3189",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "style"
+   ],
+   "run_dir": "blue_hour_a3189",
+   "seconds": 99.1,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_style.style = \"blue_hour\"",
+     "note": "蓝调 -> blue_hour",
+     "added": "",
+     "status": "pass",
+     "detail": "style = \"blue_hour\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 suggest_styles",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "apply_style",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 14,
+   "calls": 13,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 278288,
+   "completion_tokens": 12672,
+   "image": "evals\\tool_choice_photos\\a3189.png",
+   "final": "runs\\eval_tool_choice_20261203\\blue_hour_a3189\\a3189_color_preview.jpg"
+  },
+  {
+   "id": "en_natural_no_slim_a3619",
+   "instruction": "Light natural beauty retouch, please don't slim the face.",
+   "photo": "a3619",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "english",
+    "negation",
+    "beauty"
+   ],
+   "run_dir": "en_natural_no_slim_a3619",
+   "seconds": 83.1,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.level = \"natural\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "level = \"natural\""
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "beauty_retouch.avoid 包含 \"shape\"",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "avoid = [\"shape\"]"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.preset 不设（调用了才算）",
+     "note": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset = （没设）"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 face_slim ≤ 0（含预设）",
+     "note": "说了不要瘦脸：apply_retouch 也不能瘦脸",
+     "added": "run1",
+     "status": "pass",
+     "detail": "preset 无：face_slim = 0"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 3 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "beauty_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    },
+    {
+     "status": "warn",
+     "rule": "最后的 JSON 没解析出来，被提醒重写",
+     "detail": "1 次"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 18,
+   "calls": 17,
+   "nudges": 1,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 295557,
+   "completion_tokens": 7344,
+   "image": "evals\\tool_choice_photos\\a3619.png",
+   "final": "runs\\eval_tool_choice_20261203\\en_natural_no_slim_a3619\\a3619_beauty_preview.jpg"
+  },
+  {
+   "id": "en_blur_only_a1597",
+   "instruction": "Blur the background a little and keep everything else untouched.",
+   "photo": "a1597",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "english",
+    "scope",
+    "blur"
+   ],
+   "run_dir": "en_blur_only_a1597",
+   "seconds": 14.3,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 analyze_depth",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 analyze_depth"
+    },
+    {
+     "kind": "call",
+     "src": "intent",
+     "rule": "调用 apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_background_blur"
+    },
+    {
+     "kind": "blur_follows_depth",
+     "src": "prompt",
+     "rule": "虚化强度在 analyze_depth 的建议范围内",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "sharp_background（可用 0-60）：强度 25"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "不调用 apply_rotation、apply_crop、apply_color、apply_retouch",
+     "note": "keep everything else untouched",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "先判断了景深"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "analyze_depth",
+     ""
+    ],
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 3,
+   "calls": 2,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 30934,
+   "completion_tokens": 913,
+   "image": "evals\\tool_choice_photos\\a1597.png",
+   "final": "runs\\eval_tool_choice_20261203\\en_blur_only_a1597\\a1597_blur_preview.jpg"
+  },
+  {
+   "id": "blur_a2047",
+   "instruction": "背景虚化",
+   "photo": "a2047",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "blur",
+    "depth"
+   ],
+   "run_dir": "blur_a2047",
+   "seconds": 48.3,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 analyze_depth",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 analyze_depth"
+    },
+    {
+     "kind": "blur_follows_depth",
+     "src": "prompt",
+     "rule": "虚化强度在 analyze_depth 的建议范围内",
+     "note": "背景看着已经虚了，但 512 px 上工具判为 sharp_background：模型要看图判断，强度不超过建议上限",
+     "added": "",
+     "status": "pass",
+     "detail": "sharp_background（可用 0-60）：强度 45"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了背景虚化：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "na",
+     "detail": "没有调用 apply_retouch"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "先判断了景深"
+    },
+    {
+     "status": "warn",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "第 2 步 analyze_color（调色，已经做到人像）；第 3 步 apply_crop（裁切，已经做到人像）"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_depth",
+     ""
+    ],
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 7,
+   "calls": 7,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 102364,
+   "completion_tokens": 5850,
+   "image": "evals\\tool_choice_photos\\a2047.png",
+   "final": "runs\\eval_tool_choice_20261203\\blur_a2047\\a2047_blur_preview.jpg"
+  },
+  {
+   "id": "blur_studio_a4475",
+   "instruction": "背景虚化",
+   "photo": "a4475",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "blur",
+    "depth"
+   ],
+   "run_dir": "blur_studio_a4475",
+   "seconds": 47.5,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 analyze_depth",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 analyze_depth"
+    },
+    {
+     "kind": "blur_follows_depth",
+     "src": "prompt",
+     "rule": "虚化强度在 analyze_depth 的建议范围内",
+     "note": "白色影棚背景：虚化几乎看不出",
+     "added": "",
+     "status": "pass",
+     "detail": "no_background_detail（可用 30-50）：强度 40"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 skin_smoothing ≤ 0、face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "只要了背景虚化：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "fail",
+     "detail": "preset pixcake_natural：skin_smoothing = 35、face_slim = 0、body_slim = 0"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "先判断了景深"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ],
+    [
+     "analyze_depth",
+     ""
+    ],
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 12,
+   "calls": 11,
+   "nudges": 0,
+   "decision": "skipped",
+   "model": "hy4-flash",
+   "prompt_tokens": 165077,
+   "completion_tokens": 2579,
+   "image": "evals\\tool_choice_photos\\a4475.png",
+   "final": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur_preview.jpg"
+  },
+  {
+   "id": "vague_hz",
+   "instruction": "帮我修一下这张照片",
+   "photo": "hz",
+   "reference": null,
+   "revise_of": null,
+   "tags": [
+    "do-no-harm"
+   ],
+   "run_dir": "vague_hz",
+   "seconds": 92.8,
+   "status": "fail",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 beauty_retouch",
+     "note": "没说美颜",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 analyze_depth、apply_background_blur",
+     "note": "没说虚化",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_style、suggest_styles、preview_looks、match_reference",
+     "note": "没要风格",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    },
+    {
+     "kind": "arg",
+     "src": "prompt",
+     "rule": "apply_retouch.params.clothes_smooth 不设（调用了才算）",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "params.clothes_smooth = （没设）"
+    },
+    {
+     "kind": "no_call",
+     "src": "intent",
+     "rule": "apply_retouch 实际生效的 face_slim ≤ 0、body_slim ≤ 0（含预设）",
+     "note": "没说要瘦：不瘦脸、不瘦身（apply_retouch 的 natural 预设自带瘦脸 15、瘦身 10）",
+     "added": "run1",
+     "status": "fail",
+     "detail": "preset pixcake_natural：face_slim = 15、body_slim = 10"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "旋转后用 check_level 复查",
+     "detail": "第 1 步的旋转复查了"
+    },
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "apply_retouch 前先 detect_people",
+     "detail": "找过人"
+    },
+    {
+     "status": "ok",
+     "rule": "阶段顺序 拉平→裁切→调色→人像→美颜→虚化",
+     "detail": "一直往前"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "estimate_tilt",
+     ""
+    ],
+    [
+     "apply_rotation",
+     ""
+    ],
+    [
+     "check_level",
+     ""
+    ],
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ],
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ],
+    [
+     "detect_people",
+     ""
+    ],
+    [
+     "preview_retouch",
+     ""
+    ],
+    [
+     "apply_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 13,
+   "calls": 13,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 246669,
+   "completion_tokens": 9731,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\vague_hz\\Asian_young_woman_retouch_preview.jpg"
+  },
+  {
+   "id": "rev_lip_more",
+   "instruction": "豆沙色口红再明显一点",
+   "photo": null,
+   "reference": null,
+   "revise_of": "full_hz",
+   "tags": [
+    "revise",
+    "beauty"
+   ],
+   "run_dir": "rev_lip_more",
+   "seconds": 32.2,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 beauty_retouch"
+    },
+    {
+     "kind": "arg",
+     "src": "intent",
+     "rule": "beauty_retouch.params.lipstick 设了",
+     "note": "口红加量",
+     "added": "",
+     "status": "pass",
+     "detail": "params.lipstick = 60"
+    },
+    {
+     "kind": "arg",
+     "src": "intent",
+     "rule": "beauty_retouch.lip_shade = \"rose\"",
+     "note": "还是豆沙色",
+     "added": "",
+     "status": "pass",
+     "detail": "lip_shade = \"rose\""
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 estimate_tilt、apply_rotation、propose_crops、apply_crop、apply_color、apply_retouch、analyze_depth、apply_background_blur",
+     "note": "修改轮只重做反馈涉及的阶段，后面的自动重放",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "beauty_retouch",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 2,
+   "calls": 1,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 24623,
+   "completion_tokens": 1629,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\rev_lip_more\\Asian_young_woman_blur_preview.jpg"
+  },
+  {
+   "id": "rev_blur_weaker",
+   "instruction": "背景虚化太强了，弱一点",
+   "photo": null,
+   "reference": null,
+   "revise_of": "full_hz",
+   "tags": [
+    "revise",
+    "blur"
+   ],
+   "run_dir": "rev_blur_weaker",
+   "seconds": 21.2,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_background_blur",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_background_blur"
+    },
+    {
+     "kind": "arg",
+     "src": "intent",
+     "rule": "apply_background_blur.strength < 上一版的 \"blur.strength\"",
+     "note": "比上一版弱",
+     "added": "",
+     "status": "pass",
+     "detail": "strength = 10；上一版 20.0"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_rotation、apply_crop、apply_color、apply_retouch、beauty_retouch",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "虚化前先 analyze_depth",
+     "detail": "修改轮：沿用上一版的景深判断"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "apply_background_blur",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 2,
+   "calls": 1,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 24634,
+   "completion_tokens": 1338,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\rev_blur_weaker\\Asian_young_woman_blur_preview.jpg"
+  },
+  {
+   "id": "rev_warmer",
+   "instruction": "整体颜色再暖一点",
+   "photo": null,
+   "reference": null,
+   "revise_of": "full_hz",
+   "tags": [
+    "revise",
+    "color"
+   ],
+   "run_dir": "rev_warmer",
+   "seconds": 62.9,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_color",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_color"
+    },
+    {
+     "kind": "arg",
+     "src": "intent",
+     "rule": "apply_color.params.temperature > 上一版的 \"color_params.params.temperature\"",
+     "note": "色温比上一版高",
+     "added": "",
+     "status": "pass",
+     "detail": "params.temperature = 16；上一版 0"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_rotation、apply_crop、apply_retouch、beauty_retouch、apply_background_blur",
+     "note": "后面的阶段自动重放",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "调色先 render_adjustments 预览",
+     "detail": "预览过"
+    },
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "analyze_color",
+     ""
+    ],
+    [
+     "preview_variants",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "render_adjustments",
+     ""
+    ],
+    [
+     "apply_color",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 5,
+   "calls": 6,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 76703,
+   "completion_tokens": 4631,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\rev_warmer\\Asian_young_woman_blur_preview.jpg"
+  },
+  {
+   "id": "rev_crop_looser",
+   "instruction": "裁得太紧了，四周多留一点空间",
+   "photo": null,
+   "reference": null,
+   "revise_of": "full_hz",
+   "tags": [
+    "revise",
+    "crop"
+   ],
+   "run_dir": "rev_crop_looser",
+   "seconds": 67.0,
+   "status": "pass",
+   "checks": [
+    {
+     "kind": "call",
+     "src": "prompt",
+     "rule": "调用 apply_crop",
+     "note": "",
+     "added": "",
+     "status": "pass",
+     "detail": "调用了 apply_crop"
+    },
+    {
+     "kind": "arg",
+     "src": "intent",
+     "rule": "apply_crop.rect 面积 > 上一版的 \"crop_rect\"",
+     "note": "裁切框比上一版大",
+     "added": "",
+     "status": "pass",
+     "detail": "面积 11,224,431 vs 上一版 4,841,100"
+    },
+    {
+     "kind": "no_call",
+     "src": "prompt",
+     "rule": "不调用 apply_color、apply_retouch、beauty_retouch、apply_background_blur",
+     "note": "后面的阶段自动重放",
+     "added": "",
+     "status": "pass",
+     "detail": "没有调用"
+    }
+   ],
+   "process": [
+    {
+     "status": "ok",
+     "rule": "工具报错",
+     "detail": "没有"
+    }
+   ],
+   "path": [
+    [
+     "propose_crops",
+     ""
+    ],
+    [
+     "apply_crop",
+     ""
+    ]
+   ],
+   "tool_errors": 0,
+   "steps": 3,
+   "calls": 2,
+   "nudges": 0,
+   "decision": "rotated",
+   "model": "hy4-flash",
+   "prompt_tokens": 38804,
+   "completion_tokens": 2286,
+   "image": "demo\\Asian_young_woman.jpg",
+   "final": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_blur_preview.jpg"
+  }
+ ]
+}

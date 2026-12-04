@@ -328,6 +328,29 @@ The harness grades leveling against your own Lightroom edits when you have them 
 `data/raw`, your exported JPEGs in `data/exports`): it recovers your rotation with SIFT and passes
 under 0.5° error. It also grades the crop, colour and retouch with the same rules as above.
 
+### Tool-choice test (工具选择测评)
+
+Does the agent call the right tools for what the user said? 33 cases with 139 labelled checks: negations,
+"only …", beauty levels and lipstick shades, styles, depth edge cases, Chinese and English, revisions.
+
+Run on hy4-flash on 2026-12-03:
+- 27 of 33 cases fully right;
+- every rule the prompt states was kept (98/98 checks);
+- the 6 failures are gaps in the prompt. A loose scope ("调一下颜色就好", just the colour) still gets the
+  full workflow. Portraits get the natural retouch preset (skin smoothing, slimming) without a beauty request.
+
+Report: [English](docs/tool_choice_eval_en.md) · [中文](docs/tool_choice_eval_zh.md).
+
+```powershell
+.\.venv\Scripts\python.exe evals\tool_choice.py check                      # validate the cases (no API calls)
+.\.venv\Scripts\python.exe evals\tool_choice.py run                        # run them (real model calls, about ¥3)
+.\.venv\Scripts\python.exe scripts\view_trace.py runs\<run folder> --open  # any run's trace as a page
+```
+
+- Cases: `evals/tool_choice_cases.json`.
+- Photos: `evals/tool_choice_photos/`, MIT-Adobe FiveK under its research licence, see SOURCES.md there.
+- This run's scores and full traces (no images): `evals/results/tool_choice_20261203/`.
+
 ## Project layout
 
 | Path | What |
@@ -336,7 +359,8 @@ under 0.5° error. It also grades the crop, colour and retouch with the same rul
 | `mcp_server.py` | the same tools as an MCP server for Claude Code, Codex / ChatGPT, WorkBuddy |
 | `.claude/skills/photo-retouch/` | Claude Code skill: when and how to use the tools |
 | `agent_tools/` | the tools: `horizon`, `composition`, `color`, `styles`, `people`, `face`, `beauty`, `depth`, `registry`; `xmp` writes Lightroom sidecars, `deliver` exports, indexes and finds runs |
-| `evals/` | evaluation harness and ground truth from Lightroom exports |
+| `evals/` | evaluation harness and ground truth from Lightroom exports; the tool-choice test (`tool_choice.py`, cases, photos, results) |
+| `scripts/` | `view_trace.py` shows a run's trace as a page; `setup_models.py` downloads the models; `build_release.py` copies the publishable files |
 | `tests/` | pytest tests |
 | `docs/` | composition rules, reports, face-panel study, beauty design |
 | `luts/`, `samples/` | film LUTs and style samples, with their licences |
@@ -345,5 +369,6 @@ under 0.5° error. It also grades the crop, colour and retouch with the same rul
 
 Code: MIT (see [LICENSE](LICENSE); third-party content in [NOTICE.md](NOTICE.md)). Film LUTs: Pat David, CC BY-SA 4.0.
 Example photo: Lu Yu, CC BY 2.0 (edited). Style samples: see
-[samples/SOURCES.md](samples/SOURCES.md). Models: OpenCV Zoo YuNet (MIT) and Google MediaPipe (Apache 2.0),
+[samples/SOURCES.md](samples/SOURCES.md). Test photos: MIT-Adobe FiveK, non-commercial research licence, see
+[evals/tool_choice_photos/SOURCES.md](evals/tool_choice_photos/SOURCES.md). Models: OpenCV Zoo YuNet (MIT) and Google MediaPipe (Apache 2.0),
 downloaded by the setup script.

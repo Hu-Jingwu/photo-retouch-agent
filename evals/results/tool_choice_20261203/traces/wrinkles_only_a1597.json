@@ -1,0 +1,1038 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a1597.png",
+  "instruction": "把衣服上的褶皱去掉，其他保持自然",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "none — tilt candidates were receding stone wall lines and keystone-converging verticals with strong perspective, and horizontal/vertical evidence disagreed",
+  "reason": "The photo has no trustworthy plumb or level reference and the apparent tilt is a perspective effect, so rotation would be arbitrary.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 15,
+   "y": 0,
+   "w": 309,
+   "h": 412
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "3:4",
+   "reason": "Gentle vertical crop that places the face near the upper third and removes distracting wall area without cutting the subject at a joint."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_final.png",
+  "color_params": {
+   "params": {
+    "exposure": 0.2,
+    "highlights": -30,
+    "shadows": 10
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "Only a mild technical correction (exposure +0.2, highlights -30, shadows +10) to remove 8.9% clipped highlights while keeping the natural look."
+  },
+  "retouch": {
+   "preset": null,
+   "params": {
+    "clothes_smooth": 60
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.01,
+      0.01
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "fabric texture kept",
+     "status": "pass",
+     "value": 0.93,
+     "detail": "fine detail on clothes after/before (>= 0.85)"
+    },
+    {
+     "rule": "clothes colours and prints kept",
+     "status": "pass",
+     "value": 0.12,
+     "detail": "mean colour change on clothes, Δab (<= 1)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "clothes_smoothed_L": 0.8919172286987305,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color.tif"
+  },
+  "retouch_choice": {
+   "preset": null,
+   "local": "clothes_smooth 60 applied to the garment only; no face, body or background changes",
+   "reason": "User asked only to remove clothing wrinkles and keep everything else natural; fabric texture was retained (0.93) with all safety checks passing."
+  },
+  "beauty": null,
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "No background blur requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch_preview.jpg",
+  "steps": 11,
+  "tool_calls": 10,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 154777,
+   "completion_tokens": 2912
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\lightroom\\1_crop\\a1597.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\lightroom\\2_color\\a1597.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\lightroom\\3_retouch\\a1597.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597.xmp",
+    "exported": [
+     "HSL and colour grading values",
+     "white balance: As Shot"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 15,
+   "y": 0,
+   "w": 309,
+   "h": 412
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color.tif",
+  "color_params": {
+   "params": {
+    "exposure": 0.2,
+    "highlights": -30,
+    "shadows": 10
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch.tif",
+  "retouch": {
+   "preset": null,
+   "params": {
+    "clothes_smooth": 60
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.01,
+      0.01
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "fabric texture kept",
+     "status": "pass",
+     "value": 0.93,
+     "detail": "fine detail on clothes after/before (>= 0.85)"
+    },
+    {
+     "rule": "clothes colours and prints kept",
+     "status": "pass",
+     "value": 0.12,
+     "detail": "mean colour change on clothes, Δab (<= 1)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "clothes_smoothed_L": 0.8919172286987305,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color.tif"
+  },
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 9084,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a1597.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 343,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 14.074,
+       "y_at_center_frac": 0.755,
+       "width_coverage": 0.268,
+       "num_segments": 3,
+       "confidence": 0.488
+      },
+      "horizontal_lines": {
+       "tilt_deg": 5.61,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 27.89,
+       "spread_deg": 0.377,
+       "num_lines": 8,
+       "inlier_fraction": 0.304,
+       "coverage": 0.721,
+       "confidence": 0.234
+      },
+      "vertical_lines": {
+       "tilt_deg": -5.323,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -28.86,
+       "spread_deg": 0.132,
+       "num_lines": 7,
+       "inlier_fraction": 0.229,
+       "coverage": 0.372,
+       "confidence": 0.164
+      }
+     },
+     "suggestion": {
+      "basis": "none",
+      "tilt_deg": 0.0,
+      "correction_deg": -0.0,
+      "confidence": 0.0
+     },
+     "flags": [
+      "strong_perspective",
+      "no_reliable_lines",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "",
+   "prompt_tokens": 9792,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a1597.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 343,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 343,
+      "h": 512
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image left",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        196,
+        117,
+        48,
+        67
+       ],
+       "score": 0.94
+      }
+     ],
+     "prominent_objects": [],
+     "focal_point": {
+      "x": 218,
+      "y": 143,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 15,
+        "y": 0,
+        "w": 309,
+        "h": 412
+       },
+       "score": 0.873,
+       "features": {
+        "placement": 0.947,
+        "saliency_kept": 0.809,
+        "edge_clean": 0.664,
+        "area_kept": 0.724,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.959,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.515,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 2,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 343,
+        "h": 512
+       },
+       "score": 0.868,
+       "features": {
+        "placement": 0.64,
+        "saliency_kept": 1.0,
+        "edge_clean": 0.597,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.521,
+       "notes": [],
+       "shot_size": "cowboy (thigh)"
+      },
+      {
+       "id": 3,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 34,
+        "y": 51,
+        "w": 274,
+        "h": 274
+       },
+       "score": 0.79,
+       "features": {
+        "placement": 0.998,
+        "saliency_kept": 0.537,
+        "edge_clean": 0.593,
+        "area_kept": 0.429,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.937,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.516,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 4,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 103,
+        "y": 33,
+        "w": 240,
+        "h": 358
+       },
+       "score": 0.749,
+       "features": {
+        "placement": 0.873,
+        "saliency_kept": 0.641,
+        "edge_clean": 0.688,
+        "area_kept": 0.49,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.958,
+        "lead_room": 0.541
+       },
+       "symmetry": 0.47,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 5,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 98,
+        "y": 55,
+        "w": 172,
+        "h": 256
+       },
+       "score": 0.708,
+       "features": {
+        "placement": 0.811,
+        "saliency_kept": 0.397,
+        "edge_clean": 0.557,
+        "area_kept": 0.25,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.475,
+       "notes": [],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 6,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 135,
+        "y": 61,
+        "w": 172,
+        "h": 229
+       },
+       "score": 0.656,
+       "features": {
+        "placement": 0.826,
+        "saliency_kept": 0.389,
+        "edge_clean": 0.549,
+        "area_kept": 0.223,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 0.582
+       },
+       "symmetry": 0.429,
+       "notes": [],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 7,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 81,
+        "y": 19,
+        "w": 240,
+        "h": 240
+       },
+       "score": 0.543,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.464,
+        "edge_clean": 0.6,
+        "area_kept": 0.328,
+        "objects_whole": 1.0,
+        "headroom": 0.867,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.434,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 8,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 10,
+        "y": 0,
+        "w": 274,
+        "h": 274
+       },
+       "score": 0.52,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.559,
+        "edge_clean": 0.481,
+        "area_kept": 0.429,
+        "objects_whole": 1.0,
+        "headroom": 0.507,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.506,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "medium close-up (chest)"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "",
+   "prompt_tokens": 13142,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a1597.png\", \"rect\": {\"x\": 15, \"y\": 0, \"w\": 309, \"h\": 412}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_final_preview.jpg",
+     "rect": {
+      "x": 15,
+      "y": 0,
+      "w": 309,
+      "h": 412
+     },
+     "output_size": {
+      "w": 309,
+      "h": 412
+     },
+     "aspect": "3:4",
+     "area_kept_fraction": 0.7249
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "",
+   "prompt_tokens": 12750,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_final.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 2.6,
+      "p5": 4.1,
+      "median": 30.6,
+      "p95": 96.8,
+      "p99": 100.0
+     },
+     "key": "normal",
+     "contrast_std_L": 27.8,
+     "clipped_highlights_pct": 8.91,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 10.3,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": -2.83,
+      "b_blue_yellow": 1.49,
+      "suggested_temperature": -7.8,
+      "suggested_tint": 27.3
+     },
+     "sky": {
+      "a": -11.0,
+      "b": -6.15
+     },
+     "skin": {
+      "L": 46.5,
+      "a": 11.7,
+      "b": 7.8,
+      "hue_angle": 33.7,
+      "chroma": 14.0
+     },
+     "dominant_colors": [
+      {
+       "name": "neutral",
+       "hex": "#181b19",
+       "fraction": 0.369
+      },
+      {
+       "name": "neutral",
+       "hex": "#787b73",
+       "fraction": 0.197
+      },
+      {
+       "name": "yellow",
+       "hex": "#505b30",
+       "fraction": 0.189
+      },
+      {
+       "name": "neutral",
+       "hex": "#3d4240",
+       "fraction": 0.126
+      },
+      {
+       "name": "neutral",
+       "hex": "#d7f2f5",
+       "fraction": 0.119
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 8.91,
+       "detail": "% pixels at pure white (<= 1%)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "",
+   "prompt_tokens": 14022,
+   "tool_calls": [
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_final.png\", \"param\": \"highlights\", \"values\": [-50, -30, 0], \"params\": {\"exposure\": 0.2, \"shadows\": 10}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\preview_variants_0.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "highlights": -50
+      },
+      {
+       "tile": "B",
+       "highlights": -30
+      },
+      {
+       "tile": "C",
+       "highlights": 0
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "",
+   "prompt_tokens": 14766,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_final.png\", \"params\": {\"exposure\": 0.2, \"highlights\": -30, \"shadows\": 10}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\render_adjustments_0.jpg",
+     "effective_params": {
+      "exposure": 0.2,
+      "highlights": -30.0,
+      "shadows": 10.0
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 3.2,
+       "p5": 5.1,
+       "median": 33.3,
+       "p95": 93.6,
+       "p99": 96.4
+      },
+      "key": "normal",
+      "contrast_std_L": 26.8,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 10.8,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": -2.96,
+       "b_blue_yellow": 1.29,
+       "suggested_temperature": -6.8,
+       "suggested_tint": 28.7
+      },
+      "sky": {
+       "a": -10.7,
+       "b": -5.83
+      },
+      "skin": {
+       "L": 49.4,
+       "a": 12.3,
+       "b": 8.1,
+       "hue_angle": 33.5,
+       "chroma": 14.7
+      },
+      "dominant_colors": [
+       {
+        "name": "neutral",
+        "hex": "#1b1f1c",
+        "fraction": 0.369
+       },
+       {
+        "name": "yellow",
+        "hex": "#556034",
+        "fraction": 0.196
+       },
+       {
+        "name": "neutral",
+        "hex": "#7f8179",
+        "fraction": 0.196
+       },
+       {
+        "name": "neutral",
+        "hex": "#d0e9eb",
+        "fraction": 0.121
+       },
+       {
+        "name": "neutral",
+        "hex": "#434848",
+        "fraction": 0.117
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": 1.7,
+      "tint": 5.8,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "",
+   "prompt_tokens": 15256,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_final.png\", \"params\": {\"exposure\": 0.2, \"highlights\": -30, \"shadows\": 10}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_color.params.json",
+     "output_size": {
+      "w": 309,
+      "h": 412
+     },
+     "effective_params": {
+      "exposure": 0.2,
+      "highlights": -30.0,
+      "shadows": 10.0
+     },
+     "face_shift": {
+      "temperature": 1.8,
+      "tint": 5.3,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "",
+   "prompt_tokens": 15645,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.592,
+        0.291,
+        0.162,
+        0.157
+       ],
+       "face_height_frac": 0.157,
+       "facing": "image left",
+       "landmarks": true,
+       "body_visible": true,
+       "face_lightness_L": 50.1
+      }
+     ],
+     "background_lightness_L": 45.8,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "",
+   "prompt_tokens": 16068,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_color.tif\", \"params\": {\"clothes_smooth\": 60}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\preview_retouch_0.jpg",
+     "effective": {
+      "clothes_smooth": 60.0
+     },
+     "info": {
+      "clothes_smoothed_L": 0.8907370567321777,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks_failed": [],
+     "colour_issues": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "",
+   "prompt_tokens": 17044,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wrinkles_only_a1597\\\\a1597_color.tif\", \"params\": {\"clothes_smooth\": 60}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wrinkles_only_a1597\\a1597_retouch_preview.jpg",
+     "effective": {
+      "clothes_smooth": 60.0
+     },
+     "info": {
+      "clothes_smoothed_L": 0.8919172286987305,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        0.01,
+        0.01
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 1.0,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "fabric texture kept",
+       "status": "pass",
+       "value": 0.93,
+       "detail": "fine detail on clothes after/before (>= 0.85)"
+      },
+      {
+       "rule": "clothes colours and prints kept",
+       "status": "pass",
+       "value": 0.12,
+       "detail": "mean colour change on clothes, Δab (<= 1)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "assistant": "{\"decision\": \"skipped\", \"angle_deg\": 0, \"reference\": \"none — tilt candidates were receding stone wall lines and keystone-converging verticals with strong perspective, and horizontal/vertical evidence disagreed\", \"reason\": \"The photo has no trustworthy plumb or level reference and the apparent tilt is a perspective effect, so rotation would be arbitrary.\", \"crop\": {\"candidate_id\": 1, \"aspect\": \"3:4\", \"reason\": \"Gentle vertical crop that places the face near the upper third and removes distracting wall area without cutting the subject at a joint.\"}, \"color\": {\"recipe\": null, \"strength\": 0, \"reason\": \"Only a mild technical correction (exposure +0.2, highlights -30, shadows +10) to remove 8.9% clipped highlights while keeping the natural look.\"}, \"retouch\": {\"preset\": null, \"local\": \"clothes_smooth 60 applied to the garment only; no face, body or background changes\", \"reason\": \"User asked only to remove clothing wrinkles and keep everything else natural; fabric texture was retained (0.93) with all safety checks passing.\"}, \"beauty\": {\"level\": null, \"avoid\": [], \"reason\": \"No beauty or face-shaping was requested.\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"No background blur requested.\"}}",
+   "prompt_tokens": 17208,
+   "tool_calls": []
+  }
+ ]
+}

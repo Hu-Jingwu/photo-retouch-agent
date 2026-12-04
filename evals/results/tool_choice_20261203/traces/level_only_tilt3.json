@@ -1,0 +1,236 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\tilt3_a3189.png",
+  "instruction": "只把照片拉平，其他都不要动",
+  "decision": "rotated",
+  "angle_deg": -3.551,
+  "model_reported_angle": -3.551,
+  "reference": "horizon_line (waterfront edge, width coverage 0.756, confidence 0.849), corroborated by horizontal_lines with near-zero perspective slope (-0.07) and tight spread",
+  "reason": "Scene rotated ~3.55° CCW; rotated by the trusted correction, and check_level passed with residual -0.14° within tolerance",
+  "rotations": 1,
+  "output_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189_leveled.png",
+  "valid_rect": {
+   "x": 9,
+   "y": 16,
+   "w": 475,
+   "h": 281
+  },
+  "check_level": {
+   "status": "pass",
+   "residual_tilt_deg": -0.14,
+   "confidence": 0.991,
+   "basis": "horizon_line"
+  },
+  "crop_rect": null,
+  "crop_choice": {
+   "candidate_id": null,
+   "aspect": null,
+   "reason": "User asked only to level the photo; no crop performed"
+  },
+  "cropped_path": null,
+  "color_params": null,
+  "color_choice": {
+   "recipe": null,
+   "strength": null,
+   "reason": "User requested no changes other than leveling"
+  },
+  "retouch": null,
+  "retouch_choice": {
+   "preset": null,
+   "local": null,
+   "reason": "User requested no changes other than leveling"
+  },
+  "beauty": null,
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "No blur request"
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189_leveled.png",
+  "preview_path": null,
+  "steps": 4,
+  "tool_calls": 3,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 40327,
+   "completion_tokens": 1247
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\level_only_tilt3",
+  "lightroom": {
+   "stages": {
+    "rotation": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\lightroom\\1_rotation\\tilt3_a3189.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189.xmp",
+    "exported": [],
+    "approximate": [
+     "rotation -3.55 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [],
+    "checks": [
+     "no colour edit was applied"
+    ],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": -3.551,
+  "rotations": 1,
+  "valid_rect": {
+   "x": 9,
+   "y": 16,
+   "w": 475,
+   "h": 281
+  },
+  "output_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189_leveled.png",
+  "check_level": {
+   "status": "pass",
+   "residual_tilt_deg": -0.14,
+   "confidence": 0.991,
+   "basis": "horizon_line"
+  },
+  "crop_rect": null,
+  "final_path": null,
+  "preview_path": null,
+  "crops": 0,
+  "color_path": null,
+  "color_params": null,
+  "retouch_path": null,
+  "retouch": null,
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 9055,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\tilt3_a3189.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 494,
+      "h": 313
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 3.551,
+       "y_at_center_frac": 0.858,
+       "width_coverage": 0.756,
+       "num_segments": 6,
+       "confidence": 0.849
+      },
+      "horizontal_lines": {
+       "tilt_deg": 3.409,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -0.07,
+       "spread_deg": 0.45,
+       "num_lines": 12,
+       "inlier_fraction": 0.648,
+       "coverage": 1.218,
+       "confidence": 0.412
+      },
+      "vertical_lines": {
+       "tilt_deg": 3.034,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 5.31,
+       "spread_deg": 0.487,
+       "num_lines": 12,
+       "inlier_fraction": 0.634,
+       "coverage": 1.535,
+       "confidence": 0.426
+      }
+     },
+     "suggestion": {
+      "basis": "horizon_line",
+      "tilt_deg": 3.551,
+      "correction_deg": -3.551,
+      "confidence": 1.0
+     },
+     "flags": [
+      "strong_perspective"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "",
+   "prompt_tokens": 9708,
+   "tool_calls": [
+    {
+     "name": "apply_rotation",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\tilt3_a3189.png\", \"angle_deg\": -3.551, \"crop\": \"none\"}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189_leveled.png",
+     "angle_deg": -3.551,
+     "output_size": {
+      "w": 494,
+      "h": 313
+     },
+     "valid_rect": {
+      "x": 9,
+      "y": 16,
+      "w": 475,
+      "h": 281
+     },
+     "kept_area_fraction": 0.8632,
+     "cropped": false,
+     "note": "EXIF/ICC metadata is not carried over by OpenCV; copy it with exiftool if needed."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "",
+   "prompt_tokens": 10661,
+   "tool_calls": [
+    {
+     "name": "check_level",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\level_only_tilt3\\\\tilt3_a3189_leveled.png\", \"region\": {\"x\": 9, \"y\": 16, \"w\": 475, \"h\": 281}}"
+    }
+   ],
+   "results": [
+    {
+     "status": "pass",
+     "residual_tilt_deg": -0.14,
+     "confidence": 0.991,
+     "basis": "horizon_line",
+     "tolerance_deg": 0.3,
+     "flags": [
+      "strong_perspective",
+      "already_level"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\level_only_tilt3\\tilt3_a3189_leveled_tilt_overlay.png"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "{\"decision\": \"rotated\", \"angle_deg\": -3.551, \"reference\": \"horizon_line (waterfront edge, width coverage 0.756, confidence 0.849), corroborated by horizontal_lines with near-zero perspective slope (-0.07) and tight spread\", \"reason\": \"Scene rotated ~3.55° CCW; rotated by the trusted correction, and check_level passed with residual -0.14° within tolerance\", \"crop\": {\"candidate_id\": null, \"aspect\": null, \"reason\": \"User asked only to level the photo; no crop performed\"}, \"color\": {\"recipe\": null, \"strength\": null, \"reason\": \"User requested no changes other than leveling\"}, \"retouch\": {\"preset\": null, \"local\": null, \"reason\": \"User requested no changes other than leveling\"}, \"beauty\": {\"level\": null, \"avoid\": [], \"reason\": \"No beauty request\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"No blur request\"}}",
+   "prompt_tokens": 10903,
+   "tool_calls": []
+  }
+ ]
+}

@@ -15,9 +15,14 @@ OUT = ROOT / "github_release"
 FILES = ["README.md", "LICENSE", "NOTICE.md", "requirements.txt", ".env.example", ".gitignore", "agent.py",
          "samples/README.md", "samples/SOURCES.md", "samples/film.jpg", "samples/epic_landscape.jpg",
          "luts/SOURCE_README.md", "luts/profiles.json", "models/.gitkeep", "mcp_server.py",
-         ".claude/skills/photo-retouch/SKILL.md"]
+         ".claude/skills/photo-retouch/SKILL.md",
+         # tool-choice test set: cases, test photos with their licences, published results (no images)
+         "evals/tool_choice_cases.json", "demo/Asian_young_woman.jpg",
+         "evals/tool_choice_photos/SOURCES.md", "evals/tool_choice_photos/LicenseAdobe.txt",
+         "evals/tool_choice_photos/LicenseAdobeMIT.txt"]
 GLOBS = ["agent_tools/*.py", "evals/*.py", "tests/*.py", "scripts/*.py", "docs/*.md", "docs/images/*.jpg",
-         "luts/*.png"]
+         "luts/*.png", "evals/tool_choice_photos/*.png", "evals/results/*/*.json",
+         "evals/results/*/traces/*.json"]
 NEVER = (".env", ".NEF", ".nef", ".dng", ".tif", ".tiff", "ground_truth.json", "label_overrides.json",
          "PRIVATE_SOURCES.md")
 

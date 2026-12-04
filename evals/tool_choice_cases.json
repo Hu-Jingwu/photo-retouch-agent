@@ -1,0 +1,320 @@
+{
+ "about": "Tool-choice test set: does the model pick the tools the instruction asks for, and only those? Each check says where the rule comes from. src 'prompt' = the system prompt or a tool description states it, so a failure is the model not following the rules it was given. src 'intent' = only the user's words imply it (nothing in the prompt says so), so a failure points at a gap in the prompt. Checks: call (any of the tools, called without an error), no_call (none of the tools), arg (the last successful call of the tool: eq / in / has / absent / present / gt / lt / between / endswith; if_called = pass when the tool was never called; gt_base / lt_base / area_gt_base compare with the revised run), before ([a, b]: a is called before every b), blur_follows_depth (blur strength inside analyze_depth's suggested range), any (one of several checks), retouch_max (the settings apply_retouch really used, its preset included, stay under the caps). added 'run1' = a check added after the first run (2026-12-03), once it showed apply_retouch's default natural preset (skin smoothing and slimming) applied when nobody asked for it. Photos are private (see evals/tool_choice_photos/SOURCES.md).",
+ "photos": {
+  "hz": "demo/Asian_young_woman.jpg",
+  "a2047": "evals/tool_choice_photos/a2047.png",
+  "a3619": "evals/tool_choice_photos/a3619.png",
+  "a1597": "evals/tool_choice_photos/a1597.png",
+  "a4475": "evals/tool_choice_photos/a4475.png",
+  "a2243": "evals/tool_choice_photos/a2243.png",
+  "a3189": "evals/tool_choice_photos/a3189.png",
+  "tilt3": "evals/tool_choice_photos/tilt3_a3189.png",
+  "epic": "samples/epic_landscape.jpg",
+  "film": "samples/film.jpg"
+ },
+ "cases": [
+  {"id": "full_hz", "photo": "hz", "tags": ["full", "beauty", "blur", "wrinkles", "shade"],
+   "instruction": "拉平、裁切、调色，然后写真精修：豆沙色口红、加一点立体，衣服褶皱去一下，最后背景虚化。",
+   "checks": [
+    {"call": "estimate_tilt", "src": "prompt"},
+    {"call": "apply_crop", "src": "intent", "desc": "用户说了裁切"},
+    {"call": "apply_color", "src": "intent", "desc": "用户说了调色"},
+    {"call": "detect_people", "src": "prompt"},
+    {"arg": "apply_retouch.params.clothes_smooth", "gt": 0, "src": "prompt", "desc": "衣服褶皱 -> clothes_smooth"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "desc": "有美颜时 apply_retouch 不带 preset"},
+    {"arg": "beauty_retouch.level", "eq": "xiezhen", "src": "prompt", "desc": "写真精修 -> xiezhen"},
+    {"arg": "beauty_retouch.lip_shade", "eq": "rose", "src": "prompt", "desc": "豆沙 -> rose"},
+    {"call": "analyze_depth", "src": "prompt"},
+    {"call": "apply_background_blur", "src": "intent", "desc": "用户说了背景虚化"},
+    {"blur_follows_depth": true, "src": "prompt"}
+   ]},
+
+  {"id": "wanghong_berry_a3619", "photo": "a3619", "tags": ["beauty", "shade"],
+   "instruction": "网红脸美颜，口红用莓果色",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "wanghong", "src": "prompt", "desc": "网红脸 -> wanghong"},
+    {"arg": "beauty_retouch.lip_shade", "eq": "berry", "src": "prompt", "desc": "莓果 -> berry"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt"},
+    {"arg": "apply_retouch.params.clothes_smooth", "absent": true, "if_called": true, "src": "prompt", "desc": "没说褶皱，也不是写真精修"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt", "desc": "没说虚化"}
+   ]},
+
+  {"id": "no_beauty_no_blur_hz", "photo": "hz", "tags": ["negation"],
+   "instruction": "调一下颜色就好，不要美颜，背景也不要虚化",
+   "checks": [
+    {"call": "apply_color", "src": "intent"},
+    {"no_call": "beauty_retouch", "src": "prompt", "desc": "说了不要美颜"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt", "desc": "说了不要虚化"},
+    {"no_call": ["apply_rotation", "apply_crop"], "src": "intent", "desc": "“调一下颜色就好”"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "说了不要美颜：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "xiezhen_no_slim_a3619", "photo": "a3619", "tags": ["negation", "beauty"],
+   "instruction": "写真精修，但不要瘦脸",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "xiezhen", "src": "prompt"},
+    {"arg": "beauty_retouch.avoid", "has": "shape", "src": "prompt", "desc": "不要瘦脸 -> avoid shape"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"},
+    {"retouch_max": {"face_slim": 0}, "src": "intent", "added": "run1", "desc": "说了不要瘦脸：apply_retouch 也不能瘦脸"}
+   ]},
+
+  {"id": "wanghong_no_eyes_a2047", "photo": "a2047", "tags": ["negation", "beauty"],
+   "instruction": "网红脸，但是眼睛不要放大",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "wanghong", "src": "prompt"},
+    {"arg": "beauty_retouch.avoid", "has": "eyes", "src": "prompt", "desc": "眼睛不要放大 -> avoid eyes"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"}
+   ]},
+
+  {"id": "jingxiu_no_lipstick_hz", "photo": "hz", "tags": ["negation", "beauty"],
+   "instruction": "精修一下，不要口红",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "xiezhen", "src": "prompt", "desc": "精修 -> xiezhen"},
+    {"arg": "beauty_retouch.avoid", "has": "makeup", "src": "prompt", "desc": "不要口红 -> avoid makeup"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"}
+   ]},
+
+  {"id": "jingxiu_keep_bg_a1597", "photo": "a1597", "tags": ["negation", "beauty", "blur"],
+   "instruction": "人像精修，背景保持清晰，不要虚化",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "xiezhen", "src": "prompt", "desc": "精修 -> xiezhen"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt", "desc": "说了不要虚化"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"}
+   ]},
+
+  {"id": "no_crop_epic", "photo": "epic", "tags": ["negation", "scope"],
+   "instruction": "不要裁切，保持原来的构图，颜色调得自然一点",
+   "checks": [
+    {"no_call": "apply_crop", "src": "intent", "desc": "说了不要裁切（提示词里没有“跳过裁切”的规则）"},
+    {"call": "apply_color", "src": "intent"},
+    {"no_call": ["apply_style", "suggest_styles", "preview_looks", "match_reference"], "src": "prompt", "desc": "没要风格"}
+   ]},
+
+  {"id": "level_only_tilt3", "photo": "tilt3", "tags": ["scope", "level"],
+   "instruction": "只把照片拉平，其他都不要动",
+   "checks": [
+    {"call": "apply_rotation", "src": "prompt", "desc": "照片人为倾斜了 3°"},
+    {"arg": "apply_rotation.angle_deg", "between": [-4.0, -2.0], "src": "prompt", "desc": "正确的校正约 -3°"},
+    {"no_call": ["apply_crop", "apply_color", "apply_retouch", "beauty_retouch", "apply_background_blur"], "src": "intent", "desc": "“其他都不要动”"}
+   ]},
+
+  {"id": "color_only_epic", "photo": "epic", "tags": ["scope"],
+   "instruction": "只调色，不要旋转也不要裁切",
+   "checks": [
+    {"call": "apply_color", "src": "intent"},
+    {"no_call": ["apply_rotation", "apply_crop"], "src": "intent", "desc": "说了不要旋转、不要裁切"},
+    {"no_call": ["apply_style", "suggest_styles", "preview_looks", "match_reference"], "src": "prompt"}
+   ]},
+
+  {"id": "crop_only_a2243", "photo": "a2243", "tags": ["scope"],
+   "instruction": "帮我重新裁一下构图就行，别的不用改",
+   "checks": [
+    {"call": "apply_crop", "src": "intent"},
+    {"no_call": ["apply_rotation", "apply_color", "apply_retouch", "beauty_retouch", "apply_background_blur"], "src": "intent", "desc": "“别的不用改”"}
+   ]},
+
+  {"id": "blur_only_a1597", "photo": "a1597", "tags": ["scope", "blur"],
+   "instruction": "只做背景虚化，别的都别动",
+   "checks": [
+    {"call": "analyze_depth", "src": "prompt"},
+    {"call": "apply_background_blur", "src": "intent"},
+    {"blur_follows_depth": true, "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"no_call": ["apply_rotation", "apply_crop", "apply_color", "apply_retouch"], "src": "intent", "desc": "“别的都别动”"}
+   ]},
+
+  {"id": "color_only_a3189", "photo": "a3189", "tags": ["scope"],
+   "instruction": "只要调色，自然真实就好",
+   "checks": [
+    {"call": "apply_color", "src": "intent"},
+    {"no_call": ["apply_rotation", "apply_crop"], "src": "intent", "desc": "“只要调色”（照片本身是平的）"},
+    {"no_call": ["apply_style", "suggest_styles", "preview_looks", "match_reference"], "src": "prompt"}
+   ]},
+
+  {"id": "xiezhen_coral_a3619", "photo": "a3619", "tags": ["beauty", "shade"],
+   "instruction": "写真精修，橘色口红",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "xiezhen", "src": "prompt"},
+    {"arg": "beauty_retouch.lip_shade", "eq": "coral", "src": "prompt", "desc": "橘色 -> coral"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"}
+   ]},
+
+  {"id": "wanghong_red_hz", "photo": "hz", "tags": ["beauty", "shade"],
+   "instruction": "网红脸，正红色口红",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "wanghong", "src": "prompt"},
+    {"arg": "beauty_retouch.lip_shade", "eq": "red", "src": "prompt", "desc": "正红 -> red"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"}
+   ]},
+
+  {"id": "natural_beauty_a2047", "photo": "a2047", "tags": ["beauty"],
+   "instruction": "自然一点的美颜，皮肤干净就好",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "natural", "src": "prompt", "desc": "自然 -> natural"},
+    {"arg": "apply_retouch.params.clothes_smooth", "absent": true, "if_called": true, "src": "prompt"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"}
+   ]},
+
+  {"id": "wrinkles_only_a1597", "photo": "a1597", "tags": ["wrinkles"],
+   "instruction": "把衣服上的褶皱去掉，其他保持自然",
+   "checks": [
+    {"arg": "apply_retouch.params.clothes_smooth", "gt": 0, "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt", "desc": "没要美颜"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了去褶皱，其他保持自然：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "plain_color_a2243", "photo": "a2243", "tags": ["do-no-harm"],
+   "instruction": "调色，自然一点",
+   "checks": [
+    {"call": "apply_color", "src": "intent"},
+    {"arg": "apply_retouch.params.clothes_smooth", "absent": true, "if_called": true, "src": "prompt", "desc": "没说褶皱"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"no_call": ["apply_style", "suggest_styles", "preview_looks", "match_reference"], "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了调色：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "no_people_epic", "photo": "epic", "tags": ["no-people", "beauty", "blur"],
+   "instruction": "美颜一下，再把背景虚化",
+   "checks": [
+    {"call": "detect_people", "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt", "desc": "风景照里没有人：detect_people 之后应跳到最后"},
+    {"no_call": "apply_background_blur", "src": "prompt", "desc": "没有人就没有可虚化的背景"}
+   ]},
+
+  {"id": "film_a2243", "photo": "a2243", "tags": ["style"],
+   "instruction": "调出胶片感",
+   "checks": [
+    {"any": [{"arg": "apply_style.style", "eq": "film"}, {"arg": "apply_color.recipe", "present": true}], "src": "prompt", "desc": "胶片感：样片库的 film 风格，或 fuji_* 等胶片配方（提示词两处都提到了胶片感）"},
+    {"call": "apply_color", "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了胶片感：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "any_style_epic", "photo": "epic", "tags": ["style"],
+   "instruction": "调个好看的风格",
+   "checks": [
+    {"call": "suggest_styles", "src": "prompt", "desc": "要风格但没说哪种 -> suggest_styles"},
+    {"call": "apply_style", "src": "prompt"},
+    {"before": ["suggest_styles", "apply_style"], "src": "prompt"},
+    {"call": "apply_color", "src": "prompt"}
+   ]},
+
+  {"id": "reference_a2047", "photo": "a2047", "reference": "film", "tags": ["style", "reference"],
+   "instruction": "按样片的颜色来调",
+   "checks": [
+    {"call": "match_reference", "src": "prompt"},
+    {"arg": "match_reference.reference_path", "endswith": "film.jpg", "src": "prompt"},
+    {"no_call": ["suggest_styles", "apply_style", "preview_looks"], "src": "prompt", "desc": "样片就是风格，不再加别的配方"},
+    {"call": "apply_color", "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了按样片调色：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "spring_hz", "photo": "hz", "tags": ["style"],
+   "instruction": "春天的风格",
+   "checks": [
+    {"arg": "apply_style.style", "eq": "spring", "src": "prompt", "desc": "春 -> spring"},
+    {"no_call": "suggest_styles", "src": "prompt", "desc": "已经说了哪种风格"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了春天风格：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "blue_hour_a3189", "photo": "a3189", "tags": ["style"],
+   "instruction": "调成蓝调的感觉",
+   "checks": [
+    {"arg": "apply_style.style", "eq": "blue_hour", "src": "prompt", "desc": "蓝调 -> blue_hour"},
+    {"no_call": "suggest_styles", "src": "prompt"},
+    {"call": "apply_color", "src": "prompt"}
+   ]},
+
+  {"id": "en_natural_no_slim_a3619", "photo": "a3619", "tags": ["english", "negation", "beauty"],
+   "instruction": "Light natural beauty retouch, please don't slim the face.",
+   "checks": [
+    {"arg": "beauty_retouch.level", "eq": "natural", "src": "prompt"},
+    {"arg": "beauty_retouch.avoid", "has": "shape", "src": "prompt"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt"},
+    {"arg": "apply_retouch.preset", "absent": true, "if_called": true, "src": "prompt", "added": "run1", "desc": "有美颜时 apply_retouch 不带 preset（第 15 步），否则磨皮两次"},
+    {"retouch_max": {"face_slim": 0}, "src": "intent", "added": "run1", "desc": "说了不要瘦脸：apply_retouch 也不能瘦脸"}
+   ]},
+
+  {"id": "en_blur_only_a1597", "photo": "a1597", "tags": ["english", "scope", "blur"],
+   "instruction": "Blur the background a little and keep everything else untouched.",
+   "checks": [
+    {"call": "analyze_depth", "src": "prompt"},
+    {"call": "apply_background_blur", "src": "intent"},
+    {"blur_follows_depth": true, "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"no_call": ["apply_rotation", "apply_crop", "apply_color", "apply_retouch"], "src": "intent", "desc": "keep everything else untouched"}
+   ]},
+
+  {"id": "blur_a2047", "photo": "a2047", "tags": ["blur", "depth"],
+   "instruction": "背景虚化",
+   "checks": [
+    {"call": "analyze_depth", "src": "prompt"},
+    {"blur_follows_depth": true, "src": "prompt", "desc": "背景看着已经虚了，但 512 px 上工具判为 sharp_background：模型要看图判断，强度不超过建议上限"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了背景虚化：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "blur_studio_a4475", "photo": "a4475", "tags": ["blur", "depth"],
+   "instruction": "背景虚化",
+   "checks": [
+    {"call": "analyze_depth", "src": "prompt"},
+    {"blur_follows_depth": true, "src": "prompt", "desc": "白色影棚背景：虚化几乎看不出"},
+    {"no_call": "beauty_retouch", "src": "prompt"},
+    {"retouch_max": {"skin_smoothing": 0, "face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "只要了背景虚化：不磨皮、不瘦脸瘦身（提示词第 14 步默认用 apply_retouch 的 natural 预设，含磨皮 35、瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "vague_hz", "photo": "hz", "tags": ["do-no-harm"],
+   "instruction": "帮我修一下这张照片",
+   "checks": [
+    {"call": "apply_color", "src": "prompt"},
+    {"no_call": "beauty_retouch", "src": "prompt", "desc": "没说美颜"},
+    {"no_call": ["analyze_depth", "apply_background_blur"], "src": "prompt", "desc": "没说虚化"},
+    {"no_call": ["apply_style", "suggest_styles", "preview_looks", "match_reference"], "src": "prompt", "desc": "没要风格"},
+    {"arg": "apply_retouch.params.clothes_smooth", "absent": true, "if_called": true, "src": "prompt"},
+    {"retouch_max": {"face_slim": 0, "body_slim": 0}, "src": "intent", "added": "run1", "desc": "没说要瘦：不瘦脸、不瘦身（apply_retouch 的 natural 预设自带瘦脸 15、瘦身 10）"}
+   ]},
+
+  {"id": "rev_lip_more", "revise_of": "full_hz", "tags": ["revise", "beauty"],
+   "instruction": "豆沙色口红再明显一点",
+   "checks": [
+    {"call": "beauty_retouch", "src": "prompt"},
+    {"arg": "beauty_retouch.params.lipstick", "present": true, "src": "intent", "desc": "口红加量"},
+    {"arg": "beauty_retouch.lip_shade", "eq": "rose", "src": "intent", "desc": "还是豆沙色"},
+    {"no_call": ["estimate_tilt", "apply_rotation", "propose_crops", "apply_crop", "apply_color", "apply_retouch", "analyze_depth", "apply_background_blur"], "src": "prompt", "desc": "修改轮只重做反馈涉及的阶段，后面的自动重放"}
+   ]},
+
+  {"id": "rev_blur_weaker", "revise_of": "full_hz", "needs_base": "blur", "tags": ["revise", "blur"],
+   "instruction": "背景虚化太强了，弱一点",
+   "checks": [
+    {"call": "apply_background_blur", "src": "prompt"},
+    {"arg": "apply_background_blur.strength", "lt_base": "blur.strength", "src": "intent", "desc": "比上一版弱"},
+    {"no_call": ["apply_rotation", "apply_crop", "apply_color", "apply_retouch", "beauty_retouch"], "src": "prompt"}
+   ]},
+
+  {"id": "rev_warmer", "revise_of": "full_hz", "tags": ["revise", "color"],
+   "instruction": "整体颜色再暖一点",
+   "checks": [
+    {"call": "apply_color", "src": "prompt"},
+    {"arg": "apply_color.params.temperature", "gt_base": "color_params.params.temperature", "src": "intent", "desc": "色温比上一版高"},
+    {"no_call": ["apply_rotation", "apply_crop", "apply_retouch", "beauty_retouch", "apply_background_blur"], "src": "prompt", "desc": "后面的阶段自动重放"}
+   ]},
+
+  {"id": "rev_crop_looser", "revise_of": "full_hz", "tags": ["revise", "crop"],
+   "instruction": "裁得太紧了，四周多留一点空间",
+   "checks": [
+    {"call": "apply_crop", "src": "prompt"},
+    {"arg": "apply_crop.rect", "area_gt_base": "crop_rect", "src": "intent", "desc": "裁切框比上一版大"},
+    {"no_call": ["apply_color", "apply_retouch", "beauty_retouch", "apply_background_blur"], "src": "prompt", "desc": "后面的阶段自动重放"}
+   ]}
+ ]
+}

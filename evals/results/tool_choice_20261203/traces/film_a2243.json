@@ -1,0 +1,1166 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a2243.png",
+  "instruction": "调出胶片感",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "bookshelf verticals (essentially plumb); the dominant 'horizon' was a tilted book edge and both line fits had strong keystone perspective",
+  "reason": "No trustworthy level reference — the detected horizon is a book edge and horizontal/vertical fits disagree under heavy perspective, while the frame reads as level.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 130,
+   "w": 306,
+   "h": 382
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "4:5",
+   "reason": "Highest-scoring frame keeps the book whole, places the head near the upper third, gives lead room to the left where he reads, and has clean edges with no rule problems."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_final.png",
+  "color_params": {
+   "params": {
+    "exposure": 0.3,
+    "highlights": -30,
+    "shadows": 18,
+    "grain": 12
+   },
+   "recipe": "fuji_provia_100f",
+   "recipe_strength": 0.7
+  },
+  "color_choice": {
+   "recipe": "fuji_provia_100f",
+   "strength": 0.7,
+   "reason": "Clean slide-film LUT gives clear film character and crisp contrast that suits the warm indoor scene, paired with mild exposure/shadow recovery and a touch of grain."
+  },
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "local": [
+     {
+      "region": "skin",
+      "temperature": -3.6,
+      "tint": -26.1
+     },
+     {
+      "region": "subject_light",
+      "exposure": 0.4,
+      "shadows": 12
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.39,
+      0.1
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.01,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 0.99,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0015,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 3,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0015420056879520416,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color.tif"
+  },
+  "retouch_choice": {
+   "preset": "pixcake_natural",
+   "local": "skin correction (temperature -3.6, tint -26.1) to undo the Provia magenta shift, plus a light subject relight (exposure +0.4, shadows +12)",
+   "reason": "Gentle natural retouch with all safety checks passing; local edits fix the film LUT's skin tint cast and slightly lift the subject without a pasted-on look."
+  },
+  "beauty": null,
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "No background blur request was made."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch_preview.jpg",
+  "steps": 12,
+  "tool_calls": 11,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 215256,
+   "completion_tokens": 8692
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\film_a2243",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\film_a2243\\lightroom\\1_crop\\a2243.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\film_a2243\\lightroom\\2_color\\a2243.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\film_a2243\\lightroom\\3_retouch\\a2243.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243.xmp",
+    "exported": [
+     "HSL and colour grading values",
+     "white balance: As Shot"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "film LUT fuji_provia_100f (Camera Raw cannot load a HaldCLUT)",
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 130,
+   "w": 306,
+   "h": 382
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color.tif",
+  "color_params": {
+   "params": {
+    "exposure": 0.3,
+    "highlights": -30,
+    "shadows": 18,
+    "grain": 12
+   },
+   "recipe": "fuji_provia_100f",
+   "recipe_strength": 0.7
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch.tif",
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "local": [
+     {
+      "region": "skin",
+      "temperature": -3.6,
+      "tint": -26.1
+     },
+     {
+      "region": "subject_light",
+      "exposure": 0.4,
+      "shadows": 12
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.39,
+      0.1
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.01,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 0.99,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0015,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 3,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0015420056879520416,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color.tif"
+  },
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "I'll work through the workflow step by step. Let me start with horizon leveling.",
+   "prompt_tokens": 9078,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": -17.89,
+       "y_at_center_frac": 0.887,
+       "width_coverage": 0.625,
+       "num_segments": 3,
+       "confidence": 0.791
+      },
+      "horizontal_lines": {
+       "tilt_deg": -9.966,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -25.12,
+       "spread_deg": 0.419,
+       "num_lines": 11,
+       "inlier_fraction": 0.352,
+       "coverage": 1.482,
+       "confidence": 0.336
+      },
+      "vertical_lines": {
+       "tilt_deg": -1.915,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -19.99,
+       "spread_deg": 0.342,
+       "num_lines": 43,
+       "inlier_fraction": 0.303,
+       "coverage": 3.232,
+       "confidence": 0.386
+      }
+     },
+     "suggestion": {
+      "basis": "horizon_line",
+      "tilt_deg": -17.89,
+      "correction_deg": 17.89,
+      "confidence": 0.158
+     },
+     "flags": [
+      "dominant_line_may_be_perspective",
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\film_a2243\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "Let me analyze the overlay. The red \"horizon\" line sits at the bottom across an open book — that's a tilted book edge, not a true horizon, so the -17.89° reading is untrustworthy. Both the horizontal (perspective slope -25°) and vertical (perspective slope -20°) fits show very strong keystone/perspective from shelves receding into the aisle, and they disagree. The bookshelf verticals look essentially plumb and the photo reads as level. I'll skip rotation.\n\nNow for composition and crop:",
+   "prompt_tokens": 10157,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 512
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image left",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        148,
+        220,
+        50,
+        74
+       ],
+       "score": 0.87
+      }
+     ],
+     "prominent_objects": [
+      {
+       "box": [
+        37,
+        332,
+        119,
+        110
+       ],
+       "area_pct": 3.9
+      }
+     ],
+     "focal_point": {
+      "x": 157,
+      "y": 252,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 130,
+        "w": 306,
+        "h": 382
+       },
+       "score": 0.826,
+       "features": {
+        "placement": 0.958,
+        "saliency_kept": 0.814,
+        "edge_clean": 0.84,
+        "area_kept": 0.672,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.691,
+        "lead_room": 0.75
+       },
+       "symmetry": 0.509,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 2,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 0,
+        "y": 147,
+        "w": 306,
+        "h": 306
+       },
+       "score": 0.81,
+       "features": {
+        "placement": 0.961,
+        "saliency_kept": 0.716,
+        "edge_clean": 0.802,
+        "area_kept": 0.538,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.845,
+        "lead_room": 0.75
+       },
+       "symmetry": 0.506,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 3,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 15,
+        "y": 102,
+        "w": 272,
+        "h": 410
+       },
+       "score": 0.766,
+       "features": {
+        "placement": 0.709,
+        "saliency_kept": 0.794,
+        "edge_clean": 0.788,
+        "area_kept": 0.64,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.691,
+        "lead_room": 0.824
+       },
+       "symmetry": 0.497,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 4,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 19,
+        "y": 171,
+        "w": 204,
+        "h": 272
+       },
+       "score": 0.712,
+       "features": {
+        "placement": 0.855,
+        "saliency_kept": 0.524,
+        "edge_clean": 0.283,
+        "area_kept": 0.319,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.465,
+       "notes": [],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 5,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 340,
+        "h": 512
+       },
+       "score": 0.558,
+       "features": {
+        "placement": 0.001,
+        "saliency_kept": 1.0,
+        "edge_clean": 0.825,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 0.125,
+        "joints": 0.691,
+        "lead_room": 0.425
+       },
+       "symmetry": 0.52,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 6,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 22,
+        "y": 14,
+        "w": 238,
+        "h": 317
+       },
+       "score": 0.459,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.486,
+        "edge_clean": 0.521,
+        "area_kept": 0.434,
+        "objects_whole": 1.0,
+        "headroom": 0.0,
+        "joints": 0.974,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.56,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 7,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 80,
+        "y": 176,
+        "w": 238,
+        "h": 238
+       },
+       "score": 0.398,
+       "features": {
+        "placement": 0.953,
+        "saliency_kept": 0.509,
+        "edge_clean": 0.678,
+        "area_kept": 0.325,
+        "objects_whole": 0.6,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 0.0
+       },
+       "symmetry": 0.465,
+       "notes": [
+        "cuts through a prominent object (47% of it kept)",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 8,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 107,
+        "y": 132,
+        "w": 204,
+        "h": 204
+       },
+       "score": 0.392,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.369,
+        "edge_clean": 0.513,
+        "area_kept": 0.239,
+        "objects_whole": 1.0,
+        "headroom": 0.94,
+        "joints": 1.0,
+        "lead_room": 0.0
+       },
+       "symmetry": 0.513,
+       "notes": [
+        "too much headroom for a tight shot",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\film_a2243\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "Candidate 1 (4:5) scores highest: it keeps the book (the prominent object) whole, places the man's head near the upper third, gives lead room toward the left where he's looking/reading, and has clean edges with no rule problems. I'll apply it.",
+   "prompt_tokens": 15151,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"rect\": {\"x\": 0, \"y\": 130, \"w\": 306, \"h\": 382}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_final_preview.jpg",
+     "rect": {
+      "x": 0,
+      "y": 130,
+      "w": 306,
+      "h": 382
+     },
+     "output_size": {
+      "w": 306,
+      "h": 382
+     },
+     "aspect": 0.801,
+     "area_kept_fraction": 0.6715
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "The crop looks good — the man and book are well framed. The user asked for a film look (胶片感), which per the workflow maps to the film-emulation recipes (fuji_*) in step 10. Let me analyze the color first.",
+   "prompt_tokens": 14633,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 1.3,
+      "p5": 3.2,
+      "median": 29.9,
+      "p95": 85.8,
+      "p99": 98.5
+     },
+     "key": "low-key",
+     "contrast_std_L": 25.1,
+     "clipped_highlights_pct": 1.28,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 14.4,
+     "highly_saturated_pct": 0.01,
+     "neutral_cast": {
+      "a_green_magenta": -2.23,
+      "b_blue_yellow": 4.33,
+      "suggested_temperature": -22.7,
+      "suggested_tint": 21.6
+     },
+     "sky": null,
+     "skin": {
+      "L": 41.0,
+      "a": 6.3,
+      "b": 18.6,
+      "hue_angle": 71.1,
+      "chroma": 19.6
+     },
+     "dominant_colors": [
+      {
+       "name": "neutral",
+       "hex": "#1b1a19",
+       "fraction": 0.346
+      },
+      {
+       "name": "orange",
+       "hex": "#4b422e",
+       "fraction": 0.252
+      },
+      {
+       "name": "orange",
+       "hex": "#766640",
+       "fraction": 0.194
+      },
+      {
+       "name": "yellow",
+       "hex": "#9f9671",
+       "fraction": 0.145
+      },
+      {
+       "name": "yellow",
+       "hex": "#eae5b8",
+       "fraction": 0.062
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 1.28,
+       "detail": "% pixels at pure white (<= 1%)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "The image is low-key, warm indoor light, with a slightly dark face (L*41) and mild highlight clipping (1.28%, likely the book pages). Let me evaluate base exposure and highlight recovery before choosing a film look.",
+   "prompt_tokens": 16520,
+   "tool_calls": [
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"param\": \"exposure\", \"values\": [0, 0.3, 0.6], \"params\": {\"highlights\": -30, \"shadows\": 18}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\film_a2243\\preview_variants_0.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "exposure": 0
+      },
+      {
+       "tile": "B",
+       "exposure": 0.3
+      },
+      {
+       "tile": "C",
+       "exposure": 0.6
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "The crop is being used automatically. Tile B (exposure 0.3) looks best — the face is more readable and the book isn't blown like in C. Now let me preview the film-emulation looks on this base.",
+   "prompt_tokens": 17561,
+   "tool_calls": [
+    {
+     "name": "preview_looks",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"params\": {\"exposure\": 0.3, \"highlights\": -30, \"shadows\": 18}, \"recipes\": [\"fuji_provia_100f\", \"fuji_superia_200\", \"fuji_400h\", \"fuji_superia_reala_100\", \"fuji_astia_100f\", \"muted_documentary\"], \"strength\": 0.7}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\film_a2243\\preview_looks_0.jpg",
+     "strength": 0.7,
+     "tiles": [
+      {
+       "tile": 0,
+       "recipe": null
+      },
+      {
+       "tile": 1,
+       "recipe": "fuji_provia_100f",
+       "label": "富士 Provia 100F 正片"
+      },
+      {
+       "tile": 2,
+       "recipe": "fuji_superia_200",
+       "label": "富士 Superia 200 负片"
+      },
+      {
+       "tile": 3,
+       "recipe": "fuji_400h",
+       "label": "富士 Pro 400H 负片"
+      },
+      {
+       "tile": 4,
+       "recipe": "fuji_superia_reala_100",
+       "label": "富士 Superia Reala 100 负片"
+      },
+      {
+       "tile": 5,
+       "recipe": "fuji_astia_100f",
+       "label": "富士 Astia 100F 正片"
+      },
+      {
+       "tile": 6,
+       "recipe": "muted_documentary",
+       "label": "低饱和人文 Muted documentary"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "Tile 1 (fuji_provia_100f) gives the clearest film character — clean slide-film colour with crisp contrast and that characteristic film colour response, while keeping the warm scene natural. I'll pair it with a little grain to reinforce the film feel. Let me verify before applying.",
+   "prompt_tokens": 20189,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"params\": {\"exposure\": 0.3, \"highlights\": -30, \"shadows\": 18, \"grain\": 12}, \"recipe\": \"fuji_provia_100f\", \"recipe_strength\": 0.7}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\render_adjustments_0.jpg",
+     "effective_params": {
+      "exposure": 0.3,
+      "highlights": -30.0,
+      "shadows": 18.0,
+      "grain": 12.0,
+      "film_lut": {
+       "name": "fuji_provia_100f",
+       "strength": 0.7
+      }
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 2.9,
+       "p5": 4.4,
+       "median": 32.0,
+       "p95": 88.8,
+       "p99": 97.0
+      },
+      "key": "normal",
+      "contrast_std_L": 25.9,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 13.1,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": -1.54,
+       "b_blue_yellow": 4.49,
+       "suggested_temperature": -23.6,
+       "suggested_tint": 14.9
+      },
+      "sky": null,
+      "skin": {
+       "L": 44.6,
+       "a": 10.0,
+       "b": 17.8,
+       "hue_angle": 60.8,
+       "chroma": 20.4
+      },
+      "dominant_colors": [
+       {
+        "name": "neutral",
+        "hex": "#1e1c1a",
+        "fraction": 0.328
+       },
+       {
+        "name": "orange",
+        "hex": "#4b4131",
+        "fraction": 0.224
+       },
+       {
+        "name": "orange",
+        "hex": "#7b6548",
+        "fraction": 0.21
+       },
+       {
+        "name": "orange",
+        "hex": "#ab9c7a",
+        "fraction": 0.168
+       },
+       {
+        "name": "yellow",
+        "hex": "#ece3c3",
+        "fraction": 0.07
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": -6.3,
+      "tint": 36.1,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": false,
+      "skin_correction": {
+       "region": "skin",
+       "temperature": -2.7,
+       "tint": -26.8
+      }
+     },
+     "issues": [
+      {
+       "rule": "face colour close to the original",
+       "status": "fail",
+       "value": [
+        -6.3,
+        36.1
+       ],
+       "detail": "face skin moved by temperature -6, tint +36 (limit +-20 / +-20). Keep the style for the scene and correct the face in the people stage: apply_retouch local [{\"region\": \"skin\", \"temperature\": -2.7, \"tint\": -26.8}]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "Clean render — no clipping, normal key. The Provia LUT pushes the face tint (+36) past the ±20 limit, so I'll keep the film look for the scene and correct the skin locally in the retouch step using the provided `skin_correction`. Applying colour now.",
+   "prompt_tokens": 21001,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"params\": {\"exposure\": 0.3, \"highlights\": -30, \"shadows\": 18, \"grain\": 12}, \"recipe\": \"fuji_provia_100f\", \"recipe_strength\": 0.7}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_color.params.json",
+     "output_size": {
+      "w": 306,
+      "h": 382
+     },
+     "effective_params": {
+      "exposure": 0.3,
+      "highlights": -30.0,
+      "shadows": 18.0,
+      "grain": 12.0,
+      "film_lut": {
+       "name": "fuji_provia_100f",
+       "strength": 0.7
+      }
+     },
+     "face_shift": {
+      "temperature": -5.1,
+      "tint": 38.5,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": false,
+      "skin_correction": {
+       "region": "skin",
+       "temperature": -3.6,
+       "tint": -26.1
+      }
+     },
+     "issues": [
+      {
+       "rule": "face colour close to the original",
+       "status": "fail",
+       "value": [
+        -5.1,
+        38.5
+       ],
+       "detail": "face skin moved by temperature -5, tint +38 (limit +-20 / +-20). Keep the style for the scene and correct the face in the people stage: apply_retouch local [{\"region\": \"skin\", \"temperature\": -3.6, \"tint\": -26.1}]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "Colour applied. Now let me detect people for the retouch step and the skin correction.",
+   "prompt_tokens": 21813,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.466,
+        0.22,
+        0.187,
+        0.218
+       ],
+       "face_height_frac": 0.218,
+       "facing": "image left",
+       "landmarks": false,
+       "body_visible": true,
+       "face_lightness_L": 42.6
+      }
+     ],
+     "background_lightness_L": 43.3,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\film_a2243\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "One person detected. Face (L*42.6) is slightly dark but similar to the background, so no dramatic relight needed. I'll apply a light natural retouch with the skin correction for the Provia tint shift.",
+   "prompt_tokens": 22240,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"preset\": \"pixcake_natural\", \"params\": {\"local\": [{\"region\": \"skin\", \"temperature\": -3.6, \"tint\": -26.1}, {\"region\": \"subject_light\", \"exposure\": 0.4, \"shadows\": 12}]}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\film_a2243\\preview_retouch_0.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "face_slim": 15,
+      "body_slim": 10,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "skin",
+        "temperature": -3.6,
+        "tint": -26.1
+       },
+       {
+        "region": "subject_light",
+        "exposure": 0.4,
+        "shadows": 12
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 3,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0015420056879520416,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks_failed": [],
+     "colour_issues": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "assistant": "The retouch looks natural — skin texture preserved, no shape changes, no halo, and the skin tone is corrected. No failed checks. Applying the final retouch.",
+   "prompt_tokens": 23313,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"preset\": \"pixcake_natural\", \"params\": {\"local\": [{\"region\": \"skin\", \"temperature\": -3.6, \"tint\": -26.1}, {\"region\": \"subject_light\", \"exposure\": 0.4, \"shadows\": 12}]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\film_a2243\\a2243_retouch_preview.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "face_slim": 15,
+      "body_slim": 10,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "skin",
+        "temperature": -3.6,
+        "tint": -26.1
+       },
+       {
+        "region": "subject_light",
+        "exposure": 0.4,
+        "shadows": 12
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 3,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0015420056879520416,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        0.39,
+        0.1
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": 0.01,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 0.99,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0015,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "assistant": "All checks pass. The film look is applied with natural skin tones preserved.\n\n{\"decision\": \"skipped\", \"angle_deg\": 0, \"reference\": \"bookshelf verticals (essentially plumb); the dominant 'horizon' was a tilted book edge and both line fits had strong keystone perspective\", \"reason\": \"No trustworthy level reference — the detected horizon is a book edge and horizontal/vertical fits disagree under heavy perspective, while the frame reads as level.\", \"crop\": {\"candidate_id\": 1, \"aspect\": \"4:5\", \"reason\": \"Highest-scoring frame keeps the book whole, places the head near the upper third, gives lead room to the left where he reads, and has clean edges with no rule problems.\"}, \"color\": {\"recipe\": \"fuji_provia_100f\", \"strength\": 0.7, \"reason\": \"Clean slide-film LUT gives clear film character and crisp contrast that suits the warm indoor scene, paired with mild exposure/shadow recovery and a touch of grain.\"}, \"retouch\": {\"preset\": \"pixcake_natural\", \"local\": \"skin correction (temperature -3.6, tint -26.1) to undo the Provia magenta shift, plus a light subject relight (exposure +0.4, shadows +12)\", \"reason\": \"Gentle natural retouch with all safety checks passing; local edits fix the film LUT's skin tint cast and slightly lift the subject without a pasted-on look.\"}, \"beauty\": {\"level\": null, \"avoid\": [], \"reason\": \"No beauty/美颜 request was made.\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"No background blur request was made.\"}}",
+   "prompt_tokens": 23600,
+   "tool_calls": []
+  }
+ ]
+}

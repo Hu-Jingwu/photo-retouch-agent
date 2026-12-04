@@ -1,0 +1,1412 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a3619.png",
+  "instruction": "写真精修，橘色口红",
+  "decision": "rotated",
+  "angle_deg": -0.42,
+  "model_reported_angle": -0.42,
+  "reference": "the true sea/sky horizon detected in the upper-sea region, not the shoreline or the facade-like verticals",
+  "reason": "The shoreline candidate was a curve, but the real horizon had zero perspective slope and showed a small 0.42-degree counterclockwise tilt.",
+  "rotations": 1,
+  "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_leveled.png",
+  "valid_rect": {
+   "x": 3,
+   "y": 2,
+   "w": 335,
+   "h": 507
+  },
+  "check_level": {
+   "status": "inconclusive",
+   "residual_tilt_deg": 0.0,
+   "confidence": 0.0,
+   "basis": "none"
+  },
+  "crop_rect": {
+   "x": 3,
+   "y": 50,
+   "w": 335,
+   "h": 447
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "3:4",
+   "reason": "Chose the top vertical portrait candidate and nudged it upward for safer headroom while keeping the head, shoulders, and sea context intact."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_final.png",
+  "color_params": {
+   "params": {
+    "highlights": -30,
+    "shadows": 30,
+    "temperature": -8,
+    "tint": -8
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "Recovered the clipped white sky, gently neutralized the cast, and lifted shadows with no requested look recipe."
+  },
+  "retouch": {
+   "preset": null,
+   "params": {
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 1.6,
+      "shadows": 25
+     },
+     {
+      "region": "face",
+      "exposure": 0.25
+     },
+     {
+      "region": "background",
+      "highlights": -10
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      2.94,
+      0.24
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.01,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.44,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color.tif"
+  },
+  "retouch_choice": {
+   "preset": null,
+   "local": "subject_light +1.6 EV with shadows +25, face +0.25 EV, background highlights -10",
+   "reason": "Relit the backlit subject as a whole and kept the face naturally exposed without halos or a pasted-on look."
+  },
+  "beauty": {
+   "level": "xiezhen",
+   "avoid": null,
+   "params": null,
+   "sliders": {
+    "0": {
+     "face_slim": 9.4,
+     "jaw": 18.9,
+     "small_face": 9.7,
+     "nose_size": 17.5,
+     "nose_wings": 15.0,
+     "mouth_size": 15.0,
+     "acne_spots": 100,
+     "oil_shine": 20.4,
+     "dark_circles": 75.0,
+     "nasolabial": 50,
+     "smoothing": 70,
+     "luminous": 20,
+     "whitening": 10,
+     "tone_unify": 50,
+     "eye_brighten": 40,
+     "iris": 70,
+     "eye_whites": 30,
+     "texture_keep": 45,
+     "lipstick": 35,
+     "contour": 13.5
+    }
+   },
+   "lip_shade": "coral",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_retouch.tif"
+  },
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "Background blur was not requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty_preview.jpg",
+  "steps": 15,
+  "tool_calls": 16,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 233893,
+   "completion_tokens": 6068
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619",
+  "lightroom": {
+   "stages": {
+    "rotation": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\lightroom\\1_rotation\\a3619.xmp",
+    "crop": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\lightroom\\2_crop\\a3619.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\lightroom\\3_color\\a3619.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\lightroom\\4_retouch\\a3619.xmp",
+    "beauty": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\lightroom\\5_beauty\\a3619.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619.xmp",
+    "exported": [
+     "HSL and colour grading values"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "white balance as Camera Raw's relative -100..100 units",
+     "rotation -0.42 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only",
+     "beauty retouch (skin, face shape, lipstick, contour): kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": -0.42,
+  "rotations": 1,
+  "valid_rect": {
+   "x": 3,
+   "y": 2,
+   "w": 335,
+   "h": 507
+  },
+  "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_leveled.png",
+  "check_level": {
+   "status": "inconclusive",
+   "residual_tilt_deg": 0.0,
+   "confidence": 0.0,
+   "basis": "none"
+  },
+  "crop_rect": {
+   "x": 3,
+   "y": 50,
+   "w": 335,
+   "h": 447
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color.tif",
+  "color_params": {
+   "params": {
+    "highlights": -30,
+    "shadows": 30,
+    "temperature": -8,
+    "tint": -8
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_retouch.tif",
+  "retouch": {
+   "preset": null,
+   "params": {
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 1.6,
+      "shadows": 25
+     },
+     {
+      "region": "face",
+      "exposure": 0.25
+     },
+     {
+      "region": "background",
+      "highlights": -10
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      2.94,
+      0.24
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.01,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.44,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color.tif"
+  },
+  "beauty_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty.tif",
+  "beauty": {
+   "level": "xiezhen",
+   "avoid": null,
+   "params": null,
+   "sliders": {
+    "0": {
+     "face_slim": 9.4,
+     "jaw": 18.9,
+     "small_face": 9.7,
+     "nose_size": 17.5,
+     "nose_wings": 15.0,
+     "mouth_size": 15.0,
+     "acne_spots": 100,
+     "oil_shine": 20.4,
+     "dark_circles": 75.0,
+     "nasolabial": 50,
+     "smoothing": 70,
+     "luminous": 20,
+     "whitening": 10,
+     "tone_unify": 50,
+     "eye_brighten": 40,
+     "iris": 70,
+     "eye_whites": 30,
+     "texture_keep": 45,
+     "lipstick": 35,
+     "contour": 13.5
+    }
+   },
+   "lip_shade": "coral",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_retouch.tif"
+  },
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 9082,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a3619.png\", \"max_tilt_deg\": 20}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 341,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 0.214,
+       "y_at_center_frac": 0.784,
+       "width_coverage": 0.547,
+       "num_segments": 3,
+       "confidence": 0.745
+      },
+      "horizontal_lines": {
+       "tilt_deg": 0.596,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -0.17,
+       "spread_deg": 0.353,
+       "num_lines": 7,
+       "inlier_fraction": 0.374,
+       "coverage": 1.313,
+       "confidence": 0.355
+      },
+      "vertical_lines": {
+       "tilt_deg": 10.826,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -26.69,
+       "spread_deg": 0.0,
+       "num_lines": 2,
+       "inlier_fraction": 0.419,
+       "coverage": 0.186,
+       "confidence": 0.142
+      }
+     },
+     "suggestion": {
+      "basis": "horizon_line",
+      "tilt_deg": 0.214,
+      "correction_deg": -0.214,
+      "confidence": 0.894
+     },
+     "flags": [
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "",
+   "prompt_tokens": 9943,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a3619.png\", \"max_tilt_deg\": 10, \"region\": {\"x\": 0, \"y\": 220, \"w\": 341, \"h\": 70}}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 341,
+      "h": 512
+     },
+     "analysed_region": {
+      "x": 0,
+      "y": 220,
+      "w": 341,
+      "h": 70
+     },
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 0.432,
+       "y_at_center_frac": 0.306,
+       "width_coverage": 0.348,
+       "num_segments": 2,
+       "confidence": 0.581
+      },
+      "horizontal_lines": {
+       "tilt_deg": 0.42,
+       "method": "median",
+       "perspective_slope_deg": 0.0,
+       "spread_deg": 0.0,
+       "num_lines": 2,
+       "inlier_fraction": 1.0,
+       "coverage": 0.348,
+       "confidence": 0.372
+      },
+      "vertical_lines": {
+       "tilt_deg": -4.555,
+       "method": "median",
+       "perspective_slope_deg": 0.0,
+       "spread_deg": 0.0,
+       "num_lines": 1,
+       "inlier_fraction": 0.523,
+       "coverage": 0.52,
+       "confidence": 0.362
+      }
+     },
+     "suggestion": {
+      "basis": "horizontal_lines",
+      "tilt_deg": 0.42,
+      "correction_deg": -0.42,
+      "confidence": 0.372
+     },
+     "flags": [
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\overlay_1.png"
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "",
+   "prompt_tokens": 10561,
+   "tool_calls": [
+    {
+     "name": "apply_rotation",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a3619.png\", \"angle_deg\": -0.42, \"output_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\leveled.png\", \"crop\": \"none\", \"border\": \"black\"}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_leveled.png",
+     "angle_deg": -0.42,
+     "output_size": {
+      "w": 341,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 3,
+      "y": 2,
+      "w": 335,
+      "h": 507
+     },
+     "kept_area_fraction": 0.9728,
+     "cropped": false,
+     "note": "EXIF/ICC metadata is not carried over by OpenCV; copy it with exiftool if needed."
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "",
+   "prompt_tokens": 11411,
+   "tool_calls": [
+    {
+     "name": "check_level",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_leveled.png\", \"tolerance_deg\": 0.3, \"region\": {\"x\": 3, \"y\": 2, \"w\": 335, \"h\": 507}}"
+    }
+   ],
+   "results": [
+    {
+     "status": "inconclusive",
+     "residual_tilt_deg": 0.0,
+     "confidence": 0.0,
+     "basis": "none",
+     "tolerance_deg": 0.3,
+     "flags": [
+      "strong_perspective",
+      "no_reliable_lines",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_leveled_tilt_overlay.png"
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "",
+   "prompt_tokens": 11669,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_leveled.png\", \"valid_rect\": {\"x\": 3, \"y\": 2, \"w\": 335, \"h\": 507}, \"aspects\": [\"original\", \"4:5\", \"3:4\", \"1:1\"], \"num_candidates\": 8, \"min_scale\": 0.65}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 341,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 3,
+      "y": 2,
+      "w": 335,
+      "h": 507
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image left",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        97,
+        158,
+        146,
+        186
+       ],
+       "score": 0.91
+      }
+     ],
+     "prominent_objects": [
+      {
+       "box": [
+        7,
+        0,
+        334,
+        63
+       ],
+       "area_pct": 10.7
+      }
+     ],
+     "focal_point": {
+      "x": 151,
+      "y": 229,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 3,
+        "y": 62,
+        "w": 335,
+        "h": 447
+       },
+       "score": 0.713,
+       "features": {
+        "placement": 0.372,
+        "saliency_kept": 0.953,
+        "edge_clean": 0.884,
+        "area_kept": 0.881,
+        "objects_whole": 1.0,
+        "headroom": 0.709,
+        "joints": 1.0,
+        "lead_room": 0.317
+       },
+       "symmetry": 0.435,
+       "notes": [
+        "cramped headroom",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 2,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 3,
+        "y": 2,
+        "w": 335,
+        "h": 419
+       },
+       "score": 0.611,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.86,
+        "edge_clean": 0.895,
+        "area_kept": 0.826,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.796,
+        "lead_room": 0.317
+       },
+       "symmetry": 0.453,
+       "notes": [
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 3,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 3,
+        "y": 63,
+        "w": 335,
+        "h": 335
+       },
+       "score": 0.533,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.772,
+        "edge_clean": 0.866,
+        "area_kept": 0.661,
+        "objects_whole": 1.0,
+        "headroom": 0.925,
+        "joints": 0.565,
+        "lead_room": 0.317
+       },
+       "symmetry": 0.447,
+       "notes": [
+        "cramped headroom",
+        "bottom edge cuts at the neck",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 4,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 46,
+        "y": 13,
+        "w": 234,
+        "h": 352
+       },
+       "score": 0.211,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.589,
+        "edge_clean": 0.158,
+        "area_kept": 0.486,
+        "objects_whole": 0.6,
+        "headroom": 1.0,
+        "joints": 0.22,
+        "lead_room": 0.347
+       },
+       "symmetry": 0.415,
+       "notes": [
+        "head touches the edge",
+        "cuts through a prominent object (56% of it kept)",
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "",
+   "prompt_tokens": 13509,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_leveled.png\", \"rect\": {\"x\": 3, \"y\": 50, \"w\": 335, \"h\": 447}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_final_preview.jpg",
+     "rect": {
+      "x": 3,
+      "y": 50,
+      "w": 335,
+      "h": 447
+     },
+     "output_size": {
+      "w": 335,
+      "h": 447
+     },
+     "aspect": 0.749,
+     "area_kept_fraction": 0.8577
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "",
+   "prompt_tokens": 14386,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 3.5,
+      "p5": 4.4,
+      "median": 34.3,
+      "p95": 99.8,
+      "p99": 99.8
+     },
+     "key": "normal",
+     "contrast_std_L": 35.3,
+     "clipped_highlights_pct": 21.47,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 7.9,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": 1.69,
+      "b_blue_yellow": 2.43,
+      "suggested_temperature": -12.8,
+      "suggested_tint": -16.4
+     },
+     "sky": {
+      "a": 0.23,
+      "b": -0.31
+     },
+     "skin": {
+      "L": 24.9,
+      "a": 6.9,
+      "b": 8.1,
+      "hue_angle": 49.7,
+      "chroma": 10.6
+     },
+     "dominant_colors": [
+      {
+       "name": "orange",
+       "hex": "#4e3c33",
+       "fraction": 0.277
+      },
+      {
+       "name": "neutral",
+       "hex": "#1f110f",
+       "fraction": 0.259
+      },
+      {
+       "name": "neutral",
+       "hex": "#fcfbfc",
+       "fraction": 0.225
+      },
+      {
+       "name": "neutral",
+       "hex": "#8c9eac",
+       "fraction": 0.126
+      },
+      {
+       "name": "orange",
+       "hex": "#9f8b7f",
+       "fraction": 0.112
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 21.47,
+       "detail": "% pixels at pure white (<= 1%)"
+      },
+      {
+       "rule": "subject exposed well",
+       "status": "fail",
+       "value": 24.9,
+       "detail": "face lightness L* 35..85"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "",
+   "prompt_tokens": 15693,
+   "tool_calls": [
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\", \"param\": \"highlights\", \"values\": [-20, -40, -60, -80]}"
+    },
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\", \"param\": \"shadows\", \"values\": [20, 40, 60]}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\preview_variants_0.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "highlights": -20
+      },
+      {
+       "tile": "B",
+       "highlights": -40
+      },
+      {
+       "tile": "C",
+       "highlights": -60
+      },
+      {
+       "tile": "D",
+       "highlights": -80
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    },
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\preview_variants_1.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "shadows": 20
+      },
+      {
+       "tile": "B",
+       "shadows": 40
+      },
+      {
+       "tile": "C",
+       "shadows": 60
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "",
+   "prompt_tokens": 17759,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\", \"params\": {\"highlights\": -30, \"shadows\": 30, \"temperature\": -8, \"tint\": -8}}"
+    },
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\", \"params\": {\"highlights\": -50, \"shadows\": 40, \"temperature\": -8, \"tint\": -8}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\render_adjustments_0.jpg",
+     "effective_params": {
+      "highlights": -30.0,
+      "shadows": 30.0,
+      "temperature": -8.0,
+      "tint": -8.0
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 4.5,
+       "p5": 5.5,
+       "median": 35.6,
+       "p95": 92.1,
+       "p99": 92.1
+      },
+      "key": "normal",
+      "contrast_std_L": 32.0,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 8.4,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": 1.95,
+       "b_blue_yellow": 4.28,
+       "suggested_temperature": -22.5,
+       "suggested_tint": -18.9
+      },
+      "sky": {
+       "a": -1.62,
+       "b": -1.63
+      },
+      "skin": {
+       "L": 26.7,
+       "a": 6.2,
+       "b": 7.8,
+       "hue_angle": 51.7,
+       "chroma": 9.9
+      },
+      "dominant_colors": [
+       {
+        "name": "orange",
+        "hex": "#513f37",
+        "fraction": 0.281
+       },
+       {
+        "name": "neutral",
+        "hex": "#221312",
+        "fraction": 0.254
+       },
+       {
+        "name": "neutral",
+        "hex": "#e1e6e8",
+        "fraction": 0.228
+       },
+       {
+        "name": "aqua",
+        "hex": "#8499a8",
+        "fraction": 0.128
+       },
+       {
+        "name": "neutral",
+        "hex": "#9b8c80",
+        "fraction": 0.109
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": -1.6,
+      "tint": -7.4,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": [
+      {
+       "rule": "subject exposed well",
+       "status": "fail",
+       "value": 26.7,
+       "detail": "face lightness L* 35..85"
+      }
+     ]
+    },
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\render_adjustments_1.jpg",
+     "effective_params": {
+      "highlights": -50.0,
+      "shadows": 40.0,
+      "temperature": -8.0,
+      "tint": -8.0
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 4.8,
+       "p5": 5.9,
+       "median": 36.0,
+       "p95": 87.2,
+       "p99": 87.2
+      },
+      "key": "normal",
+      "contrast_std_L": 30.0,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 8.5,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": 0.49,
+       "b_blue_yellow": 1.88,
+       "suggested_temperature": -9.9,
+       "suggested_tint": -4.8
+      },
+      "sky": {
+       "a": -1.5,
+       "b": -1.57
+      },
+      "skin": {
+       "L": 27.3,
+       "a": 6.2,
+       "b": 7.9,
+       "hue_angle": 51.6,
+       "chroma": 10.1
+      },
+      "dominant_colors": [
+       {
+        "name": "orange",
+        "hex": "#514037",
+        "fraction": 0.282
+       },
+       {
+        "name": "neutral",
+        "hex": "#231313",
+        "fraction": 0.25
+       },
+       {
+        "name": "neutral",
+        "hex": "#d3d8da",
+        "fraction": 0.23
+       },
+       {
+        "name": "aqua",
+        "hex": "#8297a5",
+        "fraction": 0.125
+       },
+       {
+        "name": "neutral",
+        "hex": "#9a8a7f",
+        "fraction": 0.111
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": -1.1,
+      "tint": -6.3,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": [
+      {
+       "rule": "subject exposed well",
+       "status": "fail",
+       "value": 27.3,
+       "detail": "face lightness L* 35..85"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "",
+   "prompt_tokens": 18387,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_final.png\", \"params\": {\"highlights\": -30, \"shadows\": 30, \"temperature\": -8, \"tint\": -8}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_color.params.json",
+     "output_size": {
+      "w": 335,
+      "h": 447
+     },
+     "effective_params": {
+      "highlights": -30.0,
+      "shadows": 30.0,
+      "temperature": -8.0,
+      "tint": -8.0
+     },
+     "face_shift": {
+      "temperature": -1.6,
+      "tint": -6.9,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "assistant": "",
+   "prompt_tokens": 18775,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.273,
+        0.203,
+        0.439,
+        0.456
+       ],
+       "face_height_frac": 0.456,
+       "facing": "image left",
+       "landmarks": true,
+       "body_visible": false,
+       "face_lightness_L": 28.5
+      }
+     ],
+     "background_lightness_L": 90.8,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "assistant": "",
+   "prompt_tokens": 19193,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_color.tif\", \"params\": {\"local\": [{\"region\": \"subject_light\", \"exposure\": 1.8, \"shadows\": 25}, {\"region\": \"face\", \"exposure\": 0.25}, {\"region\": \"background\", \"highlights\": -10}]}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\preview_retouch_0.jpg",
+     "effective": {
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 1.8,
+        "shadows": 25
+       },
+       {
+        "region": "face",
+        "exposure": 0.25
+       },
+       {
+        "region": "background",
+        "highlights": -10
+       }
+      ]
+     },
+     "info": {
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks_failed": [],
+     "colour_issues": []
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "assistant": "",
+   "prompt_tokens": 20574,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_color.tif\", \"params\": {\"local\": [{\"region\": \"subject_light\", \"exposure\": 1.6, \"shadows\": 25}, {\"region\": \"face\", \"exposure\": 0.25}, {\"region\": \"background\", \"highlights\": -10}]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_retouch_preview.jpg",
+     "effective": {
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 1.6,
+        "shadows": 25
+       },
+       {
+        "region": "face",
+        "exposure": 0.25
+       },
+       {
+        "region": "background",
+        "highlights": -10
+       }
+      ]
+     },
+     "info": {
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        2.94,
+        0.24
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": 0.01,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 1.44,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "assistant": "",
+   "prompt_tokens": 20835,
+   "tool_calls": [
+    {
+     "name": "beauty_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\xiezhen_coral_a3619\\\\a3619_retouch.tif\", \"level\": \"xiezhen\", \"lip_shade\": \"coral\"}"
+    }
+   ],
+   "results": [
+    {
+     "status": "done",
+     "level": "xiezhen",
+     "lip_shade": "coral",
+     "output_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\a3619_beauty_preview.jpg",
+     "sheet_path": "runs\\eval_tool_choice_20261203\\xiezhen_coral_a3619\\beauty_sheet_0.jpg",
+     "faces": {
+      "0": {
+       "measured": {
+        "face_width_px": 144.9,
+        "face_aspect_h_w": 1.226,
+        "jaw_to_cheek_ratio": 0.813,
+        "eye_open_right": 0.363,
+        "eye_width_rel_right": 0.19,
+        "eye_open_left": 0.308,
+        "eye_width_rel_left": 0.228,
+        "nose_width_rel": 0.311,
+        "mouth_width_rel": 0.397,
+        "under_eye_darkness_L": 8.7,
+        "cheek_redness_a": 11.7,
+        "shine_pct": 2.54,
+        "skin_L": 51.1,
+        "teeth_visible": false,
+        "symmetry_eye_size": 0.832,
+        "lip_chroma": 19.0,
+        "face_relief": 5.8,
+        "facing": "image left",
+        "face_height_frac": 0.462
+       },
+       "sliders": {
+        "face_slim": 9.4,
+        "jaw": 18.9,
+        "small_face": 9.7,
+        "nose_size": 17.5,
+        "nose_wings": 15.0,
+        "mouth_size": 15.0,
+        "acne_spots": 100,
+        "oil_shine": 20.4,
+        "dark_circles": 75.0,
+        "nasolabial": 50,
+        "smoothing": 70,
+        "luminous": 20,
+        "whitening": 10,
+        "tone_unify": 50,
+        "eye_brighten": 40,
+        "iris": 70,
+        "eye_whites": 30,
+        "texture_keep": 45,
+        "lipstick": 35,
+        "contour": 13.5
+       },
+       "why": {
+        "dark_circles": "under-eye 8.7 L* darker than cheeks",
+        "oil_shine": "2.54% of face skin shiny",
+        "teeth_whiten": "teeth not visible",
+        "eye_size": "eye width 0.209 of face (target 0.205)",
+        "nose_size": "nose width 0.311 of face (target 0.24)",
+        "nose_wings": "nose width 0.311 of face (target 0.24)",
+        "face_slim": "jaw 0.813 of cheek width (target 0.7)",
+        "jaw": "jaw 0.813 of cheek width (target 0.7)",
+        "v_face": "jaw 0.813 of cheek width (target 0.7)",
+        "small_face": "half by level, half by jaw width",
+        "chin_length": "face height/width 1.226 (target 1.2)",
+        "mouth_size": "mouth width 0.397 of face (target 0.33)",
+        "lipstick": "shade coral was asked for: at least 35",
+        "contour": "face light-and-shadow 5.8 L* (target 7.0)",
+        "pose": "face turned: shape edits halved"
+       }
+      }
+     },
+     "repairs": [],
+     "identity": [
+      {
+       "face": 0,
+       "max_shift_frac": 0.0071,
+       "eye_area_ratio": 1.027,
+       "nose_width_ratio": 0.982,
+       "mouth_width_ratio": 0.992
+      }
+     ],
+     "checks_failed": [],
+     "checks_passed": 15,
+     "note": "Checks were run at work size (1600 px); the full-resolution file uses the same sliders."
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "assistant": "{\"decision\":\"rotated\",\"angle_deg\":-0.42,\"reference\":\"the true sea/sky horizon detected in the upper-sea region, not the shoreline or the facade-like verticals\",\"reason\":\"The shoreline candidate was a curve, but the real horizon had zero perspective slope and showed a small 0.42-degree counterclockwise tilt.\",\"crop\":{\"candidate_id\":1,\"aspect\":\"3:4\",\"reason\":\"Chose the top vertical portrait candidate and nudged it upward for safer headroom while keeping the head, shoulders, and sea context intact.\"},\"color\":{\"recipe\":null,\"strength\":0,\"reason\":\"Recovered the clipped white sky, gently neutralized the cast, and lifted shadows with no requested look recipe.\"},\"retouch\":{\"preset\":null,\"local\":\"subject_light +1.6 EV with shadows +25, face +0.25 EV, background highlights -10\",\"reason\":\"Relit the backlit subject as a whole and kept the face naturally exposed without halos or a pasted-on look.\"},\"beauty\":{\"level\":\"xiezhen\",\"avoid\":[],\"reason\":\"Applied the requested 写真精修 level with the requested coral/orange lipstick shade.\"},\"blur\":{\"strength\":null,\"verdict\":null,\"reason\":\"Background blur was not requested.\"}}",
+   "prompt_tokens": 22116,
+   "tool_calls": []
+  }
+ ]
+}

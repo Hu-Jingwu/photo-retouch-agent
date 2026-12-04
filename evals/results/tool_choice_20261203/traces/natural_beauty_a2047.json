@@ -1,0 +1,838 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a2047.png",
+  "instruction": "自然一点的美颜，皮肤干净就好",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "none — detected lines were facial features (glasses, smile, shoulders), not true horizontals/verticals; confidences ~0.11",
+  "reason": "Natural portrait with no reliable level reference (flags: strong_perspective, horizontal_vertical_disagree), so rotating would be wrong.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 154,
+   "y": 0,
+   "w": 273,
+   "h": 341
+  },
+  "crop_choice": {
+   "candidate_id": 3,
+   "aspect": "4:5",
+   "reason": "Vertical crop isolates the subject with eyes near the upper third, clean headroom, no joint cuts, and a prominent face for a beauty retouch."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_final.png",
+  "color_params": {
+   "params": {
+    "highlights": -15
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "No style requested; only a technical fix of highlights -15 to remove 1.7% clipping in the bright smile."
+  },
+  "retouch": null,
+  "retouch_choice": {
+   "preset": null,
+   "local": null,
+   "reason": "Face already well-lit (L* 63.6), so no relighting or local adjustments were needed before the beauty step."
+  },
+  "beauty": {
+   "level": "natural",
+   "avoid": [
+    "makeup",
+    "contour",
+    "shape"
+   ],
+   "params": null,
+   "sliders": {
+    "0": {
+     "acne_spots": 80,
+     "oil_shine": 40.0,
+     "smoothing": 35,
+     "texture_keep": 60,
+     "tone_unify": 30,
+     "luminous": 10,
+     "eye_brighten": 25,
+     "eye_whites": 20,
+     "teeth_whiten": 25
+    }
+   },
+   "lip_shade": "natural",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color.tif"
+  },
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "Background blur was not requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty_preview.jpg",
+  "steps": 10,
+  "tool_calls": 9,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 135287,
+   "completion_tokens": 4129
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\lightroom\\1_crop\\a2047.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\lightroom\\2_color\\a2047.xmp",
+    "beauty": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\lightroom\\3_beauty\\a2047.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047.xmp",
+    "exported": [
+     "HSL and colour grading values",
+     "white balance: As Shot"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "beauty retouch (skin, face shape, lipstick, contour): kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 154,
+   "y": 0,
+   "w": 273,
+   "h": 341
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color.tif",
+  "color_params": {
+   "params": {
+    "highlights": -15
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": null,
+  "retouch": null,
+  "beauty_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty.tif",
+  "beauty": {
+   "level": "natural",
+   "avoid": [
+    "makeup",
+    "contour",
+    "shape"
+   ],
+   "params": null,
+   "sliders": {
+    "0": {
+     "acne_spots": 80,
+     "oil_shine": 40.0,
+     "smoothing": 35,
+     "texture_keep": 60,
+     "tone_unify": 30,
+     "luminous": 10,
+     "eye_brighten": 25,
+     "eye_whites": 20,
+     "teeth_whiten": 25
+    }
+   },
+   "lip_shade": "natural",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color.tif"
+  },
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "I'll work through the workflow: leveling, crop, color, then the natural beauty retouch you asked for.",
+   "prompt_tokens": 9077,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 512,
+      "h": 341
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 17.662,
+       "y_at_center_frac": 0.729,
+       "width_coverage": 0.066,
+       "num_segments": 1,
+       "confidence": 0.153
+      },
+      "horizontal_lines": {
+       "tilt_deg": 15.012,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -0.22,
+       "spread_deg": 0.134,
+       "num_lines": 3,
+       "inlier_fraction": 0.504,
+       "coverage": 0.16,
+       "confidence": 0.119
+      },
+      "vertical_lines": {
+       "tilt_deg": 7.318,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 7.03,
+       "spread_deg": 0.464,
+       "num_lines": 3,
+       "inlier_fraction": 0.389,
+       "coverage": 0.262,
+       "confidence": 0.116
+      }
+     },
+     "suggestion": {
+      "basis": "horizontal_lines",
+      "tilt_deg": 15.012,
+      "correction_deg": -15.012,
+      "confidence": 0.114
+     },
+     "flags": [
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "The overlay shows the \"lines\" are facial features (glasses, smile, shoulders), not real horizontal/vertical references — there's no true horizon or plumb line, and all confidences are ~0.11. This is a natural portrait, so I'll skip leveling. Now the crop stage.",
+   "prompt_tokens": 9853,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\", \"aspects\": [\"original\", \"4:5\", \"1:1\", \"3:4\"], \"num_candidates\": 6}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 512,
+      "h": 341
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 512,
+      "h": 341
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "camera",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        232,
+        98,
+        128,
+        156
+       ],
+       "score": 0.94
+      }
+     ],
+     "prominent_objects": [],
+     "focal_point": {
+      "x": 282,
+      "y": 163,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "original",
+       "orientation": "horizontal",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 341
+       },
+       "score": 0.78,
+       "features": {
+        "placement": 0.002,
+        "saliency_kept": 1.0,
+        "edge_clean": 1.0,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.317,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 2,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 122,
+        "y": 0,
+        "w": 341,
+        "h": 341
+       },
+       "score": 0.709,
+       "features": {
+        "placement": 0.003,
+        "saliency_kept": 0.915,
+        "edge_clean": 0.868,
+        "area_kept": 0.666,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.487,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 3,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 154,
+        "y": 0,
+        "w": 273,
+        "h": 341
+       },
+       "score": 0.661,
+       "features": {
+        "placement": 0.003,
+        "saliency_kept": 0.833,
+        "edge_clean": 0.73,
+        "area_kept": 0.533,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.489,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 4,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 198,
+        "y": 15,
+        "w": 205,
+        "h": 273
+       },
+       "score": 0.433,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.623,
+        "edge_clean": 0.089,
+        "area_kept": 0.32,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.407,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.494,
+       "notes": [
+        "head touches the edge",
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "For this portrait, the 4:5 vertical crop (candidate 3) best isolates the subject — eyes near the upper third, clean headroom, no joint cuts, and the face is prominent for a beauty retouch. Candidate 4 cuts at the neck, and the original wastes a lot of empty green space on the left.",
+   "prompt_tokens": 12338,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\", \"rect\": {\"x\": 154, \"y\": 0, \"w\": 273, \"h\": 341}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_final_preview.jpg",
+     "rect": {
+      "x": 154,
+      "y": 0,
+      "w": 273,
+      "h": 341
+     },
+     "output_size": {
+      "w": 273,
+      "h": 341
+     },
+     "aspect": 0.801,
+     "area_kept_fraction": 0.5332
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "The crop looks good — a clean vertical portrait. Now the color stage.",
+   "prompt_tokens": 12041,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_final.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 16.5,
+      "p5": 31.5,
+      "median": 45.8,
+      "p95": 77.6,
+      "p99": 87.9
+     },
+     "key": "normal",
+     "contrast_std_L": 12.8,
+     "clipped_highlights_pct": 1.7,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 23.0,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": 1.22,
+      "b_blue_yellow": 0.25,
+      "suggested_temperature": -1.3,
+      "suggested_tint": -11.8
+     },
+     "sky": null,
+     "skin": {
+      "L": 58.1,
+      "a": 14.3,
+      "b": 6.0,
+      "hue_angle": 22.9,
+      "chroma": 15.5
+     },
+     "dominant_colors": [
+      {
+       "name": "green",
+       "hex": "#55723b",
+       "fraction": 0.527
+      },
+      {
+       "name": "neutral",
+       "hex": "#626261",
+       "fraction": 0.174
+      },
+      {
+       "name": "red",
+       "hex": "#977c77",
+       "fraction": 0.143
+      },
+      {
+       "name": "red",
+       "hex": "#dfb4ac",
+       "fraction": 0.101
+      },
+      {
+       "name": "neutral",
+       "hex": "#3d3a3d",
+       "fraction": 0.056
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 1.7,
+       "detail": "% pixels at pure white (<= 1%)"
+      },
+      {
+       "rule": "natural skin hue",
+       "status": "fail",
+       "value": 22.9,
+       "detail": "Lab hue angle 25..72 deg (below = too red/magenta, above = too yellow/green)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "No style was requested, so I'll keep this a technical correction only. Highlights are slightly clipped (1.7%, mainly the white smile); let me preview a small highlight reduction.",
+   "prompt_tokens": 13331,
+   "tool_calls": [
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_final.png\", \"param\": \"highlights\", \"values\": [0, -15, -30]}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\preview_variants_0.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "highlights": 0
+      },
+      {
+       "tile": "B",
+       "highlights": -15
+      },
+      {
+       "tile": "C",
+       "highlights": -30
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "Tile B (−15) controls the bright smile naturally without flattening the image. I'll verify that correction.",
+   "prompt_tokens": 14191,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_final.png\", \"params\": {\"highlights\": -15}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\render_adjustments_0.jpg",
+     "effective_params": {
+      "highlights": -15.0
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 16.5,
+       "p5": 31.4,
+       "median": 45.8,
+       "p95": 76.1,
+       "p99": 85.2
+      },
+      "key": "normal",
+      "contrast_std_L": 12.4,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 22.9,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": 1.27,
+       "b_blue_yellow": 0.28,
+       "suggested_temperature": -1.5,
+       "suggested_tint": -12.2
+      },
+      "sky": null,
+      "skin": {
+       "L": 58.0,
+       "a": 14.2,
+       "b": 6.0,
+       "hue_angle": 22.9,
+       "chroma": 15.5
+      },
+      "dominant_colors": [
+       {
+        "name": "green",
+        "hex": "#55723b",
+        "fraction": 0.527
+       },
+       {
+        "name": "neutral",
+        "hex": "#6d6a68",
+        "fraction": 0.152
+       },
+       {
+        "name": "red",
+        "hex": "#9c7d78",
+        "fraction": 0.12
+       },
+       {
+        "name": "neutral",
+        "hex": "#464648",
+        "fraction": 0.103
+       },
+       {
+        "name": "red",
+        "hex": "#dbb1aa",
+        "fraction": 0.098
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": -0.2,
+      "tint": -0.5,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": [
+      {
+       "rule": "natural skin hue",
+       "status": "fail",
+       "value": 22.9,
+       "detail": "Lab hue angle 25..72 deg (below = too red/magenta, above = too yellow/green)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "Clipping is now 0%, and face L* is 58 (well within range). The remaining \"skin hue\" note is inherent to her natural complexion (unchanged from the original), not something I introduced — forcing it would make skin look unnatural. I'll apply this clean technical correction.",
+   "prompt_tokens": 14807,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_final.png\", \"params\": {\"highlights\": -15}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_color.params.json",
+     "output_size": {
+      "w": 273,
+      "h": 341
+     },
+     "effective_params": {
+      "highlights": -15.0
+     },
+     "face_shift": {
+      "temperature": -0.1,
+      "tint": -0.5,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "Color correction applied cleanly. Now the people step — the natural beauty retouch you asked for.",
+   "prompt_tokens": 15550,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.279,
+        0.292,
+        0.48,
+        0.46
+       ],
+       "face_height_frac": 0.46,
+       "facing": "camera",
+       "landmarks": true,
+       "body_visible": false,
+       "face_lightness_L": 63.6
+      }
+     ],
+     "background_lightness_L": 45.3,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "The face is well-lit (L* 63.6) with no local relighting needed. Since you asked for a natural beauty retouch focused on clean skin, I'll go straight to the beauty step at the natural level and skip makeup/contour/shape changes.",
+   "prompt_tokens": 15980,
+   "tool_calls": [
+    {
+     "name": "beauty_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\natural_beauty_a2047\\\\a2047_color.tif\", \"level\": \"natural\", \"avoid\": [\"makeup\", \"contour\", \"shape\"]}"
+    }
+   ],
+   "results": [
+    {
+     "status": "done",
+     "level": "natural",
+     "lip_shade": "natural",
+     "output_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\a2047_beauty_preview.jpg",
+     "sheet_path": "runs\\eval_tool_choice_20261203\\natural_beauty_a2047\\beauty_sheet_0.jpg",
+     "faces": {
+      "0": {
+       "measured": {
+        "face_width_px": 116.3,
+        "face_aspect_h_w": 1.18,
+        "jaw_to_cheek_ratio": 0.809,
+        "eye_open_right": 0.266,
+        "eye_width_rel_right": 0.161,
+        "eye_open_left": 0.23,
+        "eye_width_rel_left": 0.18,
+        "nose_width_rel": 0.318,
+        "mouth_width_rel": 0.479,
+        "under_eye_darkness_L": 1.2,
+        "cheek_redness_a": 14.7,
+        "shine_pct": 16.77,
+        "skin_L": 64.0,
+        "teeth_visible": true,
+        "teeth_L_b": [
+         64.2,
+         -0.2
+        ],
+        "symmetry_eye_size": 0.895,
+        "lip_chroma": 21.3,
+        "face_relief": 10.4,
+        "facing": "camera",
+        "face_height_frac": 0.46
+       },
+       "sliders": {
+        "acne_spots": 80,
+        "oil_shine": 40.0,
+        "smoothing": 35,
+        "texture_keep": 60,
+        "tone_unify": 30,
+        "luminous": 10,
+        "eye_brighten": 25,
+        "eye_whites": 20,
+        "teeth_whiten": 25
+       },
+       "why": {
+        "dark_circles": "under-eye 1.2 L* darker than cheeks",
+        "oil_shine": "16.77% of face skin shiny",
+        "eye_size": "eye width 0.170 of face (target 0.205)",
+        "nose_size": "nose width 0.318 of face (target 0.24)",
+        "nose_wings": "nose width 0.318 of face (target 0.24)",
+        "face_slim": "jaw 0.809 of cheek width (target 0.7)",
+        "jaw": "jaw 0.809 of cheek width (target 0.7)",
+        "v_face": "jaw 0.809 of cheek width (target 0.7)",
+        "small_face": "half by level, half by jaw width",
+        "chin_length": "face height/width 1.18 (target 1.2)",
+        "mouth_size": "mouth width 0.479 of face (target 0.33)",
+        "lipstick": "lip colour C* 21.3 (target 34.0)",
+        "contour": "face light-and-shadow 10.4 L* (target 7.0)"
+       }
+      }
+     },
+     "repairs": [],
+     "identity": [
+      {
+       "face": 0,
+       "max_shift_frac": 0.0,
+       "eye_area_ratio": 1.0,
+       "nose_width_ratio": 1.0,
+       "mouth_width_ratio": 1.0
+      }
+     ],
+     "checks_failed": [],
+     "checks_passed": 14,
+     "note": "Checks were run at work size (1600 px); the full-resolution file uses the same sliders."
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "The natural beauty retouch is complete — clean, even skin with texture preserved, same person, no shape/makeup/contour changes, and all 14 safety checks passed.\n\n{\"decision\": \"skipped\", \"angle_deg\": 0, \"reference\": \"none — detected lines were facial features (glasses, smile, shoulders), not true horizontals/verticals; confidences ~0.11\", \"reason\": \"Natural portrait with no reliable level reference (flags: strong_perspective, horizontal_vertical_disagree), so rotating would be wrong.\", \"crop\": {\"candidate_id\": 3, \"aspect\": \"4:5\", \"reason\": \"Vertical crop isolates the subject with eyes near the upper third, clean headroom, no joint cuts, and a prominent face for a beauty retouch.\"}, \"color\": {\"recipe\": null, \"strength\": 0, \"reason\": \"No style requested; only a technical fix of highlights -15 to remove 1.7% clipping in the bright smile.\"}, \"retouch\": {\"preset\": null, \"local\": null, \"reason\": \"Face already well-lit (L* 63.6), so no relighting or local adjustments were needed before the beauty step.\"}, \"beauty\": {\"level\": \"natural\", \"avoid\": [\"makeup\", \"contour\", \"shape\"], \"reason\": \"User asked for a natural retouch with clean skin only; kept skin cleanup and subtle eye brightening, skipped makeup, contour and shape changes.\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"Background blur was not requested.\"}}",
+   "prompt_tokens": 18119,
+   "tool_calls": []
+  }
+ ]
+}

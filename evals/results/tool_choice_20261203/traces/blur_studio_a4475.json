@@ -1,0 +1,1065 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a4475.png",
+  "instruction": "背景虚化",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "none",
+  "reason": "The subject and frame edges are visibly upright, while the detector's candidates conflicted at low confidence.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 0,
+   "w": 340,
+   "h": 512
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "original",
+   "reason": "The full frame keeps the complete subject, natural headroom, and clean edges.",
+   "reason_detail": null
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_final.png",
+  "color_params": {
+   "params": {},
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "No style was requested and the neutral studio tones needed no global correction."
+  },
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "face_slim": 0,
+    "body_slim": 0,
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 0.8,
+      "shadows": 15
+     },
+     {
+      "region": "face",
+      "exposure": 0.2
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      1.15,
+      0.97
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.17,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.15,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 7,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color.tif"
+  },
+  "retouch_choice": {
+   "preset": "pixcake_natural",
+   "local": "subject_light +0.8 EV with shadows +15, face +0.2 EV; no face or body slimming",
+   "reason": "A subtle whole-person relight lifted the dark face against the white background without halos or shape changes."
+  },
+  "beauty": null,
+  "blur": {
+   "strength": 40.0,
+   "verdict": "no_background_detail",
+   "info": {
+    "max_radius_px": 4.1,
+    "grain_sigma": 0.0,
+    "base": 0.6
+   },
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_retouch.tif"
+  },
+  "blur_choice": {
+   "strength": 40,
+   "verdict": "no_background_detail",
+   "reason": "Moderate blur softened the plain studio background while leaving the subject untouched."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur_preview.jpg",
+  "steps": 12,
+  "tool_calls": 11,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 165077,
+   "completion_tokens": 2579
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\blur_studio_a4475",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\lightroom\\1_crop\\a4475.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\lightroom\\2_color\\a4475.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\lightroom\\3_retouch\\a4475.xmp",
+    "blur": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\lightroom\\4_blur\\a4475.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475.xmp",
+    "exported": [
+     "HSL and colour grading values",
+     "white balance: As Shot"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only",
+     "background blur: kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 0,
+   "w": 340,
+   "h": 512
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color.tif",
+  "color_params": {
+   "params": {},
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_retouch.tif",
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "face_slim": 0,
+    "body_slim": 0,
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 0.8,
+      "shadows": 15
+     },
+     {
+      "region": "face",
+      "exposure": 0.2
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      1.15,
+      0.97
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.17,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.15,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 7,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color.tif"
+  },
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur.tif",
+  "blur": {
+   "strength": 40.0,
+   "verdict": "no_background_detail",
+   "info": {
+    "max_radius_px": 4.1,
+    "grain_sigma": 0.0,
+    "base": 0.6
+   },
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_retouch.tif"
+  },
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 9077,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a4475.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 9.154,
+       "y_at_center_frac": 0.454,
+       "width_coverage": 0.17,
+       "num_segments": 1,
+       "confidence": 0.347
+      },
+      "horizontal_lines": {
+       "tilt_deg": 5.748,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 14.06,
+       "spread_deg": 0.134,
+       "num_lines": 4,
+       "inlier_fraction": 0.278,
+       "coverage": 0.365,
+       "confidence": 0.178
+      },
+      "vertical_lines": {
+       "tilt_deg": 18.191,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 2.88,
+       "spread_deg": 0.245,
+       "num_lines": 4,
+       "inlier_fraction": 0.374,
+       "coverage": 0.469,
+       "confidence": 0.222
+      }
+     },
+     "suggestion": {
+      "basis": "vertical_lines",
+      "tilt_deg": 18.191,
+      "correction_deg": -18.191,
+      "confidence": 0.183
+     },
+     "flags": [
+      "strong_perspective",
+      "horizontal_vertical_disagree",
+      "near_search_limit"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "",
+   "prompt_tokens": 9810,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a4475.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 512
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image right",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        107,
+        101,
+        101,
+        140
+       ],
+       "score": 0.94
+      }
+     ],
+     "prominent_objects": [],
+     "focal_point": {
+      "x": 161,
+      "y": 159,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 340,
+        "h": 512
+       },
+       "score": 0.936,
+       "features": {
+        "placement": 0.841,
+        "saliency_kept": 1.0,
+        "edge_clean": 0.903,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 0.864
+       },
+       "symmetry": 0.218,
+       "notes": [],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 2,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 19,
+        "w": 340,
+        "h": 425
+       },
+       "score": 0.912,
+       "features": {
+        "placement": 0.885,
+        "saliency_kept": 0.855,
+        "edge_clean": 0.987,
+        "area_kept": 0.83,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 0.864
+       },
+       "symmetry": 0.223,
+       "notes": [],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 3,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 0,
+        "y": 25,
+        "w": 340,
+        "h": 340
+       },
+       "score": 0.745,
+       "features": {
+        "placement": 0.303,
+        "saliency_kept": 0.741,
+        "edge_clean": 1.0,
+        "area_kept": 0.664,
+        "objects_whole": 1.0,
+        "headroom": 0.995,
+        "joints": 1.0,
+        "lead_room": 0.864
+       },
+       "symmetry": 0.238,
+       "notes": [
+        "cramped headroom"
+       ],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 4,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 58,
+        "y": 0,
+        "w": 238,
+        "h": 317
+       },
+       "score": 0.606,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.609,
+        "edge_clean": 0.695,
+        "area_kept": 0.434,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.255,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 5,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 15,
+        "w": 238,
+        "h": 298
+       },
+       "score": 0.412,
+       "features": {
+        "placement": 0.002,
+        "saliency_kept": 0.559,
+        "edge_clean": 0.221,
+        "area_kept": 0.407,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.991,
+        "lead_room": 0.0
+       },
+       "symmetry": 0.172,
+       "notes": [
+        "head touches the edge",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 6,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 73,
+        "y": 18,
+        "w": 170,
+        "h": 256
+       },
+       "score": 0.375,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.439,
+        "edge_clean": 0.291,
+        "area_kept": 0.25,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.462,
+        "lead_room": 0.566
+       },
+       "symmetry": 0.37,
+       "notes": [
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "",
+   "prompt_tokens": 12392,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a4475.png\", \"rect\": {\"x\": 0, \"y\": 0, \"w\": 340, \"h\": 512}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_final_preview.jpg",
+     "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 512
+     },
+     "output_size": {
+      "w": 340,
+      "h": 512
+     },
+     "aspect": 0.664,
+     "area_kept_fraction": 1.0
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "",
+   "prompt_tokens": 11603,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_final.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 7.6,
+      "p5": 15.7,
+      "median": 48.1,
+      "p95": 100.0,
+      "p99": 100.0
+     },
+     "key": "normal",
+     "contrast_std_L": 37.8,
+     "clipped_highlights_pct": 45.55,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 3.0,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": 2.2,
+      "b_blue_yellow": 0.51,
+      "suggested_temperature": -2.7,
+      "suggested_tint": -21.3
+     },
+     "sky": {
+      "a": 0.4,
+      "b": -0.45
+     },
+     "skin": {
+      "L": 48.0,
+      "a": 12.8,
+      "b": 15.9,
+      "hue_angle": 51.1,
+      "chroma": 20.5
+     },
+     "dominant_colors": [
+      {
+       "name": "neutral",
+       "hex": "#fefdfe",
+       "fraction": 0.453
+      },
+      {
+       "name": "neutral",
+       "hex": "#36363a",
+       "fraction": 0.334
+      },
+      {
+       "name": "orange",
+       "hex": "#846558",
+       "fraction": 0.1
+      },
+      {
+       "name": "neutral",
+       "hex": "#232427",
+       "fraction": 0.095
+      },
+      {
+       "name": "neutral",
+       "hex": "#b2a9a8",
+       "fraction": 0.018
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 45.55,
+       "detail": "% pixels at pure white (<= 1%)"
+      },
+      {
+       "rule": "blue sky stays blue (not purple/grey)",
+       "status": "fail",
+       "value": [
+        0.4,
+        -0.45
+       ],
+       "detail": "sky Lab a <= 0.3 (clean blue skies read a < 0; above that, with negative b, it looks lavender)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "",
+   "prompt_tokens": 12921,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_final.png\", \"params\": {}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\render_adjustments_0.jpg",
+     "effective_params": {},
+     "measurements": {
+      "luminance_L": {
+       "p1": 7.6,
+       "p5": 15.7,
+       "median": 48.1,
+       "p95": 99.8,
+       "p99": 99.8
+      },
+      "key": "normal",
+      "contrast_std_L": 37.7,
+      "clipped_highlights_pct": 45.55,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": true,
+      "mean_chroma": 3.0,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": null,
+      "sky": null,
+      "skin": null,
+      "dominant_colors": [
+       {
+        "name": "neutral",
+        "hex": "#fdfdfd",
+        "fraction": 0.454
+       },
+       {
+        "name": "neutral",
+        "hex": "#303135",
+        "fraction": 0.407
+       },
+       {
+        "name": "orange",
+        "hex": "#936d5b",
+        "fraction": 0.062
+       },
+       {
+        "name": "neutral",
+        "hex": "#63544f",
+        "fraction": 0.061
+       },
+       {
+        "name": "neutral",
+        "hex": "#aea8a8",
+        "fraction": 0.017
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": -0.0,
+      "tint": 0.0,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 45.55,
+       "detail": "% pixels at pure white (<= 1%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "",
+   "prompt_tokens": 13780,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_final.png\", \"params\": {}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_color.params.json",
+     "output_size": {
+      "w": 340,
+      "h": 512
+     },
+     "effective_params": {},
+     "face_shift": {
+      "temperature": 0.1,
+      "tint": 0.0,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "",
+   "prompt_tokens": 14093,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.308,
+        0.19,
+        0.306,
+        0.273
+       ],
+       "face_height_frac": 0.273,
+       "facing": "camera",
+       "landmarks": true,
+       "body_visible": false,
+       "face_lightness_L": 45.7
+      }
+     ],
+     "background_lightness_L": 99.8,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "",
+   "prompt_tokens": 14685,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_color.tif\", \"preset\": \"pixcake_natural\", \"params\": {\"face_slim\": 0, \"body_slim\": 0, \"local\": [{\"region\": \"subject_light\", \"exposure\": 0.8, \"shadows\": 15}, {\"region\": \"face\", \"exposure\": 0.2}]}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\preview_retouch_0.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 0.8,
+        "shadows": 15
+       },
+       {
+        "region": "face",
+        "exposure": 0.2
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 6,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks_failed": [],
+     "colour_issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 45.84,
+       "detail": "% pixels at pure white (<= 1%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "",
+   "prompt_tokens": 15903,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_color.tif\", \"preset\": \"pixcake_natural\", \"params\": {\"face_slim\": 0, \"body_slim\": 0, \"local\": [{\"region\": \"subject_light\", \"exposure\": 0.8, \"shadows\": 15}, {\"region\": \"face\", \"exposure\": 0.2}]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_retouch_preview.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 0.8,
+        "shadows": 15
+       },
+       {
+        "region": "face",
+        "exposure": 0.2
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 7,
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        1.15,
+        0.97
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": 0.17,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 1.15,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "",
+   "prompt_tokens": 16115,
+   "tool_calls": [
+    {
+     "name": "analyze_depth",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_retouch.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "background_share": 0.458,
+     "subject_defocus_px": 0.62,
+     "verdict": "no_background_detail",
+     "suggested_strength": [
+      30,
+      50
+     ],
+     "note": "the background is plain (sky, wall, studio): blur barely shows; it only smooths it",
+     "people": 1,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\depth_0.jpg"
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "assistant": "",
+   "prompt_tokens": 16331,
+   "tool_calls": [
+    {
+     "name": "apply_background_blur",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\blur_studio_a4475\\\\a4475_retouch.tif\", \"strength\": 40}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\a4475_blur_preview.jpg",
+     "sheet_path": "runs\\eval_tool_choice_20261203\\blur_studio_a4475\\blur_sheet_0.jpg",
+     "strength": 40.0,
+     "verdict": "no_background_detail",
+     "info": {
+      "max_radius_px": 4.1,
+      "grain_sigma": 0.0,
+      "base": 0.6
+     },
+     "checks_failed": [],
+     "checks": [
+      {
+       "rule": "subject untouched",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "mean L* change inside the person (<= 0.5)"
+      },
+      {
+       "rule": "no halo around the subject",
+       "status": "pass",
+       "value": 0.03,
+       "detail": "L* change right outside the person minus further out (<= 2.5)"
+      },
+      {
+       "rule": "background softer",
+       "status": "pass",
+       "value": 0.79,
+       "detail": "background fine detail after/before (<= 0.95)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "assistant": "{\"decision\":\"skipped\",\"angle_deg\":0,\"reference\":\"none\",\"reason\":\"The subject and frame edges are visibly upright, while the detector's candidates conflicted at low confidence.\",\"crop\":{\"candidate_id\":1,\"aspect\":\"original\",\"reason\":\"The full frame keeps the complete subject, natural headroom, and clean edges.\",\"reason_detail\":null},\"color\":{\"recipe\":null,\"strength\":0,\"reason\":\"No style was requested and the neutral studio tones needed no global correction.\"},\"retouch\":{\"preset\":\"pixcake_natural\",\"local\":\"subject_light +0.8 EV with shadows +15, face +0.2 EV; no face or body slimming\",\"reason\":\"A subtle whole-person relight lifted the dark face against the white background without halos or shape changes.\"},\"beauty\":{\"level\":null,\"avoid\":[],\"reason\":\"No beauty retouch was requested.\"},\"blur\":{\"strength\":40,\"verdict\":\"no_background_detail\",\"reason\":\"Moderate blur softened the plain studio background while leaving the subject untouched.\"}}",
+   "prompt_tokens": 18367,
+   "tool_calls": []
+  }
+ ]
+}

@@ -1,0 +1,1310 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a3619.png",
+  "instruction": "网红脸美颜，口红用莓果色",
+  "decision": "rotated",
+  "angle_deg": -0.596,
+  "model_reported_angle": -0.596,
+  "reference": "near-horizontal sea-horizon lines with low perspective slope",
+  "reason": "The scene was slightly clockwise-tilted; the shoreline was excluded as a slope and the stable horizontal lines indicated a small correction.",
+  "rotations": 1,
+  "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_leveled.png",
+  "valid_rect": {
+   "x": 4,
+   "y": 3,
+   "w": 333,
+   "h": 506
+  },
+  "check_level": {
+   "status": "inconclusive",
+   "residual_tilt_deg": -0.104,
+   "confidence": 0.221,
+   "basis": "horizontal_lines"
+  },
+  "crop_rect": {
+   "x": 4,
+   "y": 3,
+   "w": 333,
+   "h": 416
+  },
+  "crop_choice": {
+   "candidate_id": 2,
+   "aspect": "4:5",
+   "reason": "The vertical close-up keeps the face prominent with safe headroom and avoids cutting at a joint."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_final.png",
+  "color_params": {
+   "params": {
+    "highlights": -60
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "Highlights were reduced by 60 to recover the blown sky while preserving natural colour and skin tones."
+  },
+  "retouch": {
+   "preset": null,
+   "params": {
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 1.5,
+      "shadows": 20
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      2.22,
+      0.15
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": -0.17,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.35,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color.tif"
+  },
+  "retouch_choice": {
+   "preset": null,
+   "local": "subject_light exposure +1.5 EV with shadows +20",
+   "reason": "The backlit subject was relit as a whole before beauty work, without separate face brightening."
+  },
+  "beauty": {
+   "level": "wanghong",
+   "avoid": null,
+   "params": null,
+   "sliders": {
+    "0": {
+     "acne_spots": 100,
+     "dark_circles": 85.0,
+     "nasolabial": 60,
+     "smoothing": 75,
+     "texture_keep": 40,
+     "tone_unify": 55,
+     "luminous": 30,
+     "whitening": 20,
+     "rosy": 20,
+     "face_slim": 7.9,
+     "v_face": 6.8,
+     "jaw": 10.1,
+     "small_face": 7.1,
+     "nose_size": 11.0,
+     "nose_wings": 9.8,
+     "mouth_size": 7.3,
+     "eye_brighten": 50,
+     "iris": 80,
+     "eye_whites": 35,
+     "lipstick": 50.0,
+     "contour": 14.6
+    }
+   },
+   "lip_shade": "berry",
+   "repairs": [
+    {
+     "round": 1,
+     "failed": "background not warped",
+     "lowered": [
+      "face_slim",
+      "v_face",
+      "jaw",
+      "small_face",
+      "chin_length",
+      "cheekbone",
+      "eye_size",
+      "nose_size",
+      "nose_wings",
+      "mouth_size"
+     ],
+     "by": 0.7
+    },
+    {
+     "round": 2,
+     "failed": "background not warped",
+     "lowered": [
+      "face_slim",
+      "v_face",
+      "jaw",
+      "small_face",
+      "chin_length",
+      "cheekbone",
+      "eye_size",
+      "nose_size",
+      "nose_wings",
+      "mouth_size"
+     ],
+     "by": 0.7
+    }
+   ],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_retouch.tif"
+  },
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "Background blur was not requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty_preview.jpg",
+  "steps": 14,
+  "tool_calls": 13,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 196017,
+   "completion_tokens": 3596
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619",
+  "lightroom": {
+   "stages": {
+    "rotation": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\lightroom\\1_rotation\\a3619.xmp",
+    "crop": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\lightroom\\2_crop\\a3619.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\lightroom\\3_color\\a3619.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\lightroom\\4_retouch\\a3619.xmp",
+    "beauty": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\lightroom\\5_beauty\\a3619.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619.xmp",
+    "exported": [
+     "HSL and colour grading values",
+     "white balance: As Shot"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "rotation -0.60 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only",
+     "beauty retouch (skin, face shape, lipstick, contour): kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": -0.596,
+  "rotations": 1,
+  "valid_rect": {
+   "x": 4,
+   "y": 3,
+   "w": 333,
+   "h": 506
+  },
+  "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_leveled.png",
+  "check_level": {
+   "status": "inconclusive",
+   "residual_tilt_deg": -0.104,
+   "confidence": 0.221,
+   "basis": "horizontal_lines"
+  },
+  "crop_rect": {
+   "x": 4,
+   "y": 3,
+   "w": 333,
+   "h": 416
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color.tif",
+  "color_params": {
+   "params": {
+    "highlights": -60
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_retouch.tif",
+  "retouch": {
+   "preset": null,
+   "params": {
+    "local": [
+     {
+      "region": "subject_light",
+      "exposure": 1.5,
+      "shadows": 20
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      2.22,
+      0.15
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": -0.17,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.35,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color.tif"
+  },
+  "beauty_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty.tif",
+  "beauty": {
+   "level": "wanghong",
+   "avoid": null,
+   "params": null,
+   "sliders": {
+    "0": {
+     "acne_spots": 100,
+     "dark_circles": 85.0,
+     "nasolabial": 60,
+     "smoothing": 75,
+     "texture_keep": 40,
+     "tone_unify": 55,
+     "luminous": 30,
+     "whitening": 20,
+     "rosy": 20,
+     "face_slim": 7.9,
+     "v_face": 6.8,
+     "jaw": 10.1,
+     "small_face": 7.1,
+     "nose_size": 11.0,
+     "nose_wings": 9.8,
+     "mouth_size": 7.3,
+     "eye_brighten": 50,
+     "iris": 80,
+     "eye_whites": 35,
+     "lipstick": 50.0,
+     "contour": 14.6
+    }
+   },
+   "lip_shade": "berry",
+   "repairs": [
+    {
+     "round": 1,
+     "failed": "background not warped",
+     "lowered": [
+      "face_slim",
+      "v_face",
+      "jaw",
+      "small_face",
+      "chin_length",
+      "cheekbone",
+      "eye_size",
+      "nose_size",
+      "nose_wings",
+      "mouth_size"
+     ],
+     "by": 0.7
+    },
+    {
+     "round": 2,
+     "failed": "background not warped",
+     "lowered": [
+      "face_slim",
+      "v_face",
+      "jaw",
+      "small_face",
+      "chin_length",
+      "cheekbone",
+      "eye_size",
+      "nose_size",
+      "nose_wings",
+      "mouth_size"
+     ],
+     "by": 0.7
+    }
+   ],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_retouch.tif"
+  },
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 9085,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a3619.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 341,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 0.214,
+       "y_at_center_frac": 0.784,
+       "width_coverage": 0.547,
+       "num_segments": 3,
+       "confidence": 0.745
+      },
+      "horizontal_lines": {
+       "tilt_deg": 0.596,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -0.17,
+       "spread_deg": 0.353,
+       "num_lines": 7,
+       "inlier_fraction": 0.374,
+       "coverage": 1.313,
+       "confidence": 0.355
+      },
+      "vertical_lines": {
+       "tilt_deg": 10.826,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -26.69,
+       "spread_deg": 0.0,
+       "num_lines": 2,
+       "inlier_fraction": 0.419,
+       "coverage": 0.186,
+       "confidence": 0.142
+      }
+     },
+     "suggestion": {
+      "basis": "horizon_line",
+      "tilt_deg": 0.214,
+      "correction_deg": -0.214,
+      "confidence": 0.894
+     },
+     "flags": [
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "",
+   "prompt_tokens": 9797,
+   "tool_calls": [
+    {
+     "name": "apply_rotation",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a3619.png\", \"angle_deg\": -0.596, \"crop\": \"none\", \"border\": \"transparent\"}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_leveled.png",
+     "angle_deg": -0.596,
+     "output_size": {
+      "w": 341,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 4,
+      "y": 3,
+      "w": 333,
+      "h": 506
+     },
+     "kept_area_fraction": 0.9651,
+     "cropped": false,
+     "note": "EXIF/ICC metadata is not carried over by OpenCV; copy it with exiftool if needed."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "",
+   "prompt_tokens": 10485,
+   "tool_calls": [
+    {
+     "name": "check_level",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_leveled.png\", \"tolerance_deg\": 0.3, \"region\": {\"x\": 4, \"y\": 3, \"w\": 333, \"h\": 506}}"
+    }
+   ],
+   "results": [
+    {
+     "status": "inconclusive",
+     "residual_tilt_deg": -0.104,
+     "confidence": 0.221,
+     "basis": "horizontal_lines",
+     "tolerance_deg": 0.3,
+     "flags": [
+      "dominant_line_may_be_perspective",
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_leveled_tilt_overlay.png"
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "",
+   "prompt_tokens": 10745,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_leveled.png\", \"valid_rect\": {\"x\": 4, \"y\": 3, \"w\": 333, \"h\": 506}, \"aspects\": [\"original\", \"4:5\", \"3:4\", \"1:1\"], \"num_candidates\": 6, \"min_scale\": 0.6}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 341,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 4,
+      "y": 3,
+      "w": 333,
+      "h": 506
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image left",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        97,
+        158,
+        146,
+        185
+       ],
+       "score": 0.91
+      }
+     ],
+     "prominent_objects": [
+      {
+       "box": [
+        8,
+        0,
+        333,
+        65
+       ],
+       "area_pct": 10.7
+      }
+     ],
+     "focal_point": {
+      "x": 151,
+      "y": 229,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 4,
+        "y": 6,
+        "w": 333,
+        "h": 500
+       },
+       "score": 0.689,
+       "features": {
+        "placement": 0.016,
+        "saliency_kept": 0.992,
+        "edge_clean": 0.924,
+        "area_kept": 0.988,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 0.32
+       },
+       "symmetry": 0.44,
+       "notes": [
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "medium close-up (chest)"
+      },
+      {
+       "id": 2,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 4,
+        "y": 3,
+        "w": 333,
+        "h": 416
+       },
+       "score": 0.609,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.857,
+        "edge_clean": 0.899,
+        "area_kept": 0.823,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.783,
+        "lead_room": 0.32
+       },
+       "symmetry": 0.449,
+       "notes": [
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 3,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 4,
+        "y": 65,
+        "w": 333,
+        "h": 333
+       },
+       "score": 0.52,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.769,
+        "edge_clean": 0.868,
+        "area_kept": 0.658,
+        "objects_whole": 1.0,
+        "headroom": 0.801,
+        "joints": 0.56,
+        "lead_room": 0.32
+       },
+       "symmetry": 0.449,
+       "notes": [
+        "cramped headroom",
+        "bottom edge cuts at the neck",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 4,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 47,
+        "y": 14,
+        "w": 233,
+        "h": 350
+       },
+       "score": 0.21,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.586,
+        "edge_clean": 0.156,
+        "area_kept": 0.484,
+        "objects_whole": 0.6,
+        "headroom": 1.0,
+        "joints": 0.211,
+        "lead_room": 0.351
+       },
+       "symmetry": 0.417,
+       "notes": [
+        "head touches the edge",
+        "cuts through a prominent object (55% of it kept)",
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "",
+   "prompt_tokens": 12493,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_leveled.png\", \"rect\": {\"x\": 4, \"y\": 3, \"w\": 333, \"h\": 416}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_final_preview.jpg",
+     "rect": {
+      "x": 4,
+      "y": 3,
+      "w": 333,
+      "h": 416
+     },
+     "output_size": {
+      "w": 333,
+      "h": 416
+     },
+     "aspect": 0.8,
+     "area_kept_fraction": 0.7934
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "",
+   "prompt_tokens": 12635,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_final.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 3.9,
+      "p5": 5.0,
+      "median": 56.2,
+      "p95": 99.8,
+      "p99": 99.9
+     },
+     "key": "normal",
+     "contrast_std_L": 36.9,
+     "clipped_highlights_pct": 34.22,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 7.0,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": 1.47,
+      "b_blue_yellow": 0.86,
+      "suggested_temperature": -4.5,
+      "suggested_tint": -14.2
+     },
+     "sky": {
+      "a": 0.42,
+      "b": -0.37
+     },
+     "skin": {
+      "L": 25.0,
+      "a": 6.8,
+      "b": 8.1,
+      "hue_angle": 50.2,
+      "chroma": 10.6
+     },
+     "dominant_colors": [
+      {
+       "name": "neutral",
+       "hex": "#fcfbfc",
+       "fraction": 0.359
+      },
+      {
+       "name": "neutral",
+       "hex": "#4b3a31",
+       "fraction": 0.275
+      },
+      {
+       "name": "neutral",
+       "hex": "#1f1210",
+       "fraction": 0.162
+      },
+      {
+       "name": "neutral",
+       "hex": "#8f9ba5",
+       "fraction": 0.156
+      },
+      {
+       "name": "red",
+       "hex": "#8b6156",
+       "fraction": 0.049
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 34.22,
+       "detail": "% pixels at pure white (<= 1%)"
+      },
+      {
+       "rule": "subject exposed well",
+       "status": "fail",
+       "value": 25.0,
+       "detail": "face lightness L* 35..85"
+      },
+      {
+       "rule": "blue sky stays blue (not purple/grey)",
+       "status": "fail",
+       "value": [
+        0.42,
+        -0.37
+       ],
+       "detail": "sky Lab a <= 0.3 (clean blue skies read a < 0; above that, with negative b, it looks lavender)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "",
+   "prompt_tokens": 13978,
+   "tool_calls": [
+    {
+     "name": "preview_variants",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_final.png\", \"param\": \"highlights\", \"values\": [-80, -60, -40, -20, 0]}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\preview_variants_0.jpg",
+     "tiles": [
+      {
+       "tile": "A",
+       "highlights": -80
+      },
+      {
+       "tile": "B",
+       "highlights": -60
+      },
+      {
+       "tile": "C",
+       "highlights": -40
+      },
+      {
+       "tile": "D",
+       "highlights": -20
+      },
+      {
+       "tile": "E",
+       "highlights": 0
+      }
+     ],
+     "note": "Pick the tile that looks best; use its value."
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "",
+   "prompt_tokens": 15127,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_final.png\", \"params\": {\"highlights\": -60}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\render_adjustments_0.jpg",
+     "effective_params": {
+      "highlights": -60.0
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 3.9,
+       "p5": 5.0,
+       "median": 56.0,
+       "p95": 84.8,
+       "p99": 84.9
+      },
+      "key": "normal",
+      "contrast_std_L": 30.6,
+      "clipped_highlights_pct": 0.0,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 6.8,
+      "highly_saturated_pct": 0.0,
+      "neutral_cast": {
+       "a_green_magenta": 0.66,
+       "b_blue_yellow": 0.27,
+       "suggested_temperature": -1.4,
+       "suggested_tint": -6.4
+      },
+      "sky": {
+       "a": 0.28,
+       "b": -0.18
+      },
+      "skin": {
+       "L": 24.9,
+       "a": 6.8,
+       "b": 8.1,
+       "hue_angle": 50.2,
+       "chroma": 10.6
+      },
+      "dominant_colors": [
+       {
+        "name": "neutral",
+        "hex": "#d1d1d1",
+        "fraction": 0.367
+       },
+       {
+        "name": "orange",
+        "hex": "#4a3a31",
+        "fraction": 0.273
+       },
+       {
+        "name": "neutral",
+        "hex": "#1f1210",
+        "fraction": 0.162
+       },
+       {
+        "name": "neutral",
+        "hex": "#87949f",
+        "fraction": 0.149
+       },
+       {
+        "name": "red",
+        "hex": "#8a6055",
+        "fraction": 0.049
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": 0.0,
+      "tint": 0.0,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": [
+      {
+       "rule": "subject exposed well",
+       "status": "fail",
+       "value": 24.9,
+       "detail": "face lightness L* 35..85"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "",
+   "prompt_tokens": 15445,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_final.png\", \"params\": {\"highlights\": -60}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_color.params.json",
+     "output_size": {
+      "w": 333,
+      "h": 416
+     },
+     "effective_params": {
+      "highlights": -60.0
+     },
+     "face_shift": {
+      "temperature": 0.0,
+      "tint": 0.2,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": true
+     },
+     "issues": []
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "",
+   "prompt_tokens": 16041,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.257,
+        0.325,
+        0.462,
+        0.49
+       ],
+       "face_height_frac": 0.49,
+       "facing": "image left",
+       "landmarks": true,
+       "body_visible": false,
+       "face_lightness_L": 26.8
+      }
+     ],
+     "background_lightness_L": 84.7,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "assistant": "",
+   "prompt_tokens": 16457,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_color.tif\", \"params\": {\"local\": [{\"region\": \"subject_light\", \"exposure\": 1.5, \"shadows\": 20}]}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\preview_retouch_0.jpg",
+     "effective": {
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 1.5,
+        "shadows": 20
+       }
+      ]
+     },
+     "info": {
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks_failed": [],
+     "colour_issues": []
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "assistant": "",
+   "prompt_tokens": 17448,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_color.tif\", \"params\": {\"local\": [{\"region\": \"subject_light\", \"exposure\": 1.5, \"shadows\": 20}]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_retouch_preview.jpg",
+     "effective": {
+      "local": [
+       {
+        "region": "subject_light",
+        "exposure": 1.5,
+        "shadows": 20
+       }
+      ]
+     },
+     "info": {
+      "face_max_shift_frac": 0.0,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.0
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        2.22,
+        0.15
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": -0.17,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 1.35,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "assistant": "",
+   "prompt_tokens": 17406,
+   "tool_calls": [
+    {
+     "name": "beauty_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\wanghong_berry_a3619\\\\a3619_retouch.tif\", \"level\": \"wanghong\", \"lip_shade\": \"berry\"}"
+    }
+   ],
+   "results": [
+    {
+     "status": "done",
+     "level": "wanghong",
+     "lip_shade": "berry",
+     "output_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\a3619_beauty_preview.jpg",
+     "sheet_path": "runs\\eval_tool_choice_20261203\\wanghong_berry_a3619\\beauty_sheet_0.jpg",
+     "faces": {
+      "0": {
+       "measured": {
+        "face_width_px": 144.8,
+        "face_aspect_h_w": 1.226,
+        "jaw_to_cheek_ratio": 0.81,
+        "eye_open_right": 0.368,
+        "eye_width_rel_right": 0.189,
+        "eye_open_left": 0.306,
+        "eye_width_rel_left": 0.227,
+        "nose_width_rel": 0.312,
+        "mouth_width_rel": 0.403,
+        "under_eye_darkness_L": 8.9,
+        "cheek_redness_a": 12.1,
+        "shine_pct": 0.33,
+        "skin_L": 44.7,
+        "teeth_visible": false,
+        "symmetry_eye_size": 0.83,
+        "lip_chroma": 18.3,
+        "face_relief": 6.1,
+        "facing": "image left",
+        "face_height_frac": 0.488
+       },
+       "sliders": {
+        "acne_spots": 100,
+        "dark_circles": 85.0,
+        "nasolabial": 60,
+        "smoothing": 75,
+        "texture_keep": 40,
+        "tone_unify": 55,
+        "luminous": 30,
+        "whitening": 20,
+        "rosy": 20,
+        "face_slim": 7.9,
+        "v_face": 6.8,
+        "jaw": 10.1,
+        "small_face": 7.1,
+        "nose_size": 11.0,
+        "nose_wings": 9.8,
+        "mouth_size": 7.3,
+        "eye_brighten": 50,
+        "iris": 80,
+        "eye_whites": 35,
+        "lipstick": 50.0,
+        "contour": 14.6
+       },
+       "why": {
+        "dark_circles": "under-eye 8.9 L* darker than cheeks",
+        "oil_shine": "0.33% of face skin shiny",
+        "teeth_whiten": "teeth not visible",
+        "eye_size": "eye width 0.208 of face (target 0.205)",
+        "nose_size": "nose width 0.312 of face (target 0.24)",
+        "nose_wings": "nose width 0.312 of face (target 0.24)",
+        "face_slim": "jaw 0.81 of cheek width (target 0.7)",
+        "jaw": "jaw 0.81 of cheek width (target 0.7)",
+        "v_face": "jaw 0.81 of cheek width (target 0.7)",
+        "small_face": "half by level, half by jaw width",
+        "chin_length": "face height/width 1.226 (target 1.2)",
+        "mouth_size": "mouth width 0.403 of face (target 0.33)",
+        "lipstick": "lip colour C* 18.3 (target 34.0)",
+        "contour": "face light-and-shadow 6.1 L* (target 7.0)",
+        "pose": "face turned: shape edits halved"
+       }
+      }
+     },
+     "repairs": [
+      {
+       "round": 1,
+       "failed": "background not warped",
+       "lowered": [
+        "face_slim",
+        "v_face",
+        "jaw",
+        "small_face",
+        "chin_length",
+        "cheekbone",
+        "eye_size",
+        "nose_size",
+        "nose_wings",
+        "mouth_size"
+       ],
+       "by": 0.7
+      },
+      {
+       "round": 2,
+       "failed": "background not warped",
+       "lowered": [
+        "face_slim",
+        "v_face",
+        "jaw",
+        "small_face",
+        "chin_length",
+        "cheekbone",
+        "eye_size",
+        "nose_size",
+        "nose_wings",
+        "mouth_size"
+       ],
+       "by": 0.7
+      }
+     ],
+     "identity": [
+      {
+       "face": 0,
+       "max_shift_frac": 0.0091,
+       "eye_area_ratio": 0.987,
+       "nose_width_ratio": 0.987,
+       "mouth_width_ratio": 0.991
+      }
+     ],
+     "checks_failed": [],
+     "checks_passed": 15,
+     "note": "Checks were run at work size (1600 px); the full-resolution file uses the same sliders."
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "assistant": "{\"decision\":\"rotated\",\"angle_deg\":-0.596,\"reference\":\"near-horizontal sea-horizon lines with low perspective slope\",\"reason\":\"The scene was slightly clockwise-tilted; the shoreline was excluded as a slope and the stable horizontal lines indicated a small correction.\",\"crop\":{\"candidate_id\":2,\"aspect\":\"4:5\",\"reason\":\"The vertical close-up keeps the face prominent with safe headroom and avoids cutting at a joint.\"},\"color\":{\"recipe\":null,\"strength\":0,\"reason\":\"Highlights were reduced by 60 to recover the blown sky while preserving natural colour and skin tones.\"},\"retouch\":{\"preset\":null,\"local\":\"subject_light exposure +1.5 EV with shadows +20\",\"reason\":\"The backlit subject was relit as a whole before beauty work, without separate face brightening.\"},\"beauty\":{\"level\":\"wanghong\",\"avoid\":[],\"reason\":\"Applied the requested 网红脸 treatment with berry-coloured lipstick.\"},\"blur\":{\"strength\":null,\"verdict\":null,\"reason\":\"Background blur was not requested.\"}}",
+   "prompt_tokens": 18875,
+   "tool_calls": []
+  }
+ ]
+}

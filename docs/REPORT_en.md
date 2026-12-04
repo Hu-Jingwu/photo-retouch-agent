@@ -163,6 +163,19 @@ Six details are worth understanding, because each fixed a real failure:
 decides pass/fail. Letting the model grade itself invites *reward hacking*: it learns to say "looks
 great". That is also the research question on the board: does a separate critic beat self-evaluation?
 
+### Tool-choice test
+
+The harness above grades image quality. A second test checks whether the agent calls the right tools for
+what the user said: 33 cases, 139 labelled checks.
+
+Run on hy4-flash on 2026-12-03:
+- 27 of 33 cases fully right;
+- every rule the prompt states was kept (98/98 checks);
+- the 6 failures are gaps in the prompt. A scope limit without "only" ("调一下颜色就好", just the colour) is
+  ignored. Portraits get the natural retouch preset, with smoothing and slimming, without a beauty request.
+
+Full report: [tool_choice_eval_en.md](tool_choice_eval_en.md).
+
 ## 7. What went wrong, and what each taught
 
 | Problem | Cause | Fix | Lesson |

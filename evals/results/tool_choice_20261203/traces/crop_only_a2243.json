@@ -1,0 +1,430 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a2243.png",
+  "instruction": "帮我重新裁一下构图就行，别的不用改",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "none — dominant 'horizon' was the tilted book edge and horizontal/vertical lines disagreed under strong perspective",
+  "reason": "User asked only for a re-crop, and the tilt evidence was unreliable, so no rotation was applied.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 130,
+   "w": 306,
+   "h": 382
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "4:5",
+   "reason": "Face sits near the upper third with lead room toward his gaze, the open book and body stay whole, and the bookshelves form clean edges."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final.png",
+  "color_params": null,
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "User explicitly said not to change anything else."
+  },
+  "retouch": null,
+  "retouch_choice": {
+   "preset": null,
+   "local": null,
+   "reason": "No retouch requested."
+  },
+  "beauty": null,
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "No background blur requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final_preview.jpg",
+  "steps": 4,
+  "tool_calls": 3,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 45712,
+   "completion_tokens": 2408
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\crop_only_a2243",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\lightroom\\1_crop\\a2243.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243.xmp",
+    "exported": [],
+    "approximate": [
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [],
+    "checks": [
+     "no colour edit was applied"
+    ],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 0,
+   "y": 130,
+   "w": 306,
+   "h": 382
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final_preview.jpg",
+  "crops": 1,
+  "color_path": null,
+  "color_params": null,
+  "retouch_path": null,
+  "retouch": null,
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "I'll check the photo's tilt first, then focus on the composition and crop as requested.",
+   "prompt_tokens": 9084,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": -17.89,
+       "y_at_center_frac": 0.887,
+       "width_coverage": 0.625,
+       "num_segments": 3,
+       "confidence": 0.791
+      },
+      "horizontal_lines": {
+       "tilt_deg": -9.966,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -25.12,
+       "spread_deg": 0.419,
+       "num_lines": 11,
+       "inlier_fraction": 0.352,
+       "coverage": 1.482,
+       "confidence": 0.336
+      },
+      "vertical_lines": {
+       "tilt_deg": -1.915,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -19.99,
+       "spread_deg": 0.342,
+       "num_lines": 43,
+       "inlier_fraction": 0.303,
+       "coverage": 3.232,
+       "confidence": 0.386
+      }
+     },
+     "suggestion": {
+      "basis": "horizon_line",
+      "tilt_deg": -17.89,
+      "correction_deg": 17.89,
+      "confidence": 0.158
+     },
+     "flags": [
+      "dominant_line_may_be_perspective",
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "The tilt evidence here is unreliable — the dominant \"horizon\" is actually the tilted edge of an open book, and the horizontal/vertical candidates disagree under strong perspective. Since you only asked for a re-crop, I'll skip leveling and go straight to composition.",
+   "prompt_tokens": 10177,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"aspects\": [\"original\", \"4:5\", \"3:4\"], \"num_candidates\": 6}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 340,
+      "h": 512
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 512
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image left",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        148,
+        220,
+        50,
+        74
+       ],
+       "score": 0.87
+      }
+     ],
+     "prominent_objects": [
+      {
+       "box": [
+        37,
+        332,
+        119,
+        110
+       ],
+       "area_pct": 3.9
+      }
+     ],
+     "focal_point": {
+      "x": 157,
+      "y": 252,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 130,
+        "w": 306,
+        "h": 382
+       },
+       "score": 0.826,
+       "features": {
+        "placement": 0.958,
+        "saliency_kept": 0.814,
+        "edge_clean": 0.84,
+        "area_kept": 0.672,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.691,
+        "lead_room": 0.75
+       },
+       "symmetry": 0.509,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 2,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 15,
+        "y": 102,
+        "w": 272,
+        "h": 410
+       },
+       "score": 0.766,
+       "features": {
+        "placement": 0.709,
+        "saliency_kept": 0.794,
+        "edge_clean": 0.788,
+        "area_kept": 0.64,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.691,
+        "lead_room": 0.824
+       },
+       "symmetry": 0.497,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 3,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 19,
+        "y": 146,
+        "w": 204,
+        "h": 307
+       },
+       "score": 0.743,
+       "features": {
+        "placement": 0.97,
+        "saliency_kept": 0.559,
+        "edge_clean": 0.416,
+        "area_kept": 0.36,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.836,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.476,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 4,
+       "aspect": "original",
+       "orientation": "vertical",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 340,
+        "h": 512
+       },
+       "score": 0.558,
+       "features": {
+        "placement": 0.001,
+        "saliency_kept": 1.0,
+        "edge_clean": 0.825,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 0.125,
+        "joints": 0.691,
+        "lead_room": 0.425
+       },
+       "symmetry": 0.52,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 5,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 22,
+        "y": 14,
+        "w": 238,
+        "h": 317
+       },
+       "score": 0.459,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.486,
+        "edge_clean": 0.521,
+        "area_kept": 0.434,
+        "objects_whole": 1.0,
+        "headroom": 0.0,
+        "joints": 0.974,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.56,
+       "notes": [
+        "too much headroom for a tight shot"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 6,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 80,
+        "y": 153,
+        "w": 238,
+        "h": 298
+       },
+       "score": 0.412,
+       "features": {
+        "placement": 0.978,
+        "saliency_kept": 0.589,
+        "edge_clean": 0.733,
+        "area_kept": 0.407,
+        "objects_whole": 0.6,
+        "headroom": 1.0,
+        "joints": 0.908,
+        "lead_room": 0.0
+       },
+       "symmetry": 0.47,
+       "notes": [
+        "cuts through a prominent object (63% of it kept)",
+        "subject looks out of the frame (little lead room)"
+       ],
+       "shot_size": "medium (waist)"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "Candidate 1 is the strongest composition: the face sits near the upper third, he has lead room to the left (the direction he's looking), the open book stays fully in frame, and the bookshelves frame the scene cleanly. The other options either add too much empty headroom, cut the book, or leave no lead room.",
+   "prompt_tokens": 13158,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2243.png\", \"rect\": {\"x\": 0, \"y\": 130, \"w\": 306, \"h\": 382}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\crop_only_a2243\\a2243_final_preview.jpg",
+     "rect": {
+      "x": 0,
+      "y": 130,
+      "w": 306,
+      "h": 382
+     },
+     "output_size": {
+      "w": 306,
+      "h": 382
+     },
+     "aspect": 0.801,
+     "area_kept_fraction": 0.6715
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "{\"decision\": \"skipped\", \"angle_deg\": 0, \"reference\": \"none — dominant 'horizon' was the tilted book edge and horizontal/vertical lines disagreed under strong perspective\", \"reason\": \"User asked only for a re-crop, and the tilt evidence was unreliable, so no rotation was applied.\", \"crop\": {\"candidate_id\": 1, \"aspect\": \"4:5\", \"reason\": \"Face sits near the upper third with lead room toward his gaze, the open book and body stay whole, and the bookshelves form clean edges.\"}, \"color\": {\"recipe\": null, \"strength\": 0, \"reason\": \"User explicitly said not to change anything else.\"}, \"retouch\": {\"preset\": null, \"local\": null, \"reason\": \"No retouch requested.\"}, \"beauty\": {\"level\": null, \"avoid\": [], \"reason\": \"No beauty retouch requested.\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"No background blur requested.\"}}",
+   "prompt_tokens": 13293,
+   "tool_calls": []
+  }
+ ]
+}

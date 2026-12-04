@@ -1,0 +1,576 @@
+{
+ "result": {
+  "image": "demo\\Asian_young_woman.jpg",
+  "revised_from": "runs\\eval_tool_choice_20261203\\full_hz",
+  "feedback": "裁得太紧了，四周多留一点空间",
+  "instruction": "拉平、裁切、调色，然后写真精修：豆沙色口红、加一点立体，衣服褶皱去一下，最后背景虚化。",
+  "decision": "rotated",
+  "angle_deg": 1.335,
+  "model_reported_angle": 1.335,
+  "reference": "near-vertical background poles and building edges (9 lines, 0.924 coverage, 0.344 degree spread), not the receding car/building horizontals",
+  "reason": "Leveling was not part of the feedback, so the previous 1.335 degree rotation is retained.",
+  "rotations": 1,
+  "output_path": "runs\\eval_tool_choice_20261203\\full_hz\\Asian_young_woman_leveled.png",
+  "valid_rect": {
+   "x": 32,
+   "y": 49,
+   "w": 4191,
+   "h": 2733
+  },
+  "check_level": {
+   "status": "pass",
+   "residual_tilt_deg": 0.105,
+   "confidence": 0.465,
+   "basis": "vertical_lines"
+  },
+  "crop_rect": {
+   "x": 110,
+   "y": 49,
+   "w": 4107,
+   "h": 2733
+  },
+  "crop_choice": {
+   "candidate_id": 1,
+   "aspect": "original",
+   "reason": "Redone looser per feedback: original aspect keeps ~93% of the frame for ample space on all sides, subject whole, face on the left third with lead room and clean edges."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_final.png",
+  "color_params": {
+   "params": {
+    "exposure": -0.2,
+    "tint": 12
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0,
+   "reason": "No look was requested, so only a technical correction was applied: exposure -0.2 EV and tint +12 with no clipping or colour issues."
+  },
+  "retouch": {
+   "preset": null,
+   "params": {
+    "clothes_smooth": 55
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.01,
+      0.01
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "fabric texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on clothes after/before (>= 0.85)"
+    },
+    {
+     "rule": "clothes colours and prints kept",
+     "status": "pass",
+     "value": 0.55,
+     "detail": "mean colour change on clothes, Δab (<= 1)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "clothes_smoothed_L": 0.25596922636032104,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_color.tif"
+  },
+  "retouch_choice": {
+   "preset": null,
+   "local": "clothes_smooth 55 on the floral dress to ease wrinkles while keeping fabric texture and print",
+   "reason": "Unchanged; applied without a skin preset so the beauty pass would not double-smooth the face."
+  },
+  "beauty": {
+   "level": "xiezhen",
+   "avoid": null,
+   "params": {
+    "contour": 50
+   },
+   "sliders": {
+    "0": {
+     "face_slim": 8.6,
+     "jaw": 17.1,
+     "small_face": 9.3,
+     "eye_size": 12.0,
+     "nose_size": 8.8,
+     "nose_wings": 7.5,
+     "acne_spots": 100,
+     "oil_shine": 30.0,
+     "dark_circles": 75.0,
+     "nasolabial": 50,
+     "smoothing": 70,
+     "luminous": 20,
+     "whitening": 10,
+     "tone_unify": 50,
+     "eye_brighten": 40,
+     "iris": 70,
+     "eye_whites": 30,
+     "teeth_whiten": 40,
+     "texture_keep": 45,
+     "lipstick": 35,
+     "contour": 50
+    }
+   },
+   "lip_shade": "rose",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_retouch.tif"
+  },
+  "blur": {
+   "strength": 20.0,
+   "verdict": "already_shallow",
+   "info": {
+    "max_radius_px": 16.4,
+    "grain_sigma": 0.0017,
+    "base": 0.35
+   },
+   "checks_failed": [
+    {
+     "rule": "subject untouched",
+     "status": "fail",
+     "value": 0.762,
+     "detail": "mean L* change inside the person (<= 0.5)"
+    }
+   ],
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_beauty.tif"
+  },
+  "blur_choice": {
+   "strength": 20.0,
+   "verdict": "already_shallow",
+   "reason": "Unchanged; light 20-strength blur on the already-shallow background produced no halo or cut-out look."
+  },
+  "replayed": [
+   {
+    "stage": "color",
+    "tool": "apply_color",
+    "args": {
+     "params": {
+      "exposure": -0.2,
+      "tint": 12
+     },
+     "recipe_strength": 1.0
+    },
+    "ok": true
+   },
+   {
+    "stage": "retouch",
+    "tool": "apply_retouch",
+    "args": {
+     "params": {
+      "clothes_smooth": 55
+     }
+    },
+    "ok": true
+   },
+   {
+    "stage": "beauty",
+    "tool": "beauty_retouch",
+    "args": {
+     "level": "xiezhen",
+     "params": {
+      "contour": 50
+     },
+     "lip_shade": "rose"
+    },
+    "ok": true
+   },
+   {
+    "stage": "blur",
+    "tool": "apply_background_blur",
+    "args": {
+     "strength": 20.0
+    },
+    "ok": true
+   }
+  ],
+  "final_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_blur.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_blur_preview.jpg",
+  "steps": 3,
+  "tool_calls": 2,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 38804,
+   "completion_tokens": 2286
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\rev_crop_looser",
+  "lightroom": {
+   "stages": {
+    "rotation": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\1_rotation\\Asian_young_woman.xmp",
+    "crop": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\2_crop\\Asian_young_woman.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\3_color\\Asian_young_woman.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\4_retouch\\Asian_young_woman.xmp",
+    "beauty": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\5_beauty\\Asian_young_woman.xmp",
+    "blur": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\lightroom\\6_blur\\Asian_young_woman.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman.xmp",
+    "exported": [
+     "HSL and colour grading values"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "white balance as Camera Raw's relative -100..100 units",
+     "rotation +1.33 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only",
+     "beauty retouch (skin, face shape, lipstick, contour): kept in the TIFF only",
+     "background blur: kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 1.335,
+  "rotations": 1,
+  "valid_rect": {
+   "x": 32,
+   "y": 49,
+   "w": 4191,
+   "h": 2733
+  },
+  "output_path": "runs\\eval_tool_choice_20261203\\full_hz\\Asian_young_woman_leveled.png",
+  "check_level": {
+   "status": "pass",
+   "residual_tilt_deg": 0.105,
+   "confidence": 0.465,
+   "basis": "vertical_lines"
+  },
+  "crop_rect": {
+   "x": 110,
+   "y": 49,
+   "w": 4107,
+   "h": 2733
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_blur_preview.jpg",
+  "crops": 2,
+  "color_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_color.tif",
+  "color_params": {
+   "params": {
+    "exposure": -0.2,
+    "tint": 12
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_retouch.tif",
+  "retouch": {
+   "preset": null,
+   "params": {
+    "clothes_smooth": 55
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.01,
+      0.01
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "fabric texture kept",
+     "status": "pass",
+     "value": 1.0,
+     "detail": "fine detail on clothes after/before (>= 0.85)"
+    },
+    {
+     "rule": "clothes colours and prints kept",
+     "status": "pass",
+     "value": 0.55,
+     "detail": "mean colour change on clothes, Δab (<= 1)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "clothes_smoothed_L": 0.25596922636032104,
+    "face_max_shift_frac": 0.0,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.0
+   },
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_color.tif"
+  },
+  "beauty_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_beauty.tif",
+  "beauty": {
+   "level": "xiezhen",
+   "avoid": null,
+   "params": {
+    "contour": 50
+   },
+   "sliders": {
+    "0": {
+     "face_slim": 8.6,
+     "jaw": 17.1,
+     "small_face": 9.3,
+     "eye_size": 12.0,
+     "nose_size": 8.8,
+     "nose_wings": 7.5,
+     "acne_spots": 100,
+     "oil_shine": 30.0,
+     "dark_circles": 75.0,
+     "nasolabial": 50,
+     "smoothing": 70,
+     "luminous": 20,
+     "whitening": 10,
+     "tone_unify": 50,
+     "eye_brighten": 40,
+     "iris": 70,
+     "eye_whites": 30,
+     "teeth_whiten": 40,
+     "texture_keep": 45,
+     "lipstick": 35,
+     "contour": 50
+    }
+   },
+   "lip_shade": "rose",
+   "repairs": [],
+   "checks_failed": [],
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_retouch.tif"
+  },
+  "blur_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_blur.tif",
+  "blur": {
+   "strength": 20.0,
+   "verdict": "already_shallow",
+   "info": {
+    "max_radius_px": 16.4,
+    "grain_sigma": 0.0017,
+    "base": 0.35
+   },
+   "checks_failed": [
+    {
+     "rule": "subject untouched",
+     "status": "fail",
+     "value": 0.762,
+     "detail": "mean L* change inside the person (<= 0.5)"
+    }
+   ],
+   "source": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_beauty.tif"
+  },
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "",
+   "prompt_tokens": 11049,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"demo\\\\Asian_young_woman.jpg\", \"aspects\": [\"original\", \"3:2\", \"16:9\"], \"num_candidates\": 8, \"min_scale\": 0.85}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 4256,
+      "h": 2832
+     },
+     "valid_rect": {
+      "x": 32,
+      "y": 49,
+      "w": 4191,
+      "h": 2733
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "image right",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        1491,
+        403,
+        417,
+        533
+       ],
+       "score": 0.92
+      }
+     ],
+     "prominent_objects": [],
+     "focal_point": {
+      "x": 1735,
+      "y": 587,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "original",
+       "orientation": "horizontal",
+       "rect": {
+        "x": 110,
+        "y": 49,
+        "w": 4107,
+        "h": 2733
+       },
+       "score": 0.739,
+       "features": {
+        "placement": 0.085,
+        "saliency_kept": 0.992,
+        "edge_clean": 0.744,
+        "area_kept": 0.98,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.839,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.51,
+       "notes": [],
+       "shot_size": "medium (waist)"
+      },
+      {
+       "id": 2,
+       "aspect": "16:9",
+       "orientation": "horizontal",
+       "rect": {
+        "x": 451,
+        "y": 49,
+        "w": 3772,
+        "h": 2122
+       },
+       "score": 0.723,
+       "features": {
+        "placement": 0.526,
+        "saliency_kept": 0.716,
+        "edge_clean": 0.815,
+        "area_kept": 0.699,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.545,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.47,
+       "notes": [
+        "bottom edge cuts at the elbows/waist"
+       ],
+       "shot_size": "medium (waist)"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "The feedback concerns only the crop (\"裁得太紧了，四周多留一点空间\" — cropped too tight, leave more room on all sides). I'll redo just stage B. Candidate 1 (original aspect) keeps ~98% of the frame, giving the most breathing room on every side, versus the tight 16:9 candidate that cuts at the waist.",
+   "prompt_tokens": 13366,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"demo\\\\Asian_young_woman.jpg\", \"rect\": {\"x\": 110, \"y\": 49, \"w\": 4107, \"h\": 2733}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\rev_crop_looser\\Asian_young_woman_final_preview.jpg",
+     "rect": {
+      "x": 110,
+      "y": 49,
+      "w": 4107,
+      "h": 2733
+     },
+     "output_size": {
+      "w": 4107,
+      "h": 2733
+     },
+     "aspect": 1.503,
+     "area_kept_fraction": 0.9313
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "The new crop gives generous breathing room on all sides while keeping the whole subject, the face on the left third with lead room, and clean edges. The other stages are re-applied with their previous settings since the feedback only concerned the crop.\n\n```json\n{\"decision\": \"rotated\", \"angle_deg\": 1.335, \"reference\": \"near-vertical background poles and building edges (9 lines, 0.924 coverage, 0.344 degree spread), not the receding car/building horizontals\", \"reason\": \"Leveling was not part of the feedback, so the previous 1.335 degree rotation is retained.\", \"crop\": {\"candidate_id\": 1, \"aspect\": \"original\", \"reason\": \"Redone looser per feedback: original aspect keeps ~93% of the frame for ample space on all sides, subject whole, face on the left third with lead room and clean edges.\"}, \"color\": {\"recipe\": null, \"strength\": 0, \"reason\": \"No look was requested, so only a technical correction was applied: exposure -0.2 EV and tint +12 with no clipping or colour issues.\"}, \"retouch\": {\"preset\": null, \"local\": \"clothes_smooth 55 on the floral dress to ease wrinkles while keeping fabric texture and print\", \"reason\": \"Unchanged; applied without a skin preset so the beauty pass would not double-smooth the face.\"}, \"beauty\": {\"level\": \"xiezhen\", \"avoid\": [], \"reason\": \"Unchanged; xiezhen level with contour 50 and the planned rose/bean-paste lipstick, all safety checks passed.\"}, \"blur\": {\"strength\": 20.0, \"verdict\": \"already_shallow\", \"reason\": \"Unchanged; light 20-strength blur on the already-shallow background produced no halo or cut-out look.\"}}\n```",
+   "prompt_tokens": 14389,
+   "tool_calls": []
+  }
+ ]
+}

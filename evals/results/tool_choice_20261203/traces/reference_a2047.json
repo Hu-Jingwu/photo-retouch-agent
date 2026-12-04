@@ -1,0 +1,1323 @@
+{
+ "result": {
+  "image": "evals\\tool_choice_photos\\a2047.png",
+  "instruction": "按样片的颜色来调\nSample photo (样片) to match colour, exposure and curve: samples\\film.jpg",
+  "decision": "skipped",
+  "angle_deg": 0.0,
+  "model_reported_angle": 0,
+  "reference": "none — detected 'lines' were the eyeglass frames, smile and hair edges, not true horizontals/verticals",
+  "reason": "Portrait has no trustworthy level reference and low detector confidence; rotating would only tilt the head.",
+  "rotations": 0,
+  "output_path": null,
+  "valid_rect": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 122,
+   "y": 0,
+   "w": 341,
+   "h": 341
+  },
+  "crop_choice": {
+   "candidate_id": 2,
+   "aspect": "1:1",
+   "reason": "Square crop centres the subject, keeps the full head and shoulders, and removes the dead green space on the left without any rule violations."
+  },
+  "cropped_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_final.png",
+  "color_params": {
+   "params": {
+    "hsl": {
+     "red": {
+      "hue": -7.0,
+      "saturation": 17.3,
+      "luminance": -16.0
+     },
+     "orange": {
+      "hue": 6.4,
+      "saturation": 16.0,
+      "luminance": -9.6
+     },
+     "yellow": {
+      "hue": -16.0,
+      "saturation": 0.7,
+      "luminance": -16.0
+     },
+     "green": {
+      "hue": -5.8,
+      "saturation": -28.0,
+      "luminance": -16.0
+     }
+    },
+    "temperature": 21.532,
+    "tint": 24.0,
+    "exposure": 0.609,
+    "saturation": -24.991,
+    "curve": [
+     [
+      119.4,
+      103.4
+     ],
+     [
+      132.2,
+      116.2
+     ],
+     [
+      140.9,
+      140.9
+     ],
+     [
+      148.5,
+      162.7
+     ],
+     [
+      189.6,
+      198.8
+     ]
+    ]
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "color_choice": {
+   "recipe": null,
+   "strength": 0.8,
+   "reason": "Matched to the film sample via match_reference at 0.8 strength (warm skin, muted olive background, faded curve), no extra look recipe needed."
+  },
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "local": [
+     {
+      "region": "skin",
+      "temperature": -7.4,
+      "tint": -12.9
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.0,
+      0.0
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": -0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 0.98,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0038,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.00128,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 8,
+    "face_max_shift_frac": 0.0037844358012080193,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.001282936311326921
+   },
+   "source": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color.tif"
+  },
+  "retouch_choice": {
+   "preset": "pixcake_natural",
+   "local": "skin temperature -7.4, tint -12.9 to correct the film-match face tint drift",
+   "reason": "Natural retouch restored natural skin colour while keeping texture, with no halo, separate lighting or warping."
+  },
+  "beauty": null,
+  "blur": null,
+  "blur_choice": {
+   "strength": null,
+   "verdict": null,
+   "reason": "No background blur was requested."
+  },
+  "replayed": [],
+  "final_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch.tif",
+  "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch_preview.jpg",
+  "steps": 10,
+  "tool_calls": 10,
+  "nudges": 0,
+  "usage": {
+   "prompt_tokens": 161950,
+   "completion_tokens": 5597
+  },
+  "keep_images": 1,
+  "model": "hy4-flash",
+  "run_dir": "runs\\eval_tool_choice_20261203\\reference_a2047",
+  "lightroom": {
+   "stages": {
+    "crop": "runs\\eval_tool_choice_20261203\\reference_a2047\\lightroom\\1_crop\\a2047.xmp",
+    "color": "runs\\eval_tool_choice_20261203\\reference_a2047\\lightroom\\2_color\\a2047.xmp",
+    "retouch": "runs\\eval_tool_choice_20261203\\reference_a2047\\lightroom\\3_retouch\\a2047.xmp"
+   },
+   "final": {
+    "xmp_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047.xmp",
+    "exported": [
+     "tone curve (5 points)",
+     "HSL and colour grading values"
+    ],
+    "approximate": [
+     "exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation: same sliders, different formulas",
+     "white balance as Camera Raw's relative -100..100 units",
+     "rotation +0.00 degrees and crop: Camera Raw conventions assumed (CropAngle clockwise positive, crop in the RAW's stored orientation); check once on a test photo"
+    ],
+    "not_exported": [
+     "people retouch, local light and clothing wrinkles: kept in the TIFF only"
+    ],
+    "checks": [],
+    "lightroom_reads_sidecar": false
+   }
+  },
+  "exports": []
+ },
+ "state": {
+  "applied_angle": 0.0,
+  "rotations": 0,
+  "valid_rect": null,
+  "output_path": null,
+  "check_level": null,
+  "crop_rect": {
+   "x": 122,
+   "y": 0,
+   "w": 341,
+   "h": 341
+  },
+  "final_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_final.png",
+  "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch_preview.jpg",
+  "crops": 1,
+  "color_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color.tif",
+  "color_params": {
+   "params": {
+    "hsl": {
+     "red": {
+      "hue": -7.0,
+      "saturation": 17.3,
+      "luminance": -16.0
+     },
+     "orange": {
+      "hue": 6.4,
+      "saturation": 16.0,
+      "luminance": -9.6
+     },
+     "yellow": {
+      "hue": -16.0,
+      "saturation": 0.7,
+      "luminance": -16.0
+     },
+     "green": {
+      "hue": -5.8,
+      "saturation": -28.0,
+      "luminance": -16.0
+     }
+    },
+    "temperature": 21.532,
+    "tint": 24.0,
+    "exposure": 0.609,
+    "saturation": -24.991,
+    "curve": [
+     [
+      119.4,
+      103.4
+     ],
+     [
+      132.2,
+      116.2
+     ],
+     [
+      140.9,
+      140.9
+     ],
+     [
+      148.5,
+      162.7
+     ],
+     [
+      189.6,
+      198.8
+     ]
+    ]
+   },
+   "recipe": null,
+   "recipe_strength": 1.0
+  },
+  "retouch_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch.tif",
+  "retouch": {
+   "preset": "pixcake_natural",
+   "params": {
+    "local": [
+     {
+      "region": "skin",
+      "temperature": -7.4,
+      "tint": -12.9
+     }
+    ]
+   },
+   "checks": [
+    {
+     "rule": "no halo around people",
+     "status": "pass",
+     "value": [
+      0.0,
+      0.0
+     ],
+     "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+    },
+    {
+     "rule": "face not lit separately",
+     "status": "pass",
+     "value": -0.0,
+     "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+    },
+    {
+     "rule": "skin texture kept",
+     "status": "pass",
+     "value": 0.98,
+     "detail": "fine detail on face skin after/before (>= 0.35)"
+    },
+    {
+     "rule": "face slimming subtle",
+     "status": "pass",
+     "value": 0.0038,
+     "detail": "max jaw shift / face width (<= 4%)"
+    },
+    {
+     "rule": "body slimming subtle",
+     "status": "pass",
+     "value": 0.0,
+     "detail": "max shift / body width (<= 3%)"
+    },
+    {
+     "rule": "background not warped",
+     "status": "pass",
+     "value": 0.00128,
+     "detail": "max shift of background pixels / image width (<= 0.2%)"
+    }
+   ],
+   "info": {
+    "blemishes_removed": 8,
+    "face_max_shift_frac": 0.0037844358012080193,
+    "body_max_shift_frac": 0.0,
+    "background_max_shift_px_frac": 0.001282936311326921
+   },
+   "source": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color.tif"
+  },
+  "beauty_path": null,
+  "beauty": null,
+  "blur_path": null,
+  "blur": null,
+  "stale": {}
+ },
+ "trace": [
+  {
+   "step": 0,
+   "assistant": "I'll start by analyzing the photo's tilt for horizon leveling.",
+   "prompt_tokens": 9108,
+   "tool_calls": [
+    {
+     "name": "estimate_tilt",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\"}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 512,
+      "h": 341
+     },
+     "analysed_region": null,
+     "detector": "lsd",
+     "convention": "tilt_deg: CCW-positive apparent rotation. correction_deg = -tilt_deg, pass it to apply_rotation as angle_deg.",
+     "candidates": {
+      "horizon_line": {
+       "tilt_deg": 17.662,
+       "y_at_center_frac": 0.729,
+       "width_coverage": 0.066,
+       "num_segments": 1,
+       "confidence": 0.153
+      },
+      "horizontal_lines": {
+       "tilt_deg": 15.012,
+       "method": "perspective_fit",
+       "perspective_slope_deg": -0.22,
+       "spread_deg": 0.134,
+       "num_lines": 3,
+       "inlier_fraction": 0.504,
+       "coverage": 0.16,
+       "confidence": 0.119
+      },
+      "vertical_lines": {
+       "tilt_deg": 7.318,
+       "method": "perspective_fit",
+       "perspective_slope_deg": 7.03,
+       "spread_deg": 0.464,
+       "num_lines": 3,
+       "inlier_fraction": 0.389,
+       "coverage": 0.262,
+       "confidence": 0.116
+      }
+     },
+     "suggestion": {
+      "basis": "horizontal_lines",
+      "tilt_deg": 15.012,
+      "correction_deg": -15.012,
+      "confidence": 0.114
+     },
+     "flags": [
+      "strong_perspective",
+      "horizontal_vertical_disagree"
+     ],
+     "overlay_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\overlay_0.png"
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "assistant": "The detected \"lines\" are actually facial features — the green horizontals are her eyeglass frames, the red \"horizon\" is her smile/teeth, and the blue verticals are hair/face edges. There's no true horizontal or architectural reference in this portrait, and confidence is very low (0.11–0.15). Leveling by 15° would make her head crooked. I'll skip rotation and move to composition.",
+   "prompt_tokens": 9925,
+   "tool_calls": [
+    {
+     "name": "propose_crops",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\", \"valid_rect\": {\"x\": 0, \"y\": 0, \"w\": 512, \"h\": 341}}"
+    }
+   ],
+   "results": [
+    {
+     "image_size": {
+      "w": 512,
+      "h": 341
+     },
+     "valid_rect": {
+      "x": 0,
+      "y": 0,
+      "w": 512,
+      "h": 341
+     },
+     "scene": {
+      "type": "people",
+      "num_faces": 1,
+      "main_subject_facing": "camera",
+      "single_main_subject": true
+     },
+     "faces": [
+      {
+       "box": [
+        232,
+        98,
+        128,
+        156
+       ],
+       "score": 0.94
+      }
+     ],
+     "prominent_objects": [],
+     "focal_point": {
+      "x": 282,
+      "y": 163,
+      "source": "main face eye line"
+     },
+     "candidates": [
+      {
+       "id": 1,
+       "aspect": "original",
+       "orientation": "horizontal",
+       "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 512,
+        "h": 341
+       },
+       "score": 0.78,
+       "features": {
+        "placement": 0.002,
+        "saliency_kept": 1.0,
+        "edge_clean": 1.0,
+        "area_kept": 1.0,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.317,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 2,
+       "aspect": "1:1",
+       "orientation": "square",
+       "rect": {
+        "x": 122,
+        "y": 0,
+        "w": 341,
+        "h": 341
+       },
+       "score": 0.709,
+       "features": {
+        "placement": 0.003,
+        "saliency_kept": 0.915,
+        "edge_clean": 0.868,
+        "area_kept": 0.666,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.487,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 3,
+       "aspect": "16:9",
+       "orientation": "horizontal",
+       "rect": {
+        "x": 0,
+        "y": 15,
+        "w": 512,
+        "h": 288
+       },
+       "score": 0.685,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.886,
+        "edge_clean": 0.995,
+        "area_kept": 0.845,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.6,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.307,
+       "notes": [
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 4,
+       "aspect": "4:5",
+       "orientation": "vertical",
+       "rect": {
+        "x": 154,
+        "y": 0,
+        "w": 273,
+        "h": 341
+       },
+       "score": 0.661,
+       "features": {
+        "placement": 0.003,
+        "saliency_kept": 0.833,
+        "edge_clean": 0.73,
+        "area_kept": 0.533,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 1.0,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.489,
+       "notes": [],
+       "shot_size": "close-up"
+      },
+      {
+       "id": 5,
+       "aspect": "3:4",
+       "orientation": "vertical",
+       "rect": {
+        "x": 198,
+        "y": 15,
+        "w": 205,
+        "h": 273
+       },
+       "score": 0.433,
+       "features": {
+        "placement": 0.0,
+        "saliency_kept": 0.623,
+        "edge_clean": 0.089,
+        "area_kept": 0.32,
+        "objects_whole": 1.0,
+        "headroom": 1.0,
+        "joints": 0.407,
+        "lead_room": 1.0
+       },
+       "symmetry": 0.494,
+       "notes": [
+        "head touches the edge",
+        "bottom edge cuts at the neck"
+       ],
+       "shot_size": "close-up"
+      }
+     ],
+     "weights": {
+      "placement": 0.22,
+      "lead_room": 0.12,
+      "joints": 0.14,
+      "saliency_kept": 0.17,
+      "edge_clean": 0.13,
+      "headroom": 0.1,
+      "area_kept": 0.12
+     },
+     "contact_sheet_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\crops_0.jpg",
+     "rules": "Classical framing rules, see docs/composition_rules.md. Scores are guidance; notes list rule problems per candidate."
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "assistant": "The scene is a single-subject portrait. Candidate #1 (original) scores highest but leaves the face crammed to the right with a large dead green expanse on the left (placement ≈ 0). Candidate #5 is too tight (head touches edge, neck cut). The 1:1 crop (#2) balances the subject nicely — face near center, full head and shoulders, no rule violations, and clean edges. I'll use that.",
+   "prompt_tokens": 12808,
+   "tool_calls": [
+    {
+     "name": "apply_crop",
+     "arguments": "{\"image_path\": \"evals\\\\tool_choice_photos\\\\a2047.png\", \"rect\": {\"x\": 122, \"y\": 0, \"w\": 341, \"h\": 341}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_final.png",
+     "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_final_preview.jpg",
+     "rect": {
+      "x": 122,
+      "y": 0,
+      "w": 341,
+      "h": 341
+     },
+     "output_size": {
+      "w": 341,
+      "h": 341
+     },
+     "aspect": "1:1",
+     "area_kept_fraction": 0.666
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "assistant": "The crop looks clean and balanced. Now for the colour task: the user wants to match the sample film photo. I'll analyze the current colour and match to the reference.",
+   "prompt_tokens": 14096,
+   "tool_calls": [
+    {
+     "name": "analyze_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_final.png\"}"
+    },
+    {
+     "name": "match_reference",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_final.png\", \"reference_path\": \"samples\\\\film.jpg\", \"strength\": 0.8, \"match_tone\": true}"
+    }
+   ],
+   "results": [
+    {
+     "luminance_L": {
+      "p1": 18.3,
+      "p5": 33.4,
+      "median": 45.6,
+      "p95": 75.8,
+      "p99": 87.3
+     },
+     "key": "normal",
+     "contrast_std_L": 11.9,
+     "clipped_highlights_pct": 1.36,
+     "crushed_shadows_pct": 0.0,
+     "monochrome": false,
+     "mean_chroma": 24.4,
+     "highly_saturated_pct": 0.0,
+     "neutral_cast": {
+      "a_green_magenta": 0.89,
+      "b_blue_yellow": 0.06,
+      "suggested_temperature": -0.3,
+      "suggested_tint": -8.6
+     },
+     "sky": null,
+     "skin": {
+      "L": 58.1,
+      "a": 14.3,
+      "b": 6.0,
+      "hue_angle": 22.9,
+      "chroma": 15.5
+     },
+     "dominant_colors": [
+      {
+       "name": "green",
+       "hex": "#54723b",
+       "fraction": 0.594
+      },
+      {
+       "name": "neutral",
+       "hex": "#4e4e4e",
+       "fraction": 0.129
+      },
+      {
+       "name": "neutral",
+       "hex": "#797775",
+       "fraction": 0.108
+      },
+      {
+       "name": "red",
+       "hex": "#a07e79",
+       "fraction": 0.092
+      },
+      {
+       "name": "red",
+       "hex": "#e0b8b0",
+       "fraction": 0.078
+      }
+     ],
+     "issues": [
+      {
+       "rule": "highlights not clipped",
+       "status": "fail",
+       "value": 1.36,
+       "detail": "% pixels at pure white (<= 1%)"
+      },
+      {
+       "rule": "natural skin hue",
+       "status": "fail",
+       "value": 22.9,
+       "detail": "Lab hue angle 25..72 deg (below = too red/magenta, above = too yellow/green)"
+      }
+     ],
+     "recipes": {
+      "clean_bright": "清透明亮 Clean & bright - Open shadows, soft highlights, clear blues; everyday / travel / portraits.",
+      "vivid_positive": "鲜艳正片 Vivid slide film - Punchy contrast and rich greens/blues, like slide film; landscapes.",
+      "muted_documentary": "低饱和人文 Muted documentary - Low saturation, firm contrast, faded blacks, cool shadows; street / reportage.",
+      "warm_portrait": "暖调人像 Warm portrait - Warm, soft, flattering skin; portraits and golden hour.",
+      "airy_japanese": "日系空气感 Airy - Bright, low contrast, lifted blacks, cool-minty greens; casual / lifestyle.",
+      "cinematic_teal_orange": "电影青橙 Cinematic teal & orange - Teal shadows, warm skin and highlights, muted greens; night / city / sport.",
+      "moody_dark": "暗调情绪 Moody dark - Darker, desaturated, cool shadows, held highlights; dramatic / low-key.",
+      "bw_high_contrast": "高反差黑白 High-contrast B&W - Black and white with bright skin and dark skies; graphic scenes, portraits with character.",
+      "fuji_provia_100f": "富士 Provia 100F 正片 - neutral, clean slide-film colour; measured: normal contrast, saturated, green shifted +22 deg, magenta shifted +22 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_velvia_50": "富士 Velvia 50 正片 - very saturated, deep blues/greens, high contrast; landscapes; measured: normal contrast, very saturated, green shifted +23 deg, purple shifted +13 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_astia_100f": "富士 Astia 100F 正片 - soft contrast, gentle skin tones; portraits; measured: normal contrast, natural saturation, green shifted -34 deg, purple shifted +33 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_reala_100": "富士 Superia Reala 100 负片 - natural, accurate, slightly soft; measured: normal contrast, natural saturation, green shifted -22 deg, purple shifted +21 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_superia_200": "富士 Superia 200 负片 - everyday consumer film, a touch warm/green; measured: normal contrast, saturated, green shifted -21 deg, yellow shifted -12 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_400h": "富士 Pro 400H 负片 - airy pastel, cool-minty greens, soft skin; weddings/portraits; measured: normal contrast, natural saturation, magenta tint, blue shifted +23 deg, purple shifted +18 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_160c": "富士 Pro 160C 负片 - punchy negative, saturated but smooth; measured: normal contrast, natural saturation, magenta tint, blue shifted +21 deg, purple shifted +16 deg (film LUT, CC BY-SA 4.0 Pat David)",
+      "fuji_neopan_acros_100": "富士 Neopan Acros 100 黑白 - fine-grain black and white; measured: normal contrast, black and white (film LUT, CC BY-SA 4.0 Pat David)"
+     }
+    },
+    {
+     "params": {
+      "hsl": {
+       "red": {
+        "hue": -7.0,
+        "saturation": 17.3,
+        "luminance": -16.0
+       },
+       "orange": {
+        "hue": 6.4,
+        "saturation": 16.0,
+        "luminance": -9.6
+       },
+       "yellow": {
+        "hue": -16.0,
+        "saturation": 0.7,
+        "luminance": -16.0
+       },
+       "green": {
+        "hue": -5.8,
+        "saturation": -28.0,
+        "luminance": -16.0
+       }
+      },
+      "temperature": 21.532,
+      "tint": 24.0,
+      "exposure": 0.609,
+      "saturation": -24.991,
+      "curve": [
+       [
+        119.4,
+        103.4
+       ],
+       [
+        132.2,
+        116.2
+       ],
+       [
+        140.9,
+        140.9
+       ],
+       [
+        148.5,
+        162.7
+       ],
+       [
+        189.6,
+        198.8
+       ]
+      ]
+     },
+     "full_strength_params": {
+      "hsl": {
+       "red": {
+        "hue": -8.7,
+        "saturation": 21.6,
+        "luminance": -20.0
+       },
+       "orange": {
+        "hue": 8.0,
+        "saturation": 20.0,
+        "luminance": -12.0
+       },
+       "yellow": {
+        "hue": -20.0,
+        "saturation": 0.9,
+        "luminance": -20.0
+       },
+       "green": {
+        "hue": -7.3,
+        "saturation": -35.0,
+        "luminance": -20.0
+       }
+      },
+      "temperature": 26.915,
+      "tint": 30.0,
+      "exposure": 0.761,
+      "saturation": -31.239,
+      "curve": [
+       [
+        119.4,
+        99.4
+       ],
+       [
+        132.2,
+        112.2
+       ],
+       [
+        140.9,
+        140.9
+       ],
+       [
+        148.5,
+        166.2
+       ],
+       [
+        189.6,
+        201.1
+       ]
+      ]
+     },
+     "strength": 0.8,
+     "match_report": {
+      "lightness_quantiles_ref": {
+       "1": 7.4,
+       "10": 26.8,
+       "25": 39.5,
+       "50": 55.6,
+       "75": 70.6,
+       "90": 82.5,
+       "99": 93.1
+      },
+      "lightness_quantiles_result": {
+       "1": 19.0,
+       "10": 39.1,
+       "25": 45.5,
+       "50": 56.5,
+       "75": 62.2,
+       "90": 78.9,
+       "99": 98.2
+      },
+      "midtone_ab_ref": [
+       1.75,
+       15.84
+      ],
+      "midtone_ab_result": [
+       -7.01,
+       16.32
+      ],
+      "chroma_ref_result": [
+       18.3,
+       22.1
+      ]
+     },
+     "sheet_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\match_reference_0.jpg",
+     "face_shift": {
+      "temperature": 9.9,
+      "tint": 27.0,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": false,
+      "skin_correction": {
+       "region": "skin",
+       "temperature": -5.0,
+       "tint": -8.4
+      }
+     },
+     "issues": [
+      {
+       "rule": "natural skin hue",
+       "status": "fail",
+       "value": 24.4,
+       "detail": "Lab hue angle 25..72 deg (below = too red/magenta, above = too yellow/green)"
+      },
+      {
+       "rule": "face colour close to the original",
+       "status": "fail",
+       "value": [
+        9.9,
+        27.0
+       ],
+       "detail": "face skin moved by temperature +10, tint +27 (limit +-20 / +-20). Keep the style for the scene and correct the face in the people stage: apply_retouch local [{\"region\": \"skin\", \"temperature\": -5.0, \"tint\": -8.4}]"
+      }
+     ],
+     "note": "Use params as the base for render_adjustments / apply_color (a look recipe can still be added). Statistics are matched, not content: check the faces stay natural."
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "assistant": "The reference match at strength 0.8 looks convincing — the green background becomes muted/olive and the skin warms, matching the film sample. The face tint shifted +27 (over the ±20 limit), so I'll correct the skin locally in the retouch stage using the suggested `skin_correction`. Let me verify the params before applying.",
+   "prompt_tokens": 17162,
+   "tool_calls": [
+    {
+     "name": "render_adjustments",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_final.png\", \"params\": {\"hsl\": {\"red\": {\"hue\": -7.0, \"saturation\": 17.3, \"luminance\": -16.0}, \"orange\": {\"hue\": 6.4, \"saturation\": 16.0, \"luminance\": -9.6}, \"yellow\": {\"hue\": -16.0, \"saturation\": 0.7, \"luminance\": -16.0}, \"green\": {\"hue\": -5.8, \"saturation\": -28.0, \"luminance\": -16.0}}, \"temperature\": 21.532, \"tint\": 24.0, \"exposure\": 0.609, \"saturation\": -24.991, \"curve\": [[119.4, 103.4], [132.2, 116.2], [140.9, 140.9], [148.5, 162.7], [189.6, 198.8]]}}"
+    }
+   ],
+   "results": [
+    {
+     "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\render_adjustments_0.jpg",
+     "effective_params": {
+      "exposure": 0.609,
+      "temperature": 21.532,
+      "tint": 24.0,
+      "saturation": -24.991,
+      "hsl": {
+       "red": {
+        "hue": -7.0,
+        "saturation": 17.3,
+        "luminance": -16.0
+       },
+       "orange": {
+        "hue": 6.4,
+        "saturation": 16.0,
+        "luminance": -9.6
+       },
+       "yellow": {
+        "hue": -16.0,
+        "saturation": 0.7,
+        "luminance": -16.0
+       },
+       "green": {
+        "hue": -5.8,
+        "saturation": -28.0,
+        "luminance": -16.0
+       }
+      },
+      "curve": [
+       [
+        119.4,
+        103.4
+       ],
+       [
+        132.2,
+        116.2
+       ],
+       [
+        140.9,
+        140.9
+       ],
+       [
+        148.5,
+        162.7
+       ],
+       [
+        189.6,
+        198.8
+       ]
+      ]
+     },
+     "measurements": {
+      "luminance_L": {
+       "p1": 19.1,
+       "p5": 34.4,
+       "median": 50.4,
+       "p95": 87.0,
+       "p99": 96.7
+      },
+      "key": "normal",
+      "contrast_std_L": 15.3,
+      "clipped_highlights_pct": 0.29,
+      "crushed_shadows_pct": 0.0,
+      "monochrome": false,
+      "mean_chroma": 21.0,
+      "highly_saturated_pct": 0.05,
+      "neutral_cast": {
+       "a_green_magenta": 2.26,
+       "b_blue_yellow": 1.18,
+       "suggested_temperature": -6.2,
+       "suggested_tint": -21.9
+      },
+      "sky": null,
+      "skin": {
+       "L": 71.3,
+       "a": 16.8,
+       "b": 7.6,
+       "hue_angle": 24.4,
+       "chroma": 18.5
+      },
+      "dominant_colors": [
+       {
+        "name": "yellow",
+        "hex": "#606f49",
+        "fraction": 0.303
+       },
+       {
+        "name": "green",
+        "hex": "#718b58",
+        "fraction": 0.295
+       },
+       {
+        "name": "red",
+        "hex": "#dac1b9",
+        "fraction": 0.166
+       },
+       {
+        "name": "neutral",
+        "hex": "#5c5656",
+        "fraction": 0.148
+       },
+       {
+        "name": "red",
+        "hex": "#a46e66",
+        "fraction": 0.089
+       }
+      ]
+     },
+     "face_shift": {
+      "temperature": 9.9,
+      "tint": 27.0,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": false,
+      "skin_correction": {
+       "region": "skin",
+       "temperature": -5.0,
+       "tint": -8.4
+      }
+     },
+     "issues": [
+      {
+       "rule": "natural skin hue",
+       "status": "fail",
+       "value": 24.4,
+       "detail": "Lab hue angle 25..72 deg (below = too red/magenta, above = too yellow/green)"
+      },
+      {
+       "rule": "face colour close to the original",
+       "status": "fail",
+       "value": [
+        9.9,
+        27.0
+       ],
+       "detail": "face skin moved by temperature +10, tint +27 (limit +-20 / +-20). Keep the style for the scene and correct the face in the people stage: apply_retouch local [{\"region\": \"skin\", \"temperature\": -5.0, \"tint\": -8.4}]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "assistant": "The result matches the film sample well — warm skin, muted olive background, faded film curve. Highlights are now controlled (0.29%) and the face is well exposed (L* 71). I'll apply this colour, then handle the face tint shift locally in the retouch stage.",
+   "prompt_tokens": 18232,
+   "tool_calls": [
+    {
+     "name": "apply_color",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_final.png\", \"params\": {\"hsl\": {\"red\": {\"hue\": -7.0, \"saturation\": 17.3, \"luminance\": -16.0}, \"orange\": {\"hue\": 6.4, \"saturation\": 16.0, \"luminance\": -9.6}, \"yellow\": {\"hue\": -16.0, \"saturation\": 0.7, \"luminance\": -16.0}, \"green\": {\"hue\": -5.8, \"saturation\": -28.0, \"luminance\": -16.0}}, \"temperature\": 21.532, \"tint\": 24.0, \"exposure\": 0.609, \"saturation\": -24.991, \"curve\": [[119.4, 103.4], [132.2, 116.2], [140.9, 140.9], [148.5, 162.7], [189.6, 198.8]]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color_preview.jpg",
+     "params_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_color.params.json",
+     "output_size": {
+      "w": 341,
+      "h": 341
+     },
+     "effective_params": {
+      "exposure": 0.609,
+      "temperature": 21.532,
+      "tint": 24.0,
+      "saturation": -24.991,
+      "hsl": {
+       "red": {
+        "hue": -7.0,
+        "saturation": 17.3,
+        "luminance": -16.0
+       },
+       "orange": {
+        "hue": 6.4,
+        "saturation": 16.0,
+        "luminance": -9.6
+       },
+       "yellow": {
+        "hue": -16.0,
+        "saturation": 0.7,
+        "luminance": -16.0
+       },
+       "green": {
+        "hue": -5.8,
+        "saturation": -28.0,
+        "luminance": -16.0
+       }
+      },
+      "curve": [
+       [
+        119.4,
+        103.4
+       ],
+       [
+        132.2,
+        116.2
+       ],
+       [
+        140.9,
+        140.9
+       ],
+       [
+        148.5,
+        162.7
+       ],
+       [
+        189.6,
+        198.8
+       ]
+      ]
+     },
+     "face_shift": {
+      "temperature": 13.1,
+      "tint": 34.7,
+      "limit": {
+       "temperature": 20.0,
+       "tint": 20.0
+      },
+      "ok": false,
+      "skin_correction": {
+       "region": "skin",
+       "temperature": -7.4,
+       "tint": -12.9
+      }
+     },
+     "issues": [
+      {
+       "rule": "face colour close to the original",
+       "status": "fail",
+       "value": [
+        13.1,
+        34.7
+       ],
+       "detail": "face skin moved by temperature +13, tint +35 (limit +-20 / +-20). Keep the style for the scene and correct the face in the people stage: apply_retouch local [{\"region\": \"skin\", \"temperature\": -7.4, \"tint\": -12.9}]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "assistant": "Colour applied. Now I'll detect the person and apply the local skin correction to bring the face tint back within natural limits.",
+   "prompt_tokens": 19210,
+   "tool_calls": [
+    {
+     "name": "detect_people",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_color.tif\"}"
+    }
+   ],
+   "results": [
+    {
+     "num_people": 1,
+     "people": [
+      {
+       "id": 0,
+       "face_box": [
+        0.319,
+        0.288,
+        0.38,
+        0.457
+       ],
+       "face_height_frac": 0.457,
+       "facing": "camera",
+       "landmarks": true,
+       "body_visible": false,
+       "face_lightness_L": 76.4
+      }
+     ],
+     "background_lightness_L": 50.0,
+     "overlay_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\detect_people_0.jpg",
+     "presets": {
+      "pixcake_natural": {
+       "skin_smoothing": 35,
+       "skin_even_tone": 30,
+       "skin_brighten": 12,
+       "blemish_removal": true,
+       "eye_brighten": 15,
+       "face_slim": 15,
+       "body_slim": 10
+      },
+      "pixcake_beauty": {
+       "skin_smoothing": 55,
+       "skin_even_tone": 45,
+       "skin_brighten": 22,
+       "blemish_removal": true,
+       "eye_brighten": 25,
+       "face_slim": 25,
+       "body_slim": 20
+      }
+     },
+     "note": "Overlay: red = face skin, green = body skin, blue = hair, white outline = person mask, yellow dots = face landmarks, green dots = body joints."
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "assistant": "One person detected; the face is well exposed (L* 76). The main need is the local skin correction to undo the film-match tint drift. I'll preview a natural retouch with that skin correction.",
+   "prompt_tokens": 19716,
+   "tool_calls": [
+    {
+     "name": "preview_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_color.tif\", \"preset\": \"pixcake_natural\", \"params\": {\"local\": [{\"region\": \"skin\", \"temperature\": -7.4, \"tint\": -12.9}]}}"
+    }
+   ],
+   "results": [
+    {
+     "sheet_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\preview_retouch_0.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "face_slim": 15,
+      "body_slim": 10,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "skin",
+        "temperature": -7.4,
+        "tint": -12.9
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 10,
+      "face_max_shift_frac": 0.0037844358012080193,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.001283339224755764
+     },
+     "checks_failed": [],
+     "colour_issues": []
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "assistant": "The preview is clean — the skin tint is corrected naturally, no halo or texture loss, and no checks failed. I'll apply this final retouch.",
+   "prompt_tokens": 20725,
+   "tool_calls": [
+    {
+     "name": "apply_retouch",
+     "arguments": "{\"image_path\": \"runs\\\\eval_tool_choice_20261203\\\\reference_a2047\\\\a2047_color.tif\", \"preset\": \"pixcake_natural\", \"params\": {\"local\": [{\"region\": \"skin\", \"temperature\": -7.4, \"tint\": -12.9}]}}"
+    }
+   ],
+   "results": [
+    {
+     "output_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch.tif",
+     "preview_path": "runs\\eval_tool_choice_20261203\\reference_a2047\\a2047_retouch_preview.jpg",
+     "effective": {
+      "skin_smoothing": 35,
+      "skin_even_tone": 30,
+      "skin_brighten": 12,
+      "eye_brighten": 15,
+      "face_slim": 15,
+      "body_slim": 10,
+      "blemish_removal": true,
+      "local": [
+       {
+        "region": "skin",
+        "temperature": -7.4,
+        "tint": -12.9
+       }
+      ]
+     },
+     "info": {
+      "blemishes_removed": 8,
+      "face_max_shift_frac": 0.0037844358012080193,
+      "body_max_shift_frac": 0.0,
+      "background_max_shift_px_frac": 0.001282936311326921
+     },
+     "checks": [
+      {
+       "rule": "no halo around people",
+       "status": "pass",
+       "value": [
+        0.0,
+        0.0
+       ],
+       "detail": "[L* change near outline minus further out, share of the near change]; fails only if > 2.5 AND > 40% (a narrow glow)"
+      },
+      {
+       "rule": "face not lit separately",
+       "status": "pass",
+       "value": -0.0,
+       "detail": "extra brightening on the face beyond the body, EV (<= 0.8); relight the whole person instead"
+      },
+      {
+       "rule": "skin texture kept",
+       "status": "pass",
+       "value": 0.98,
+       "detail": "fine detail on face skin after/before (>= 0.35)"
+      },
+      {
+       "rule": "face slimming subtle",
+       "status": "pass",
+       "value": 0.0038,
+       "detail": "max jaw shift / face width (<= 4%)"
+      },
+      {
+       "rule": "body slimming subtle",
+       "status": "pass",
+       "value": 0.0,
+       "detail": "max shift / body width (<= 3%)"
+      },
+      {
+       "rule": "background not warped",
+       "status": "pass",
+       "value": 0.00128,
+       "detail": "max shift of background pixels / image width (<= 0.2%)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "assistant": "All checks pass. The final image matches the film sample's colours — warm skin, muted olive-green background, faded film curve — with the face tint brought back within natural limits. No beauty or background-blur was requested, so I'll finish here.\n\n```json\n{\"decision\": \"skipped\", \"angle_deg\": 0, \"reference\": \"none — detected 'lines' were the eyeglass frames, smile and hair edges, not true horizontals/verticals\", \"reason\": \"Portrait has no trustworthy level reference and low detector confidence; rotating would only tilt the head.\", \"crop\": {\"candidate_id\": 2, \"aspect\": \"1:1\", \"reason\": \"Square crop centres the subject, keeps the full head and shoulders, and removes the dead green space on the left without any rule violations.\"}, \"color\": {\"recipe\": null, \"strength\": 0.8, \"reason\": \"Matched to the film sample via match_reference at 0.8 strength (warm skin, muted olive background, faded curve), no extra look recipe needed.\"}, \"retouch\": {\"preset\": \"pixcake_natural\", \"local\": \"skin temperature -7.4, tint -12.9 to correct the film-match face tint drift\", \"reason\": \"Natural retouch restored natural skin colour while keeping texture, with no halo, separate lighting or warping.\"}, \"beauty\": {\"level\": null, \"avoid\": [], \"reason\": \"No beauty/写真/网红 request was made.\"}, \"blur\": {\"strength\": null, \"verdict\": null, \"reason\": \"No background blur was requested.\"}}\n```",
+   "prompt_tokens": 20968,
+   "tool_calls": []
+  }
+ ]
+}
